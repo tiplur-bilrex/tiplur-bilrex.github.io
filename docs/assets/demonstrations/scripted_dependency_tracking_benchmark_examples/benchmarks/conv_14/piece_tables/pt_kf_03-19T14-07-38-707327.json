@@ -1,0 +1,12 @@
+{
+  "original_buffer": "",
+  "add_buffer": "# Version 1\ncounter = 0",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 23,
+      "def_id": "03-19T14:07:38.708256"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "benchmark_name": "conv_37",
+  "conversation_numbers": [
+    37
+  ],
+  "script_source": "ALL_CONVERSATIONS benchmark fixture",
+  "conversations": [
+    {
+      "conversation_number": 37,
+      "source_reference": "ALL_CONVERSATIONS[36]",
+      "llm_api_response_count": 6,
+      "canned_tutor_response_count": 2,
+      "turn_count": 8,
+      "turns": [
+        {
+          "turn_index": 1,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 1,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"def calc(x):\\n    return x + 1\", \"description\": \"Base calc for buffer replace_observation\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "create_version",
+            "params": {
+              "target": "latest",
+              "content": "def calc(x):\n    return x + 1",
+              "description": "Base calc for buffer replace_observation"
+            }
+          }
+        },
+        {
+          "turn_index": 2,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 2,
+          "raw": "<<<API_CALL>>>{\"api\": \"observe\", \"action\": \"observe\", \"params\": {\"version\": 1, \"computation\": \"calc(1)\", \"context\": \"Seed observation for buffer replace_observation\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "observe",
+            "action": "observe",
+            "params": {
+              "version": 1,
+              "computation": "calc(1)",
+              "context": "Seed observation for buffer replace_observation"
+            }
+          }
+        },
+        {
+          "turn_index": 3,
+          "actor": "tutor",
+          "kind": "canned_response",
+          "script_index": 1,
+          "trigger": {
+            "api": "observe",
+            "action": "observe"
+          },
+          "text": "Tutor response for buffer seed observation."
+        },
+        {
+          "turn_index": 4,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 3,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"def calc(x):\\n    return x + 2\\n\\n\\ndef buffer_only():\\n    return 10\", \"description\": \"Updated calc plus buffer_only to break obs_1\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "create_version",
+            "params": {
+              "target": "latest",
+              "content": "def calc(x):\n    return x + 2\n\n\ndef buffer_only():\n    return 10",
+              "description": "Updated calc plus buffer_only to break obs_1"
+            }
+          }
+        },
+        {
+          "turn_index": 5,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 4,
+          "raw": "<<<API_CALL>>>{\"api\": \"observe\", \"action\": \"observe\", \"params\": {\"version\": 1, \"computation\": \"calc(1)\", \"context\": \"Attempt standard observe on replication-broken update\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "observe",
+            "action": "observe",
+            "params": {
+              "version": 1,
+              "computation": "calc(1)",
+              "context": "Attempt standard observe on replication-broken update"
+            }
+          }
+        },
+        {
+          "turn_index": 6,
+          "actor": "tutor",
+          "kind": "canned_response",
+          "script_index": 2,
+          "trigger": {
+            "api": "observe",
+            "action": "observe"
+          },
+          "text": "Tutor response for buffer branch observation."
+        },
+        {
+          "turn_index": 7,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 5,
+          "raw": "<<<API_CALL>>>{\"api\": \"observe\", \"action\": \"observe_branch\", \"params\": {\"version\": 1, \"computation\": \"buffer_only()\", \"context\": \"Observe branch on replication-broken update\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "observe",
+            "action": "observe_branch",
+            "params": {
+              "version": 1,
+              "computation": "buffer_only()",
+              "context": "Observe branch on replication-broken update"
+            }
+          }
+        },
+        {
+          "turn_index": 8,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 6,
+          "raw": "<<<API_CALL>>>{\"api\": \"observe\", \"action\": \"replace_observation\", \"params\": {\"version\": \"1.0\", \"replacements\": [{\"observation_index\": 1, \"replacement_computation\": \"calc(1)\"}]}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "observe",
+            "action": "replace_observation",
+            "params": {
+              "version": "1.0",
+              "replacements": [
+                {
+                  "observation_index": 1,
+                  "replacement_computation": "calc(1)"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "unmatched_tutor_responses": []
+    }
+  ]
+}

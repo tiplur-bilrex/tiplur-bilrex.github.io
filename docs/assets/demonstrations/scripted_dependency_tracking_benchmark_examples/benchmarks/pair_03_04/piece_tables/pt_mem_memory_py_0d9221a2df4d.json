@@ -1,0 +1,12 @@
+{
+  "original_buffer": "",
+  "add_buffer": "topics_to_learn = [\"Basic functions\", \"Define x=5\"]",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 51,
+      "def_id": "03-19T14:07:00.475245"
+    }
+  ]
+}

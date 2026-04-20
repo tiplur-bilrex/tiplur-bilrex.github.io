@@ -1,0 +1,12 @@
+{
+  "original_buffer": "",
+  "add_buffer": "def clear_and_summarize():\n    \"\"\"Clear conversation and add summary\"\"\"\n    # Clear conversation keeping system prompt\n    conversation.clear_context(\n        keep_system_prompt=True,\n        add_message={\n            \"role\": \"user\",\n            \"content\": \"Summarize what we learned about conversation manipulation.\"\n        }\n    )\n    return \"Context cleared and summary request added\"\n\ndef add_context_note(note):\n    \"\"\"Add a note to the conversation\"\"\"\n    conversation.append_message({\n        \"role\": \"assistant\",\n        \"content\": f\"Note: {note}\"\n    })\n    return f\"Added note: {note}\"",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 596,
+      "def_id": "03-19T14:07:08.622784"
+    }
+  ]
+}

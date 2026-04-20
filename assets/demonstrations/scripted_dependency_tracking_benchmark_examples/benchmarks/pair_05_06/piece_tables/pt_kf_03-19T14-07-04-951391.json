@@ -1,0 +1,12 @@
+{
+  "original_buffer": "",
+  "add_buffer": "# Version 1 with simple_func()\n\ndef simple_func():\n    return \"update1\"",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 71,
+      "def_id": "03-19T14:07:04.951888"
+    }
+  ]
+}

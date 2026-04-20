@@ -1,0 +1,181 @@
+{
+  "benchmark_name": "conv_36",
+  "conversation_numbers": [
+    36
+  ],
+  "script_source": "ALL_CONVERSATIONS benchmark fixture",
+  "conversations": [
+    {
+      "conversation_number": 36,
+      "source_reference": "ALL_CONVERSATIONS[35]",
+      "llm_api_response_count": 9,
+      "canned_tutor_response_count": 3,
+      "turn_count": 12,
+      "turns": [
+        {
+          "turn_index": 1,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 1,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"def branch_value():\\n    return 5\", \"description\": \"Base branch_value for branch merge test\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "create_version",
+            "params": {
+              "target": "latest",
+              "content": "def branch_value():\n    return 5",
+              "description": "Base branch_value for branch merge test"
+            }
+          }
+        },
+        {
+          "turn_index": 2,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 2,
+          "raw": "<<<API_CALL>>>{\"api\": \"observe\", \"action\": \"observe\", \"params\": {\"version\": 1, \"computation\": \"branch_value()\", \"context\": \"Seed main observation for branch merge test\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "observe",
+            "action": "observe",
+            "params": {
+              "version": 1,
+              "computation": "branch_value()",
+              "context": "Seed main observation for branch merge test"
+            }
+          }
+        },
+        {
+          "turn_index": 3,
+          "actor": "tutor",
+          "kind": "canned_response",
+          "script_index": 1,
+          "trigger": {
+            "api": "observe",
+            "action": "observe"
+          },
+          "text": "Tutor response for main observation."
+        },
+        {
+          "turn_index": 4,
+          "actor": "script",
+          "kind": "control",
+          "script_index": 3,
+          "control": {
+            "sleep": 1.1
+          }
+        },
+        {
+          "turn_index": 5,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 4,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"def branch_value():\\n    return 6\\n\\n\\ndef branch_only():\\n    return 42\", \"description\": \"Updated branch_value plus branch_only to break obs_A\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "create_version",
+            "params": {
+              "target": "latest",
+              "content": "def branch_value():\n    return 6\n\n\ndef branch_only():\n    return 42",
+              "description": "Updated branch_value plus branch_only to break obs_A"
+            }
+          }
+        },
+        {
+          "turn_index": 6,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 5,
+          "raw": "<<<API_CALL>>>{\"api\": \"observe\", \"action\": \"observe_branch\", \"params\": {\"version\": 1, \"computation\": \"branch_only()\", \"context\": \"First branch observation (fails on latest, succeeds on updated)\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "observe",
+            "action": "observe_branch",
+            "params": {
+              "version": 1,
+              "computation": "branch_only()",
+              "context": "First branch observation (fails on latest, succeeds on updated)"
+            }
+          }
+        },
+        {
+          "turn_index": 7,
+          "actor": "tutor",
+          "kind": "canned_response",
+          "script_index": 2,
+          "trigger": {
+            "api": "observe",
+            "action": "observe_branch"
+          },
+          "text": "Tutor response for first branch observation."
+        },
+        {
+          "turn_index": 8,
+          "actor": "script",
+          "kind": "control",
+          "script_index": 6,
+          "control": {
+            "sleep": 1.1
+          }
+        },
+        {
+          "turn_index": 9,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 7,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"1.0\", \"content\": \"def branch_value():\\n    return 6\\n\\n\\ndef branch_only():\\n    return 42\\n\\n\\ndef branch_only_v2():\\n    return 43\", \"description\": \"Buffer update to enable merge\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "create_version",
+            "params": {
+              "target": "1.0",
+              "content": "def branch_value():\n    return 6\n\n\ndef branch_only():\n    return 42\n\n\ndef branch_only_v2():\n    return 43",
+              "description": "Buffer update to enable merge"
+            }
+          }
+        },
+        {
+          "turn_index": 10,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 8,
+          "raw": "<<<API_CALL>>>{\"api\": \"observe\", \"action\": \"observe_branch\", \"params\": {\"version\": \"1.1\", \"computation\": \"branch_only_v2()\", \"context\": \"Second branch observation to surpass main chain\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "observe",
+            "action": "observe_branch",
+            "params": {
+              "version": "1.1",
+              "computation": "branch_only_v2()",
+              "context": "Second branch observation to surpass main chain"
+            }
+          }
+        },
+        {
+          "turn_index": 11,
+          "actor": "tutor",
+          "kind": "canned_response",
+          "script_index": 3,
+          "trigger": {
+            "api": "observe",
+            "action": "observe_branch"
+          },
+          "text": "Tutor response for second branch observation."
+        },
+        {
+          "turn_index": 12,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 9,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"branch_value()\", \"version\": \"latest\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "compute",
+            "params": {
+              "expression": "branch_value()",
+              "version": "latest"
+            }
+          }
+        }
+      ],
+      "unmatched_tutor_responses": []
+    }
+  ]
+}

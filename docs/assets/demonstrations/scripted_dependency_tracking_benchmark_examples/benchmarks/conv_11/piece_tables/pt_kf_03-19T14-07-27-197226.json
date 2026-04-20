@@ -1,0 +1,66 @@
+{
+  "original_buffer": "",
+  "add_buffer": "# Test CST operations\n\ndef process_data(data):\n    \"\"\"Process input data\"\"\"\n    return data.upper() if isinstance(data, str) else str(data)\ndef validate_data(data):\n    \"\"\"Validate input data\"\"\"\n    return data is not None and len(str(data)) > 0\ndef process_data(data):\n    \"\"\"Process input data with validation\"\"\"\n    if not validate_data(data):\n        return \"Invalid data\"\n    return data.upper() if isinstance(data, str) else str(data)\n# Helper utilities\n\ndef log_message(msg):\n    \"\"\"Log a message\"\"\"\n    print(f\"[LOG] {msg}\")\ndef sanitize_data(data):\n    \"\"\"Sanitize input data\"\"\"\n    if isinstance(data, str):\n        return data.strip()\n    return data\nclass DataProcessor:\n    \"\"\"Data processing class\"\"\"\n    \n    def __init__(self):\n        self.count = 0\n    \n    def process(self, data):\n        self.count += 1\n        return process_data(data)\n    def reset(self):\n        \"\"\"Reset counter\"\"\"\n        self.count = 0\ndef format_output(result):\n    \"\"\"Format the output\"\"\"\n    return f\"Result: {result}\"\ndef sanitize_data(data):\n    \"\"\"Sanitize input data\"\"\"\n    if isinstance(data, str):\n        return data.strip()\n    return data\ndef log_message(msg):\n    \"\"\"Log a message\"\"\"\n    print(f\"[LOG] {msg}\")def process(self, data):\n        \"\"\"Enhanced process method\"\"\"\n        self.count += 1\n        sanitized = sanitize_data(data)\n        result = process_data(sanitized)\n        return format_output(result)\n    ",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 22,
+      "def_id": "03-19T14:07:27.198004"
+    },
+    {
+      "buffer_type": "add",
+      "start": 440,
+      "length": 20,
+      "def_id": "03-19T14:07:27.436687"
+    },
+    {
+      "buffer_type": "add",
+      "start": 1016,
+      "length": 129,
+      "def_id": "03-19T14:07:28.030138"
+    },
+    {
+      "buffer_type": "add",
+      "start": 245,
+      "length": 195,
+      "def_id": "03-19T14:07:27.375754"
+    },
+    {
+      "buffer_type": "add",
+      "start": 930,
+      "length": 86,
+      "def_id": "03-19T14:07:27.802998"
+    },
+    {
+      "buffer_type": "add",
+      "start": 139,
+      "length": 106,
+      "def_id": "03-19T14:07:27.242524"
+    },
+    {
+      "buffer_type": "add",
+      "start": 661,
+      "length": 110,
+      "def_id": "03-19T14:07:27.597586"
+    },
+    {
+      "buffer_type": "add",
+      "start": 1217,
+      "length": 209,
+      "def_id": "03-19T14:07:28.818861"
+    },
+    {
+      "buffer_type": "add",
+      "start": 863,
+      "length": 67,
+      "def_id": "03-19T14:07:27.679942"
+    },
+    {
+      "buffer_type": "add",
+      "start": 1145,
+      "length": 72,
+      "def_id": "03-19T14:07:28.248643"
+    }
+  ]
+}

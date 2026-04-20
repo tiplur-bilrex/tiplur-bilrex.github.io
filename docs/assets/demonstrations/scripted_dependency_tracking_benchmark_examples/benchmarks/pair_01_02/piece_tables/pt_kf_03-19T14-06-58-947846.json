@@ -1,0 +1,18 @@
+{
+  "original_buffer": "",
+  "add_buffer": "# Knowledge module for time computations\n\nfrom datetime import date\n\ndef days_between(date1_str, date2_str):\n    \"\"\"Calculate days between two dates (YYYY-MM-DD format)\"\"\"\n    date1 = datetime.datetime.strptime(date1_str, '%Y-%m-%d')\n    date2 = datetime.datetime.strptime(date2_str, '%Y-%m-%d')\n    return abs((date2 - date1).days)\n\ndef add_days(date_str, days):\n    \"\"\"Add days to a date and return new date\"\"\"\n    date = datetime.datetime.strptime(date_str, '%Y-%m-%d')\n    new_date = date + datetime.timedelta(days=days)\n    return new_date.strftime('%Y-%m-%d')\ndef get_unix_epoch():\n    \"\"\"Always returns the Unix epoch date\"\"\"\n    return date(1970, 1, 1).isoformat()",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 565,
+      "def_id": "03-19T14:06:58.948978"
+    },
+    {
+      "buffer_type": "add",
+      "start": 565,
+      "length": 107,
+      "def_id": "03-19T14:06:59.022282"
+    }
+  ]
+}

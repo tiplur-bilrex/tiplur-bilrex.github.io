@@ -1,0 +1,72 @@
+{
+  "original_buffer": "",
+  "add_buffer": "# Initialization dependency test module\nBASE_VALUE = 100\ndef multiply_base(x):\n    \"\"\"Helper function using BASE_VALUE\"\"\"\n    return x * BASE_VALUE\nclass CombinedComputations:\n    pass\ndef __init__(self, class_factor):\n        self.class_factor = class_factor\n    def multiply_factor_and_base(self, value):\n        # This method depends on multiply_base function\n        return multiply_base(value) * self.class_factor\n    # This variable is initialized by calling multiply_base\nFIRST_COMPUTED_VALUE = multiply_base(5)\n# Create an instance - depends on CombinedComputations class\ncalc_instance = CombinedComputations(2)\ndef process_batch(self, values):\n        \"\"\"Process multiple values - added dynamically\"\"\"\n        return [(v+1) for v in values]\n    def use_calculator():\n    \"\"\"Function using calc_instance and FIRST_COMPUTED_VALUE\"\"\"\n    result = calc_instance.process_batch([10])\n    return result[0] + FIRST_COMPUTED_VALUE\n",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 40,
+      "def_id": "03-19T14:07:56.496236"
+    },
+    {
+      "buffer_type": "add",
+      "start": 40,
+      "length": 17,
+      "def_id": "03-19T14:07:56.533740"
+    },
+    {
+      "buffer_type": "add",
+      "start": 57,
+      "length": 91,
+      "def_id": "03-19T14:07:56.598919"
+    },
+    {
+      "buffer_type": "add",
+      "start": 148,
+      "length": 32,
+      "def_id": "03-19T14:07:56.658004"
+    },
+    {
+      "buffer_type": "add",
+      "start": 185,
+      "length": 79,
+      "def_id": "03-19T14:07:56.715446"
+    },
+    {
+      "buffer_type": "add",
+      "start": 264,
+      "length": 159,
+      "def_id": "03-19T14:07:56.776225"
+    },
+    {
+      "buffer_type": "add",
+      "start": 620,
+      "length": 134,
+      "def_id": "03-19T14:07:56.997011"
+    },
+    {
+      "buffer_type": "add",
+      "start": 180,
+      "length": 5,
+      "def_id": "03-19T14:07:56.658004"
+    },
+    {
+      "buffer_type": "add",
+      "start": 423,
+      "length": 96,
+      "def_id": "03-19T14:07:56.842654"
+    },
+    {
+      "buffer_type": "add",
+      "start": 519,
+      "length": 101,
+      "def_id": "03-19T14:07:56.911120"
+    },
+    {
+      "buffer_type": "add",
+      "start": 754,
+      "length": 177,
+      "def_id": "03-19T14:07:57.080900"
+    }
+  ]
+}

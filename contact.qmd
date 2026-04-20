@@ -1,0 +1,29 @@
+---
+title: "Contact"
+toc: false
+body-classes: contact-page
+---
+
+<p class="contact-lead">If you spot issues in this Critical Rationalist learner theory or design, can suggest improvements, or would like to collaborate or explore the code, I’d love to hear from you.</p>
+
+<div class="contact-card contact-card-darken">
+<div class="contact-method-list">
+<a class="contact-method preferred" href="https://x.com/tiplur_bilrex"><span class="contact-method-label">X</span><span class="contact-method-value">&#64;tiplur_bilrex</span><span class="contact-method-badge">preferred</span></a>
+<a class="contact-method" href="https://tlon.io/waitlist"><span class="contact-method-label">Urbit</span><span class="contact-method-value">~tiplur-bilrex</span></a>
+<a class="contact-method" href="https://github.com/tiplur-bilrex"><span class="contact-method-label">GitHub</span><span class="contact-method-value">github.com/tiplur-bilrex</span></a>
+</div>
+</div>
+
+<div class="contact-animation">
+<img
+  class="contact-animation-frame"
+  src="video/contact-dot-arrow-frames-half/dot_0001.png"
+  data-frame-prefix="video/contact-dot-arrow-frames-half/dot_"
+  data-frame-count="145"
+  data-frame-fps="50"
+  alt="One-shot dot and arrow animation that settles into its final frame"
+  loading="eager"
+  decoding="async">
+</div>
+
+<script src="assets/site-contact-animation.js"></script>

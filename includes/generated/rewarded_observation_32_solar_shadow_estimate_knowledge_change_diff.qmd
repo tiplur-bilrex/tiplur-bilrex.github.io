@@ -1,0 +1,38 @@
+## Knowledge Change Diff
+
+This update adds `vertical_shadow_length` and a `bic_crystal_pen` object with the radius and height used by the new shadow-length computation.
+
+<details class="knowledge-diff-details" open>
+<summary>Show unified diff</summary>
+
+<pre class="knowledge-diff"><code><span class="knowledge-diff-line file">--- kf_03-19T15-06-15-227478.py</span>
+<span class="knowledge-diff-line file">+++ kf_03-19T15-50-07-090361.py</span>
+<span class="knowledge-diff-line hunk">@@ -495,6 +495,14 @@</span>
+<span class="knowledge-diff-line">                       math.cos(hour_angle_rad))</span>
+<span class="knowledge-diff-line">     sin_elevation = max(-1.0, min(1.0, sin_elevation))</span>
+<span class="knowledge-diff-line">     return math.degrees(math.asin(sin_elevation))</span>
+<span class="knowledge-diff-line add">+def vertical_shadow_length(height: Distance, solar_elevation_deg: float) -&gt; Distance:</span>
+<span class="knowledge-diff-line add">+    if not isinstance(height, Distance):</span>
+<span class="knowledge-diff-line add">+        raise TypeError(&quot;height must be a Distance instance.&quot;)</span>
+<span class="knowledge-diff-line add">+    if solar_elevation_deg &lt;= 0:</span>
+<span class="knowledge-diff-line add">+        raise ValueError(&quot;solar_elevation_deg must be positive.&quot;)</span>
+<span class="knowledge-diff-line add">+    height_m = height.value.convert_to(meter_unit).number</span>
+<span class="knowledge-diff-line add">+    shadow_m = height_m / math.tan(math.radians(float(solar_elevation_deg)))</span>
+<span class="knowledge-diff-line add">+    return Distance(Value(shadow_m, meter_unit))</span>
+<span class="knowledge-diff-line"> hockey_puck = PhysicalObject(</span>
+<span class="knowledge-diff-line">     name=Name(&#x27;hockey_puck&#x27;),</span>
+<span class="knowledge-diff-line">     mass=Mass(Value(0.170, kilogram_unit)),</span>
+<span class="knowledge-diff-line hunk">@@ -507,3 +515,11 @@</span>
+<span class="knowledge-diff-line">     name=Name(&quot;hot_wheels_car&quot;),</span>
+<span class="knowledge-diff-line">     mass=Mass(Value(0.035, kilogram_unit)),</span>
+<span class="knowledge-diff-line"> )</span>
+<span class="knowledge-diff-line add">+bic_crystal_pen = PhysicalObject(</span>
+<span class="knowledge-diff-line add">+    name=Name(&#x27;bic_crystal_pen&#x27;),</span>
+<span class="knowledge-diff-line add">+    mass=Mass(Value(0.050, kilogram_unit)),</span>
+<span class="knowledge-diff-line add">+    shape=Cylinder(</span>
+<span class="knowledge-diff-line add">+        radius=Radius(Value(0.45, centimeter_unit)),</span>
+<span class="knowledge-diff-line add">+        height=Distance(Value(14.9, centimeter_unit)),</span>
+<span class="knowledge-diff-line add">+    ),</span>
+<span class="knowledge-diff-line add">+)</span></code></pre>
+
+</details>

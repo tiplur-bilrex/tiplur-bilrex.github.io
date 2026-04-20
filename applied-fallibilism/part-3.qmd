@@ -1,0 +1,27 @@
+---
+title: "Comparison with Present AI Methods"
+toc: false
+body-classes: reading-page
+---
+
+<div class="branch-nav-tree">
+<div class="series-nav branch-child-nav"><div class="branch-child-label">Applied Fallibilism</div><div class="branch-child-links"><a href="part-1.qmd">Part 1</a><a href="part-2.qmd">Part 2</a><a class="current" href="part-3.qmd">Part 3</a><a href="part-4.qmd">Part 4</a><a href="part-5.qmd">Part 5</a></div></div>
+</div>
+
+<figure>
+  <img src="../assets/applied_fallibilism/headers/part-3-neural-network.png" alt="Neural network diagram" class="part-header-image">
+  <figcaption><a href="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Neural_network_with_dark_background.png/1024px-Neural_network_with_dark_background.png">Neural network diagram</a></figcaption>
+</figure>
+
+Original publication date: [Dec 3, 2023](https://x.com/tiplur_bilrex/status/1731478077291557218?s=20)
+
+<div class="part-section-map">
+<span class="part-section-map-label">In this part</span>
+<div class="part-section-map-links"><a href="#part3-progress">Progress via Scaling</a><a href="#part3-bias-reduction">Bias Reduction via Multi-Modality</a><a href="#part3-deductive-die">Deductive Die for Inductive Models</a><a href="#part3-assertive-world-model">Referencing an Assertive World Model</a></div>
+</div>
+
+<div class="af-part-body">
+{{< include ../includes/applied-fallibilism/part-3-body.qmd >}}
+</div>
+
+<div class="part-pager"><a href="part-2.qmd">Previous: Part 2</a><a href="part-4.qmd">Next: Part 4</a></div>

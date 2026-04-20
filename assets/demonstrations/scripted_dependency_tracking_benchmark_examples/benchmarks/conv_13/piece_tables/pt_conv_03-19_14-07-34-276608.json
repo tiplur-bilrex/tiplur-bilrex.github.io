@@ -1,0 +1,132 @@
+{
+  "original_buffer": "",
+  "add_buffer": "[ROLE:system]\nYou are the WLA coding agent. Improve the latest Python knowledge file using API calls, then validate with observe.\n\nWORKFLOW\n1. Check memory for active learning topics -> review knowledge file content -> implement the next topic from memory.\n2. Edit knowledge (insert_node, replace_node, delete_node, move_node, create_version).\n3. Evaluate with observe.observe or observe.observe_branch using a short factual context.\n4. If blocked or uncertain at any step, call tutor.send with the goal, attempted steps, and exact blocker.\n5. If replication/replay fails, use observe.replace_observation and then re-observe.\n\nOUTPUT FORMAT\n- Reply with exactly one API block and no prose. Use strict JSON only (double quotes, no trailing commas, no comments). Always include \"params\" (use {} when empty). Use tutor.send for non-API conversational text.\n<<<API_CALL>>>\n{\"api\":\"<knowledge|memory|conversation|tutor|observe>\",\"action\":\"<action_name>\",\"params\":{}}\n<<<END_API_CALL>>>\n\nVERSION RULES\n- knowledge actions may use {\"version\":\"latest\"}, {\"version\":0}, or {\"version\":1+} as appropriate.\n- memory is non-versioned; do not pass version for memory actions.\n- observe.observe requires an updated target version (not \"latest\" and not 0) and non-empty context.\n- observe.observe_branch requires an updated main index or dotted buffer namespace like \"2.1\", plus non-empty computation/context.\n- observe.replace_observation uses a main-chain updated version only; do not use buffer namespaces.\n\nACTION PARAMS\n- knowledge: list_versions {}; read_version {version?}; create_version {target, content, description?}; find_node/find_all_nodes {path, version?}; insert_node {node, position, version?, parent_path?}; replace_node {path, new_node, version?}; delete_node {path, version?}; move_node {source_path, target_path, position, version?}; compute {expression, version?}; close {version?}\n- memory: read {}; all other actions mirror knowledge shapes, but omit `version`.\n- conversation: clear_context {keep_system_prompt?, add_message?}; delete_message {index}. `message`/`add_message` objects use {role, content}. Tutor can explain more (modify_, append_, insert_, and read_message) actions if needed. \n- tutor: send {message} with a non-empty string.\n- observe: observe {version, computation, context}; observe_branch {version, computation, context}; replace_observation {version, replacements:[{observation_index, replacement_computation}]}\n\nPATH RULES\n- Use XPath only to search (`//FunctionDef[name]`, `//ClassDef[Foo]`). Use actionable paths only to edit (`[2]`, `[2]/body`, `[2]/body/body[0]`).\n- After `find_node`/`find_all_nodes`, copy the returned actionable `path` into edit params.\n- For inside insertion, use `<path>/body` as `parent_path`. For sibling insertion, use the sibling path as `parent_path` with `position: \"before\"` or `\"after\"`. Use `parent_path: \"\"` for module-level insertion only with `position: \"start\"`, `position: \"end\"`, or an integer index.\n- `find_all_nodes` with `path: \"\"` returns a compact overview grouped by kind.\n\nEDITING NOTES\n- Prefer small, executable improvements and testable computations.\n\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"# Test CST edge cases\\n\\nMAX_SIZE = 100\\nDEFAULT_NAME = \\\"test\\\"\\n\\nclass Calculator:\\n    \\\"\\\"\\\"A simple calculator class\\\"\\\"\\\"\\n    \\n    def __init__(self):\\n        self.result = 0\\n    \\n    def add(self, value):\\n        \\\"\\\"\\\"Add a value\\\"\\\"\\\"\\n        self.result += value\\n        return self.result\\n    \\n    def multiply(self, value):\\n        \\\"\\\"\\\"Multiply the result\\\"\\\"\\\"\\n        self.result *= value\\n        return self.result\\n\\ndef process_data(data):\\n    \\\"\\\"\\\"Process input data\\\"\\\"\\\"\\n    if len(data) > MAX_SIZE:\\n        return \\\"Too large\\\"\\n    return data.upper()\\n\\ndef validate_input(value):\\n    \\\"\\\"\\\"Validate input value\\\"\\\"\\\"\\n    return value is not None\", \"description\": \"Initial module for edge case testing\"}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"version\": 1, \"message\": \"Created new version\", \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"replace_node\", \"params\": {\"path\": \"[3]\", \"new_node\": \"def handle_data(data):\\n    \\\"\\\"\\\"Process input data\\\"\\\"\\\"\\n    if len(data) > MAX_SIZE:\\n        return \\\"Too large\\\"\\n    return data.upper()\", \"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"def_id\": \"03-19T14:07:34.604003\", \"edit_number\": 4, \"version\": 1, \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"replace_node\", \"params\": {\"path\": \"[2]\", \"new_node\": \"class ComputeEngine:\\n    \\\"\\\"\\\"A simple calculator class\\\"\\\"\\\"\\n    \\n    def __init__(self):\\n        self.result = 0\\n    \\n    def add(self, value):\\n        \\\"\\\"\\\"Add a value\\\"\\\"\\\"\\n        self.result += value\\n        return self.result\\n    \\n    def multiply(self, value):\\n        \\\"\\\"\\\"Multiply the result\\\"\\\"\\\"\\n        self.result *= value\\n        return self.result\", \"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"def_id\": \"03-19T14:07:34.877579\", \"edit_number\": 8, \"version\": 1, \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"replace_node\", \"params\": {\"path\": \"[0]\", \"new_node\": \"MAX_SIZE = 200\", \"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"def_id\": \"03-19T14:07:35.093627\", \"edit_number\": 12, \"version\": 1, \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"replace_node\", \"params\": {\"path\": \"[2]/body/body[2]\", \"new_node\": \"\", \"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"message\": \"Successfully deleted node at [2]/body/body[2]\", \"definition_id\": \"03-19T14:07:35.150354\", \"deleted_def_ids\": [\"03-19T14:07:34.860815\"], \"edit_info\": {\"start\": 179, \"end\": 282, \"original_length\": 628, \"new_length\": 515, \"operation\": \"delete\"}, \"version\": 1, \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"replace_node\", \"params\": {\"path\": \"[1]\", \"new_node\": \"DEFAULT_NAME = \\\"production\\\"\", \"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"def_id\": \"03-19T14:07:35.375288\", \"edit_number\": 18, \"version\": 1, \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"replace_node\", \"params\": {\"path\": \"[999]\", \"new_node\": \"def modified_function():\\n    pass\", \"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"error\", \"message\": \"Invalid module body index in path '[999]': Index 999 is out of range for module body (size: 5)\"}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"replace_node\", \"params\": {\"path\": \"[2]\", \"new_node\": \"class ComputeEngine:\\n    \\\"\\\"\\\"Enhanced compute engine\\\"\\\"\\\"\\n    \\n    def __init__(self):\\n        self.result = 0\\n        self.history = []\\n    \\n    def add(self, value):\\n        \\\"\\\"\\\"Add with history tracking\\\"\\\"\\\"\\n        self.result += value\\n        self.history.append((\\\"add\\\", value))\\n        return self.result\", \"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"def_id\": \"03-19T14:07:35.627923\", \"edit_number\": 22, \"version\": 1, \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"read_version\", \"params\": {\"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"content\": \"# Test CST edge cases\\n\\nMAX_SIZE = 200\\nDEFAULT_NAME = \\\"production\\\"\\nclass ComputeEngine:\\n    \\\"\\\"\\\"Enhanced compute engine\\\"\\\"\\\"\\n    \\n    def __init__(self):\\n        self.result = 0\\n        self.history = []\\n    \\n    def add(self, value):\\n        \\\"\\\"\\\"Add with history tracking\\\"\\\"\\\"\\n        self.result += value\\n        self.history.append((\\\"add\\\", value))\\n        return self.result\\ndef handle_data(data):\\n    \\\"\\\"\\\"Process input data\\\"\\\"\\\"\\n    if len(data) > MAX_SIZE:\\n        return \\\"Too large\\\"\\n    return data.upper()\\n\\ndef validate_input(value):\\n    \\\"\\\"\\\"Validate input value\\\"\\\"\\\"\\n    return value is not None\", \"version\": 1}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"engine = ComputeEngine(); engine.add(5)\", \"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"result\": \"Assignment completed: engine\", \"expression\": \"engine = ComputeEngine(); engine.add(5)\"}\n",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 3136,
+      "def_id": "03-19T14:07:34.275789"
+    },
+    {
+      "buffer_type": "add",
+      "start": 3136,
+      "length": 892,
+      "def_id": "03-19T14:07:34.290163"
+    },
+    {
+      "buffer_type": "add",
+      "start": 4028,
+      "length": 234,
+      "def_id": "03-19T14:07:34.327490"
+    },
+    {
+      "buffer_type": "add",
+      "start": 4262,
+      "length": 297,
+      "def_id": "03-19T14:07:34.336070"
+    },
+    {
+      "buffer_type": "add",
+      "start": 4559,
+      "length": 253,
+      "def_id": "03-19T14:07:34.604837"
+    },
+    {
+      "buffer_type": "add",
+      "start": 4812,
+      "length": 534,
+      "def_id": "03-19T14:07:34.613049"
+    },
+    {
+      "buffer_type": "add",
+      "start": 5346,
+      "length": 253,
+      "def_id": "03-19T14:07:34.882697"
+    },
+    {
+      "buffer_type": "add",
+      "start": 5599,
+      "length": 168,
+      "def_id": "03-19T14:07:34.893946"
+    },
+    {
+      "buffer_type": "add",
+      "start": 5767,
+      "length": 254,
+      "def_id": "03-19T14:07:35.096298"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6021,
+      "length": 167,
+      "def_id": "03-19T14:07:35.104404"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6188,
+      "length": 455,
+      "def_id": "03-19T14:07:35.169872"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6643,
+      "length": 183,
+      "def_id": "03-19T14:07:35.182813"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6826,
+      "length": 254,
+      "def_id": "03-19T14:07:35.376306"
+    },
+    {
+      "buffer_type": "add",
+      "start": 7080,
+      "length": 190,
+      "def_id": "03-19T14:07:35.385569"
+    },
+    {
+      "buffer_type": "add",
+      "start": 7270,
+      "length": 148,
+      "def_id": "03-19T14:07:35.399316"
+    },
+    {
+      "buffer_type": "add",
+      "start": 7418,
+      "length": 483,
+      "def_id": "03-19T14:07:35.411408"
+    },
+    {
+      "buffer_type": "add",
+      "start": 7901,
+      "length": 254,
+      "def_id": "03-19T14:07:35.632945"
+    },
+    {
+      "buffer_type": "add",
+      "start": 8155,
+      "length": 123,
+      "def_id": "03-19T14:07:35.648104"
+    },
+    {
+      "buffer_type": "add",
+      "start": 8278,
+      "length": 714,
+      "def_id": "03-19T14:07:35.662110"
+    },
+    {
+      "buffer_type": "add",
+      "start": 8992,
+      "length": 175,
+      "def_id": "03-19T14:07:35.678450"
+    },
+    {
+      "buffer_type": "add",
+      "start": 9167,
+      "length": 140,
+      "def_id": "03-19T14:07:35.895813"
+    }
+  ]
+}

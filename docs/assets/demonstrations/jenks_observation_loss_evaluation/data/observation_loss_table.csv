@@ -1,0 +1,37 @@
+observation_index,context,latest_loss,updated_loss,loss_delta,score,threshold,threshold_source,p_success,observation_successful
+1,List the 10 largest global car manufacturers,2.390625,1.4765625,0.9140625,0.4818380868927384,0.12854015017957138,jenks_log_ratio,1.0,True
+2,"What is the shortest driving distance (in miles) from Burlington, Vermont, USA to Nelson, British Columbia, Canada?",10.25,9.9375,0.3125,0.03096222560396689,0.12854015017957138,jenks_log_ratio,0.0,False
+3,Add 2 and 3.,5.09375,4.0625,1.03125,0.2262157503511799,0.12854015017957138,jenks_log_ratio,1.0,True
+4,I have twenty-one apples. I get fourteen more apples. How many apples do I have?,3.96875,3.359375,0.609375,0.1666962388908738,0.12854015017957138,jenks_log_ratio,1.0,True
+5,A rock is dropped from a cliff and hits the ground after 3.5 s. From what height (in meters) was it dropped?,9.1875,6.78125,2.40625,0.303682413798222,0.12854015017957138,jenks_log_ratio,1.0,True
+6,"Two students start 60 m apart and walk toward each other at 1.2 m/s and 1.6 m/s. How long until they meet, and where relative to the faster walker do they meet?",4.34375,3.15625,1.1875,0.3193534162894322,0.12854015017957138,jenks_log_ratio,1.0,True
+7,A toy car moves with initial velocity 2 m/s and accelerates at 0.5 m/s^2 for 12 s. What is its final speed and total displacement?,1.953125,1.03125,0.921875,0.6386589952758757,0.12854015017957138,jenks_log_ratio,1.0,True
+8,"A projectile is launched horizontally from a 25 m high table at 4 m/s. How long is it in the air, and how far does it land from the base?",2.15625,1.6875,0.46875,0.2451224580329849,0.12854015017957138,jenks_log_ratio,1.0,True
+9,"A sprinter covers the first 30 m of a race in 5 s with constant acceleration from rest, then runs the next 20 m at the resulting constant speed. How long does the full 50 m take (in seconds)?",3.78125,3.015625,0.765625,0.22624753725180086,0.12854015017957138,jenks_log_ratio,1.0,True
+10,"Alphabetize and title-case these book titles: ['the hobbit', 'a tale of two cities', 'zen and the art of motorcycle maintenance', 'pride and prejudice', 'to kill a mockingbird', '1984', 'the great gatsby'].",4.375,6.15625,-1.78125,-0.3415613061286842,0.12854015017957138,jenks_log_ratio,0.0,False
+11,"A train traveling at 20 m/s begins braking with a constant deceleration of 1.5 m/s^2. How long until it stops, and how far does it go while stopping? Answer in seconds and meters.",3.484375,1.59375,1.890625,0.7821989581758476,0.12854015017957138,jenks_log_ratio,1.0,True
+12,A car starts from rest and accelerates uniformly at 2 m/s^2. How far does it travel in 8 s?,5.5625,4.28125,1.28125,0.2618026244639602,0.12854015017957138,jenks_log_ratio,1.0,True
+13,"A ball is thrown straight up with an initial speed of 15 m/s. How long until it reaches its highest point, and what is that height?",3.796875,2.15625,1.640625,0.5658077581833438,0.12854015017957138,jenks_log_ratio,1.0,True
+14,A bicyclist moves at a constant 6 m/s for 3 minutes. How far do they travel?,5.09375,3.109375,1.984375,0.49359255664221524,0.12854015017957138,jenks_log_ratio,1.0,True
+15,"What is the date and time exactly 1,000,000 seconds after 1900-01-01 00:00:00 UTC?",1.8828125,1.3046875,0.578125,0.36680312107389984,0.12854015017957138,jenks_log_ratio,1.0,True
+16,"How many whole months elapsed between May 1, 1421 and October 8, 1799?",6.71875,6.59375,0.125,0.018779894651596275,0.12854015017957138,jenks_log_ratio,0.0,False
+17,What is our operating system?,4.40625,2.03125,2.375,0.7743726204825311,0.12854015017957138,jenks_log_ratio,1.0,True
+18,A runner slows from 9 m/s to 3 m/s in 4 s with constant acceleration. What is the acceleration and distance covered while slowing?,1.7421875,2.375,-0.6328125,-0.30985592994610295,0.12854015017957138,jenks_log_ratio,0.0,False
+19,Compute factorial of 5,4,6.625,-2.625,-0.5045560107523953,0.12854015017957138,jenks_log_ratio,0.0,False
+20,"What is the shortest driving distance (in miles) from Burlington, Vermont, USA to Nelson, British Columbia, Canada?",9.9375,10.25,-0.3125,-0.030962225603966925,0.12854015017957138,jenks_log_ratio,0.0,False
+21,Add 2 and 3.,4.0625,5.09375,-1.03125,-0.22621575035117997,0.12854015017957138,jenks_log_ratio,0.0,False
+22,A rock is dropped from a cliff and hits the ground after 3.5 s. From what height was it dropped? Answer in meters.,6.78125,9.0625,-2.28125,-0.2899835694400601,0.12854015017957138,jenks_log_ratio,0.0,False
+23,"Two students start 60 m apart and walk toward each other at 1.2 m/s and 1.6 m/s. How long until they meet, and where relative to the faster walker do they meet?",3.15625,4.34375,-1.1875,-0.31935341628943226,0.12854015017957138,jenks_log_ratio,0.0,False
+24,"What is the date and time exactly 1,000,000 seconds after 1900-01-01 00:00:00 UTC?",1.3046875,1.8828125,-0.578125,-0.3668031210738999,0.12854015017957138,jenks_log_ratio,0.0,False
+25,"How many whole months elapsed between May 1, 1421 and October 8, 1799?",6.59375,6.71875,-0.125,-0.01877989465159636,0.12854015017957138,jenks_log_ratio,0.0,False
+26,"A train traveling at 20 m/s begins braking with a constant deceleration of 1.5 m/s^2. How long until it stops, and how far does it go while stopping? Answer in seconds and meters.",1.59375,3.484375,-1.890625,-0.7821989581758477,0.12854015017957138,jenks_log_ratio,0.0,False
+27,A car starts from rest and accelerates uniformly at 2 m/s^2. How far does it travel in 8 s?,4.28125,5.5625,-1.28125,-0.26180262446396024,0.12854015017957138,jenks_log_ratio,0.0,False
+28,"A ball is thrown straight up with an initial speed of 15 m/s. How long until it reaches its highest point, and what is that height? Answer to two decimal places.",1.6796875,2.46875,-0.7890625,-0.38510418545924935,0.12854015017957138,jenks_log_ratio,0.0,False
+29,Count the words in the sentence: 'We depart in three days. It will be 16 days until we reach the Mount Dil ma Dil. Two weeks later we will be famous! Leave your cats and dogs at home. Tell them we are going shopping and will be back soon.',14,14.3125,-0.3125,-0.022075951699199847,0.12854015017957138,jenks_log_ratio,0.0,False
+30,Inspect an ephemeral session object id.,3.015625,3.015625,0,0.0,0.12854015017957138,jenks_log_ratio,0.0,False
+31,Inspect a transient cache token generated at runtime.,3.71875,3.9375,-0.21875,-0.05715841383994864,0.12854015017957138,jenks_log_ratio,0.0,False
+32,Inspect transient code object metadata.,8.5625,8.6875,-0.125,-0.014493007302566864,0.12854015017957138,jenks_log_ratio,0.0,False
+33,Point A is a position 2. Point B is at position 9.13. What is the distance between them?,6.65625,6.65625,0,0.0,0.12854015017957138,jenks_log_ratio,0.0,False
+34,Operating system info,3.796875,3.46875,0.328125,0.09038406146826894,0.12854015017957138,jenks_log_ratio,0.0,False
+35,My name is:,4.46875,4.21875,0.25,0.05756985182147791,0.12854015017957138,jenks_log_ratio,0.0,False
+36,What is the point of it all?,6.15625,6.1875,-0.03125,-0.005063301956546762,0.12854015017957138,jenks_log_ratio,0.0,False

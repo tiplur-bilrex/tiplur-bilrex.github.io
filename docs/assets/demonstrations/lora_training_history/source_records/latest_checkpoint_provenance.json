@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "kind": "adapter_checkpoint",
+  "version_id": "v0007__20260319T2126Z",
+  "created_at": "2026-03-19T21:26:41Z",
+  "save_ordinal": 7,
+  "global_step": 11,
+  "job_name": "unsloth-sft-1773952401",
+  "run_id": "unsloth-sft-1773952401",
+  "base_model_name": "unsloth/gpt-oss-20b-unsloth-bnb-4bit",
+  "code": {
+    "revision": "eb55d49aa12f",
+    "revision_source": "env:WLA_CODE_HASH_EXPECTED",
+    "code_hash_matches": true
+  },
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.1",
+    "peft": "0.18.0"
+  },
+  "metrics": {
+    "reward": 0.03173828125,
+    "train_loss": -7.165947914123535,
+    "rw_sft_loss": -0.6343011856079102,
+    "kl_beta": 0.0,
+    "clip_ratio_mean": 0.9992682933807373,
+    "clip_ratio_min": 0.861416757106781,
+    "clip_ratio_max": 1.1308043003082275,
+    "clip_ratio_low": 0.8,
+    "clip_ratio_high": 1.28,
+    "clip_ratio_low_frac": 0.0,
+    "clip_ratio_high_frac": 0.0
+  },
+  "adapter": {
+    "peft_type": "LORA",
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0,
+    "target_modules_count": 60
+  },
+  "training_data": {
+    "num_examples": 168,
+    "num_observations": 30,
+    "num_definitions": 1824
+  },
+  "training_setup": {
+    "fine_tuning_method": "Reward-weighted SFT on credited llm_output artifacts from successful observations",
+    "serving_setup": "Base model plus the latest LoRA adapter checkpoint",
+    "training_stabilizer": "clip_higher",
+    "training_precision": "bf16",
+    "optimizer": "adamw_8bit",
+    "latest_training_instance_type": "ml.g6e.xlarge",
+    "latest_training_region": "us-east-2"
+  }
+}

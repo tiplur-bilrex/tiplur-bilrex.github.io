@@ -1,0 +1,18 @@
+{
+  "original_buffer": "",
+  "add_buffer": "# Learning module\ndef square_number(number):\n    return number * number\n",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 18,
+      "def_id": "03-19T14:07:00.630482"
+    },
+    {
+      "buffer_type": "add",
+      "start": 18,
+      "length": 54,
+      "def_id": "03-19T14:07:00.669709"
+    }
+  ]
+}

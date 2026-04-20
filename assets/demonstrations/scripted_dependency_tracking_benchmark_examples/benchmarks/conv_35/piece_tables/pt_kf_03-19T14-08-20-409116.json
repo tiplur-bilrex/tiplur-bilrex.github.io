@@ -1,0 +1,12 @@
+{
+  "original_buffer": "",
+  "add_buffer": "def calc(x):\n    return x + 1def calc(x):\n    return x + 2",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 29,
+      "length": 29,
+      "def_id": "03-19T14:08:20.410785"
+    }
+  ]
+}

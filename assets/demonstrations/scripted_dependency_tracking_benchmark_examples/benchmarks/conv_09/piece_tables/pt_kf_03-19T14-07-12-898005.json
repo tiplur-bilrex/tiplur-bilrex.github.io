@@ -1,0 +1,18 @@
+{
+  "original_buffer": "",
+  "add_buffer": "# Dynamic knowledge building test\ndef multiply_values():\n    return x * y\n",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 34,
+      "def_id": "03-19T14:07:12.898906"
+    },
+    {
+      "buffer_type": "add",
+      "start": 34,
+      "length": 40,
+      "def_id": "03-19T14:07:13.287786"
+    }
+  ]
+}

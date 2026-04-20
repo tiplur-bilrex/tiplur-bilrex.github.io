@@ -1,0 +1,940 @@
+{
+  "definitions": {
+    "03-19T14:08:15.378090": {
+      "def_id": "03-19T14:08:15.378090",
+      "content": "[Prompt text omitted in public artifact: placeholder_prompt]",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "prompt_text",
+        "file": "core/prompts/system_prompt_placeholder.md",
+        "key": "system_prompt",
+        "version": "placeholder_prompt"
+      }
+    },
+    "03-19T14:08:15.378652": {
+      "def_id": "03-19T14:08:15.378652",
+      "content": "[Prompt text omitted in public artifact: production_v1]",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "prompt_text",
+        "file": "core/prompts/system_prompt_production_v1.md",
+        "key": "system_prompt",
+        "version": "production_v1"
+      }
+    },
+    "03-19T14:08:15.378753": {
+      "def_id": "03-19T14:08:15.378753",
+      "content": "[Prompt text omitted in public artifact: production_v2]",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "prompt_text",
+        "file": "core/prompts/system_prompt_production_v2.md",
+        "key": "system_prompt",
+        "version": "production_v2"
+      }
+    },
+    "03-19T14:08:15.378879": {
+      "def_id": "03-19T14:08:15.378879",
+      "content": "system_op:pass_prompt",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:08:15.466670"
+      ],
+      "metadata": {
+        "type": "system_op:pass_prompt",
+        "description": "Pass prompt to recipient"
+      }
+    },
+    "03-19T14:08:15.378926": {
+      "def_id": "03-19T14:08:15.378926",
+      "content": "system_op:knowledge:find_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:find_node",
+        "description": "Find single node by path"
+      }
+    },
+    "03-19T14:08:15.378966": {
+      "def_id": "03-19T14:08:15.378966",
+      "content": "system_op:knowledge:find_all_nodes",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:find_all_nodes",
+        "description": "Find all nodes by path"
+      }
+    },
+    "03-19T14:08:15.379005": {
+      "def_id": "03-19T14:08:15.379005",
+      "content": "system_op:knowledge:insert_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:insert_node",
+        "description": "Insert node at path"
+      }
+    },
+    "03-19T14:08:15.379044": {
+      "def_id": "03-19T14:08:15.379044",
+      "content": "system_op:knowledge:replace_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:replace_node",
+        "description": "Replace node at path"
+      }
+    },
+    "03-19T14:08:15.379080": {
+      "def_id": "03-19T14:08:15.379080",
+      "content": "system_op:knowledge:delete_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:delete_node",
+        "description": "Delete node at path"
+      }
+    },
+    "03-19T14:08:15.379120": {
+      "def_id": "03-19T14:08:15.379120",
+      "content": "system_op:knowledge:move_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:move_node",
+        "description": "Move node to new location"
+      }
+    },
+    "03-19T14:08:15.379158": {
+      "def_id": "03-19T14:08:15.379158",
+      "content": "system_op:knowledge:list_versions",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:list_versions",
+        "description": "List knowledge file versions"
+      }
+    },
+    "03-19T14:08:15.379197": {
+      "def_id": "03-19T14:08:15.379197",
+      "content": "system_op:knowledge:read_version",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:read_version",
+        "description": "Read specific knowledge version"
+      }
+    },
+    "03-19T14:08:15.379252": {
+      "def_id": "03-19T14:08:15.379252",
+      "content": "system_op:knowledge:create_version",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:08:15.486899",
+        "03-19T14:08:15.499020",
+        "03-19T14:08:15.515792"
+      ],
+      "metadata": {
+        "type": "system_op:knowledge:create_version",
+        "description": "Create knowledge version"
+      }
+    },
+    "03-19T14:08:15.379290": {
+      "def_id": "03-19T14:08:15.379290",
+      "content": "system_op:knowledge:compute",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:08:15.650669",
+        "03-19T14:08:15.745054",
+        "03-19T14:08:15.832859",
+        "03-19T14:08:15.923764",
+        "03-19T14:08:16.013716",
+        "03-19T14:08:16.101678",
+        "03-19T14:08:16.170137",
+        "03-19T14:08:16.238526"
+      ],
+      "metadata": {
+        "type": "system_op:knowledge:compute",
+        "description": "Execute knowledge computation"
+      }
+    },
+    "03-19T14:08:15.379329": {
+      "def_id": "03-19T14:08:15.379329",
+      "content": "system_op:knowledge:close",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:close",
+        "description": "Close knowledge module"
+      }
+    },
+    "03-19T14:08:15.379395": {
+      "def_id": "03-19T14:08:15.379395",
+      "content": "system_op:tutor:send",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:tutor:send",
+        "description": "Send message to tutor"
+      }
+    },
+    "03-19T14:08:15.379441": {
+      "def_id": "03-19T14:08:15.379441",
+      "content": "system_op:memory:read",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:read",
+        "description": "Read memory contents"
+      }
+    },
+    "03-19T14:08:15.379480": {
+      "def_id": "03-19T14:08:15.379480",
+      "content": "system_op:memory:find_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:find_node",
+        "description": "Find single node by path"
+      }
+    },
+    "03-19T14:08:15.379522": {
+      "def_id": "03-19T14:08:15.379522",
+      "content": "system_op:memory:find_all_nodes",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:find_all_nodes",
+        "description": "Find all nodes by path"
+      }
+    },
+    "03-19T14:08:15.379561": {
+      "def_id": "03-19T14:08:15.379561",
+      "content": "system_op:memory:insert_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:insert_node",
+        "description": "Insert node at path"
+      }
+    },
+    "03-19T14:08:15.379603": {
+      "def_id": "03-19T14:08:15.379603",
+      "content": "system_op:memory:replace_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:replace_node",
+        "description": "Replace node at path"
+      }
+    },
+    "03-19T14:08:15.379646": {
+      "def_id": "03-19T14:08:15.379646",
+      "content": "system_op:memory:delete_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:delete_node",
+        "description": "Delete node at path"
+      }
+    },
+    "03-19T14:08:15.379688": {
+      "def_id": "03-19T14:08:15.379688",
+      "content": "system_op:memory:move_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:move_node",
+        "description": "Move node to new location"
+      }
+    },
+    "03-19T14:08:15.379729": {
+      "def_id": "03-19T14:08:15.379729",
+      "content": "system_op:memory:compute",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:compute",
+        "description": "Execute memory computation"
+      }
+    },
+    "03-19T14:08:15.379772": {
+      "def_id": "03-19T14:08:15.379772",
+      "content": "system_op:memory:close",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:close",
+        "description": "Close memory module"
+      }
+    },
+    "03-19T14:08:15.429218": {
+      "def_id": "03-19T14:08:15.429218",
+      "content": "system_op:conversation:clear_context",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:clear_context",
+        "description": "Clear conversation context"
+      }
+    },
+    "03-19T14:08:15.429900": {
+      "def_id": "03-19T14:08:15.429900",
+      "content": "system_op:conversation:modify_message",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:modify_message",
+        "description": "Modify existing message"
+      }
+    },
+    "03-19T14:08:15.429961": {
+      "def_id": "03-19T14:08:15.429961",
+      "content": "system_op:conversation:delete_message",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:delete_message",
+        "description": "Delete message by index"
+      }
+    },
+    "03-19T14:08:15.429991": {
+      "def_id": "03-19T14:08:15.429991",
+      "content": "system_op:conversation:append_message",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:append_message",
+        "description": "Add message to end"
+      }
+    },
+    "03-19T14:08:15.430017": {
+      "def_id": "03-19T14:08:15.430017",
+      "content": "system_op:conversation:insert_message",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:insert_message",
+        "description": "Insert message at index"
+      }
+    },
+    "03-19T14:08:15.430042": {
+      "def_id": "03-19T14:08:15.430042",
+      "content": "system_op:conversation:read_message",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:read_message",
+        "description": "Read message by selector"
+      }
+    },
+    "03-19T14:08:15.430067": {
+      "def_id": "03-19T14:08:15.430067",
+      "content": "system_op:observe:observe",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:observe:observe",
+        "description": "Observe a computation"
+      }
+    },
+    "03-19T14:08:15.430091": {
+      "def_id": "03-19T14:08:15.430091",
+      "content": "system_op:observe:observe_branch",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:observe:observe_branch",
+        "description": "Observe a computation on a branch namespace"
+      }
+    },
+    "03-19T14:08:15.430114": {
+      "def_id": "03-19T14:08:15.430114",
+      "content": "system_op:observe:replace_observation",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:observe:replace_observation",
+        "description": "Replace observation computation"
+      }
+    },
+    "03-19T14:08:15.430137": {
+      "def_id": "03-19T14:08:15.430137",
+      "content": "system_op:llm:generation",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:08:15.477138",
+        "03-19T14:08:15.526101",
+        "03-19T14:08:15.662086",
+        "03-19T14:08:15.757369",
+        "03-19T14:08:15.843602",
+        "03-19T14:08:15.935350",
+        "03-19T14:08:16.026062",
+        "03-19T14:08:16.112282",
+        "03-19T14:08:16.179824"
+      ],
+      "metadata": {
+        "type": "system_op:llm:generation",
+        "description": "LLM text generation"
+      }
+    },
+    "03-19T14:08:15.430161": {
+      "def_id": "03-19T14:08:15.430161",
+      "content": "system_op:manual_edit",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:manual_edit",
+        "description": "Manual conversation edit via API"
+      }
+    },
+    "03-19T14:08:15.430183": {
+      "def_id": "03-19T14:08:15.430183",
+      "content": "system_op:api_parse_error",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:api_parse_error",
+        "description": "API call parsing error"
+      }
+    },
+    "03-19T14:08:15.430205": {
+      "def_id": "03-19T14:08:15.430205",
+      "content": "system_op:api_error",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:api_error",
+        "description": "Fallback API execution error"
+      }
+    },
+    "03-19T14:08:15.466670": {
+      "def_id": "03-19T14:08:15.466670",
+      "content": "[Prompt-in-context text omitted in public artifact]",
+      "parent_op": "03-19T14:08:15.378879",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.378753"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:15.466670"
+      ],
+      "metadata": {
+        "type": "prompt_in_context"
+      }
+    },
+    "03-19T14:08:15.477138": {
+      "def_id": "03-19T14:08:15.477138",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"# Test general read/write dependency tracking\\n\\n# Initial variable assignment\\ncount = 0\\n\\n# Function to read the variable\\ndef read_count():\\n    return count\\n\\n# Function to write the variable\\ndef write_count(value):\\n    global count\\n    count = value\\n    return value\", \"description\": \"Variable read/write test\"}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:08:15.430137",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.466670"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:15.477138"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-08-15-467080"
+      }
+    },
+    "03-19T14:08:15.486899": {
+      "def_id": "03-19T14:08:15.486899",
+      "content": "",
+      "parent_op": "03-19T14:08:15.379252",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.477138"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:15.486899"
+      ],
+      "metadata": {
+        "type": "knowledge_content",
+        "version_id": "03-19T14-08-15-486794",
+        "description": "Initial empty version",
+        "file": "knowledge_files/kf_03-19T14-08-15-486794.py"
+      }
+    },
+    "03-19T14:08:15.499020": {
+      "def_id": "03-19T14:08:15.499020",
+      "content": "# Test general read/write dependency tracking\n\n# Initial variable assignment\ncount = 0\n\n# Function to read the variable\ndef read_count():\n    return count\n\n# Function to write the variable\ndef write_count(value):\n    global count\n    count = value\n    return value",
+      "parent_op": "03-19T14:08:15.379252",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.477138"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:15.499020"
+      ],
+      "metadata": {
+        "type": "knowledge_content",
+        "version_id": "03-19T14-08-15-498344",
+        "parent_version_id": "03-19T14-08-15-486794",
+        "description": "Variable read/write test",
+        "file": "knowledge_files/kf_03-19T14-08-15-498344.py"
+      }
+    },
+    "03-19T14:08:15.515792": {
+      "def_id": "03-19T14:08:15.515792",
+      "content": "{\"status\": \"success\", \"version\": 1, \"message\": \"Created new version\", \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}",
+      "parent_op": "03-19T14:08:15.379252",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.477138"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:15.515792"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:create_version:result",
+        "conversation_id": "03-19_14-08-15-467080",
+        "is_void": false,
+        "write_def_ids": [
+          "03-19T14:08:15.499020"
+        ]
+      }
+    },
+    "03-19T14:08:15.526101": {
+      "def_id": "03-19T14:08:15.526101",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"x = 42\", \"version\": \"Variable read/write test\"}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:08:15.430137",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.466670",
+        "03-19T14:08:15.515792",
+        "03-19T14:08:15.477138"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:15.526101"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-08-15-467080"
+      }
+    },
+    "03-19T14:08:15.650669": {
+      "def_id": "03-19T14:08:15.650669",
+      "content": "{\"status\": \"success\", \"result\": \"Assignment completed: x\", \"expression\": \"x = 42\"}",
+      "parent_op": "03-19T14:08:15.379290",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.526101"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:15.650669"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-08-15-467080",
+        "is_void": false
+      }
+    },
+    "03-19T14:08:15.662086": {
+      "def_id": "03-19T14:08:15.662086",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"x = 100\", \"version\": 1}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:08:15.430137",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.515792",
+        "03-19T14:08:15.466670",
+        "03-19T14:08:15.650669",
+        "03-19T14:08:15.477138",
+        "03-19T14:08:15.526101"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:15.662086"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-08-15-467080"
+      }
+    },
+    "03-19T14:08:15.745054": {
+      "def_id": "03-19T14:08:15.745054",
+      "content": "{\"status\": \"success\", \"result\": \"Assignment completed: x\", \"expression\": \"x = 100\"}",
+      "parent_op": "03-19T14:08:15.379290",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.662086"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:15.745054"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-08-15-467080",
+        "is_void": false
+      }
+    },
+    "03-19T14:08:15.757369": {
+      "def_id": "03-19T14:08:15.757369",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"x = 200\", \"version\": \"Variable read/write test\"}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:08:15.430137",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.662086",
+        "03-19T14:08:15.745054",
+        "03-19T14:08:15.515792",
+        "03-19T14:08:15.466670",
+        "03-19T14:08:15.650669",
+        "03-19T14:08:15.477138",
+        "03-19T14:08:15.526101"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:15.757369"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-08-15-467080"
+      }
+    },
+    "03-19T14:08:15.832859": {
+      "def_id": "03-19T14:08:15.832859",
+      "content": "{\"status\": \"success\", \"result\": \"Assignment completed: x\", \"expression\": \"x = 200\"}",
+      "parent_op": "03-19T14:08:15.379290",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.757369"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:15.832859"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-08-15-467080",
+        "is_void": false
+      }
+    },
+    "03-19T14:08:15.843602": {
+      "def_id": "03-19T14:08:15.843602",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"x\", \"version\": \"Variable read/write test\"}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:08:15.430137",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.662086",
+        "03-19T14:08:15.745054",
+        "03-19T14:08:15.757369",
+        "03-19T14:08:15.515792",
+        "03-19T14:08:15.466670",
+        "03-19T14:08:15.650669",
+        "03-19T14:08:15.477138",
+        "03-19T14:08:15.832859",
+        "03-19T14:08:15.526101"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:15.843602"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-08-15-467080"
+      }
+    },
+    "03-19T14:08:15.923764": {
+      "def_id": "03-19T14:08:15.923764",
+      "content": "{\"status\": \"success\", \"result\": 200, \"expression\": \"x\"}",
+      "parent_op": "03-19T14:08:15.379290",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.757369",
+        "03-19T14:08:15.843602"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:15.923764"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-08-15-467080",
+        "is_void": false
+      }
+    },
+    "03-19T14:08:15.935350": {
+      "def_id": "03-19T14:08:15.935350",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"x = x + 1\", \"version\": \"Variable read/write test\"}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:08:15.430137",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.662086",
+        "03-19T14:08:15.745054",
+        "03-19T14:08:15.757369",
+        "03-19T14:08:15.515792",
+        "03-19T14:08:15.843602",
+        "03-19T14:08:15.466670",
+        "03-19T14:08:15.650669",
+        "03-19T14:08:15.477138",
+        "03-19T14:08:15.832859",
+        "03-19T14:08:15.923764",
+        "03-19T14:08:15.526101"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:15.935350"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-08-15-467080"
+      }
+    },
+    "03-19T14:08:16.013716": {
+      "def_id": "03-19T14:08:16.013716",
+      "content": "{\"status\": \"success\", \"result\": \"Assignment completed: x\", \"expression\": \"x = x + 1\"}",
+      "parent_op": "03-19T14:08:15.379290",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.757369",
+        "03-19T14:08:15.935350"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:16.013716"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-08-15-467080",
+        "is_void": false
+      }
+    },
+    "03-19T14:08:16.026062": {
+      "def_id": "03-19T14:08:16.026062",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"write_count(x)\", \"version\": \"Variable read/write test\"}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:08:15.430137",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.662086",
+        "03-19T14:08:15.745054",
+        "03-19T14:08:15.757369",
+        "03-19T14:08:15.515792",
+        "03-19T14:08:15.843602",
+        "03-19T14:08:15.935350",
+        "03-19T14:08:15.466670",
+        "03-19T14:08:16.013716",
+        "03-19T14:08:15.650669",
+        "03-19T14:08:15.477138",
+        "03-19T14:08:15.832859",
+        "03-19T14:08:15.923764",
+        "03-19T14:08:15.526101"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:16.026062"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-08-15-467080"
+      }
+    },
+    "03-19T14:08:16.101678": {
+      "def_id": "03-19T14:08:16.101678",
+      "content": "{\"status\": \"success\", \"result\": 201, \"expression\": \"write_count(x)\"}",
+      "parent_op": "03-19T14:08:15.379290",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.499020",
+        "03-19T14:08:15.757369",
+        "03-19T14:08:15.935350",
+        "03-19T14:08:16.026062"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:16.101678"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-08-15-467080",
+        "is_void": false
+      }
+    },
+    "03-19T14:08:16.112282": {
+      "def_id": "03-19T14:08:16.112282",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"count\", \"version\": \"Variable read/write test\"}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:08:15.430137",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.662086",
+        "03-19T14:08:15.745054",
+        "03-19T14:08:15.757369",
+        "03-19T14:08:15.515792",
+        "03-19T14:08:15.843602",
+        "03-19T14:08:15.935350",
+        "03-19T14:08:16.101678",
+        "03-19T14:08:15.466670",
+        "03-19T14:08:16.013716",
+        "03-19T14:08:15.650669",
+        "03-19T14:08:15.477138",
+        "03-19T14:08:15.832859",
+        "03-19T14:08:15.923764",
+        "03-19T14:08:15.526101",
+        "03-19T14:08:16.026062"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:16.112282"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-08-15-467080"
+      }
+    },
+    "03-19T14:08:16.170137": {
+      "def_id": "03-19T14:08:16.170137",
+      "content": "{\"status\": \"success\", \"result\": 201, \"expression\": \"count\"}",
+      "parent_op": "03-19T14:08:15.379290",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.499020",
+        "03-19T14:08:15.757369",
+        "03-19T14:08:15.935350",
+        "03-19T14:08:16.026062",
+        "03-19T14:08:16.112282"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:16.170137"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-08-15-467080",
+        "is_void": false
+      }
+    },
+    "03-19T14:08:16.179824": {
+      "def_id": "03-19T14:08:16.179824",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"read_count()\", \"version\": \"Variable read/write test\"}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:08:15.430137",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.662086",
+        "03-19T14:08:15.745054",
+        "03-19T14:08:15.757369",
+        "03-19T14:08:15.515792",
+        "03-19T14:08:15.843602",
+        "03-19T14:08:15.935350",
+        "03-19T14:08:16.101678",
+        "03-19T14:08:16.170137",
+        "03-19T14:08:16.112282",
+        "03-19T14:08:15.466670",
+        "03-19T14:08:16.013716",
+        "03-19T14:08:15.650669",
+        "03-19T14:08:15.477138",
+        "03-19T14:08:15.832859",
+        "03-19T14:08:15.923764",
+        "03-19T14:08:15.526101",
+        "03-19T14:08:16.026062"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:16.179824"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-08-15-467080"
+      }
+    },
+    "03-19T14:08:16.238526": {
+      "def_id": "03-19T14:08:16.238526",
+      "content": "{\"status\": \"success\", \"result\": 201, \"expression\": \"read_count()\"}",
+      "parent_op": "03-19T14:08:15.379290",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:08:15.499020",
+        "03-19T14:08:15.757369",
+        "03-19T14:08:15.935350",
+        "03-19T14:08:16.026062",
+        "03-19T14:08:16.179824"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:08:16.238526"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-08-15-467080",
+        "is_void": false
+      }
+    }
+  },
+  "indices": {
+    "terminal_definitions": []
+  }
+}

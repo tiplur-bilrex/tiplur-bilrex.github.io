@@ -1,0 +1,12 @@
+{
+  "original_buffer": "",
+  "add_buffer": "def get_test_value():\n    \"\"\"Get test value from memory\"\"\"\n    return \"test_value_from_memory\"",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 94,
+      "def_id": "03-19T14:07:44.690084"
+    }
+  ]
+}

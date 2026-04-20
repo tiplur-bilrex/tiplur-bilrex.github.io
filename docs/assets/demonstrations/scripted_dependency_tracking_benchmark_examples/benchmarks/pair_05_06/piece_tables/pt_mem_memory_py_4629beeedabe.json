@@ -1,0 +1,18 @@
+{
+  "original_buffer": "",
+  "add_buffer": "def store_value(key, value):\n    \"\"\"Store a value with a key\"\"\"\n    if not hasattr(store_value, 'storage'):\n        store_value.storage = {}\n    store_value.storage[key] = value\n    return f\"Stored {key}={value}\"\n\ndef retrieve_value(key):\n    \"\"\"Retrieve a value by key\"\"\"\n    if hasattr(store_value, 'storage') and key in store_value.storage:\n        return store_value.storage[key]\n    return None\ndef store_value(key, value):\n    \"\"\"Store a value with a key (improved version)\"\"\"\n    if not hasattr(store_value, 'storage'):\n        store_value.storage = {}\n    store_value.storage[key] = value\n    store_value.last_key = key\n    return f\"Stored {key}={value} (total: {len(store_value.storage)} items)\"",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 399,
+      "length": 305,
+      "def_id": "03-19T14:07:05.479848"
+    },
+    {
+      "buffer_type": "add",
+      "start": 213,
+      "length": 186,
+      "def_id": "03-19T14:07:04.734454"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+---
+title: "Rewarded Observation 16: Cylinder Volume"
+toc: false
+body-classes: artifact-page
+---
+
+<div class="branch-nav-tree artifact-nav-tree">
+<div class="series-nav branch-child-nav"><div class="branch-child-label">Artifact Packages</div><div class="branch-child-links"><a href="artifacts-scripted-dependency-tracking-benchmark-examples.qmd">Benchmarks</a><a href="artifacts-rewarded-observation-01.qmd">Observation 1</a><a class="current" href="artifacts-rewarded-observation-16.qmd">Observation 16</a><a href="artifacts-rewarded-observation-32.qmd">Observation 32</a><a href="artifacts-jenks-observation-loss-evaluation.qmd">Equality Proxy</a><a href="artifacts-lora-training-history.qmd">LoRA History</a></div></div>
+</div>
+
+This package archives the sixteenth rewarded observation in the current training sequence. A tutor prompt about the volume of a cylinder in cubic meters promotes a version that adds the needed cylinder-volume computation.
+
+Download bundle:
+
+- [rewarded_observation_16_cylinder_volume.zip (2.41 MB)](assets/demonstrations/rewarded_observation_16_cylinder_volume.zip){download="rewarded_observation_16_cylinder_volume.zip"}
+
+{{< include includes/generated/rewarded_observation_16_cylinder_volume_knowledge_change_diff.qmd >}}
+
+## Observation Summary
+
+<div class="observation-summary-panel">
+<p class="observation-summary-explainer" style="margin: 0 0 0.8rem;">
+Latest <em>(f)</em> is the incumbent theory; Updated <em>(f′)</em> is the candidate being evaluated.
+</p>
+
+<div class="observation-shared-inputs">
+<div class="observation-summary-card">
+<p class="observation-summary-card-label">Computation</p>
+<p><code class="observation-inline-code">round(cylinder_volume_m3(0.05, 0.20), 6)</code></p>
+</div>
+<div class="observation-summary-card">
+<p class="observation-summary-card-label">Prompt Context</p>
+<p>A cylinder has a radius of 0.05 meters and a height of 0.20 meters. What is its volume in cubic meters, rounded to 6 decimal places? Reply exactly: The volume is &lt;value&gt; cubic meters.</p>
+</div>
+</div>
+
+<div class="observation-comparison-row">
+<div class="observation-summary-card">
+<p class="observation-summary-card-label">Latest Result</p>
+<p><code class="observation-inline-code">Error: Computation failed: name 'cylinder_volume_m3' is not defined</code></p>
+</div>
+<div class="observation-summary-card">
+<p class="observation-summary-card-label">Updated Result</p>
+<p><code class="observation-inline-code">0.001571</code></p>
+</div>
+</div>
+
+<div class="observation-summary-card observation-sensor-card">
+<p class="observation-summary-card-label">Sensor Result</p>
+<p><code class="observation-inline-code">The volume is 0.001571 cubic meters.</code></p>
+</div>
+
+<div class="observation-comparison-row">
+<div class="observation-summary-card observation-centered-card">
+<p class="observation-summary-card-label">Latest Loss</p>
+<p><code class="observation-inline-code">3.312</code></p>
+</div>
+<div class="observation-summary-card observation-centered-card">
+<p class="observation-summary-card-label">Updated Loss</p>
+<p><code class="observation-inline-code">1.516</code></p>
+</div>
+</div>
+
+<div class="observation-decision-row">
+<div class="observation-summary-card observation-metric-card observation-centered-card">
+<span class="observation-summary-metric-label">Threshold</span>
+<span class="observation-summary-metric-value">0.196</span>
+</div>
+<div class="observation-summary-card observation-metric-card observation-centered-card">
+<span class="observation-summary-metric-label">Score</span>
+<span class="observation-summary-metric-value">+0.782</span>
+</div>
+</div>
+
+<p class="observation-summary-explainer">`Score` measures how much the updated theory improves on the latest version. When Score exceeds `Threshold`, the observation succeeds and the update is promoted. See [Equality Proxy](./artifacts-jenks-observation-loss-evaluation.html) for calibration details.</p>
+</div>
+
+## Reward DAG Preview
+
+This diagram traces how reward flows backward from the successful output through the code changes that made it possible. ![First payout-step reward DAG for observation 16, rooted at the rewarded output. The blue node is the rewarded root, the gold node is the payout recipient group, the red nodes are the immediate upstream edit definitions, and the dotted continuation marks the remaining upstream lineage outside this cropped first-slice view.](assets/demonstrations/rewarded_observation_16_cylinder_volume/observation_and_reward/reward_root_slice.svg){width="100%"}
+
+## Observation and Reward Files
+
+- [package_manifest.json (3.97 KB)](assets/demonstrations/rewarded_observation_16_cylinder_volume/package_manifest.json): Package metadata for this curated artifact bundle.
+- [obs_03-13_16-14-47-434004.json (169 KB)](assets/demonstrations/rewarded_observation_16_cylinder_volume/observation_and_reward/obs_03-13_16-14-47-434004.json): Full observation record including prompt context, latest vs updated outputs, reward state, and loss evaluation.
+- [ancestry_graph.json (1.85 MB)](assets/demonstrations/rewarded_observation_16_cylinder_volume/observation_and_reward/ancestry_graph.json): Archived ancestry graph for this observation, including node-level reward attribution and lineage.
+- [iterative_payout_trace.json.gz (2.53 MB)](assets/demonstrations/rewarded_observation_16_cylinder_volume/observation_and_reward/iterative_payout_trace.json.gz): Gzip-compressed original recursive payout trace for this observation, including per-root payout steps, interface transfers, absorbing-group payouts, and terminal llm_output weights. This observation has 2805 payout steps and 551 terminal absorbing definitions.
+- [reward_root_slice.svg (246 KB)](assets/demonstrations/rewarded_observation_16_cylinder_volume/observation_and_reward/reward_root_slice.svg): First payout-step reward DAG SVG for this observation.
+
+## Knowledge (Theory) Files
+
+In these implementation artifacts, `knowledge` is the runtime name for the essay's executable theory module.
+
+- [kf_03-13T15-48-25-648687.py (14.4 KB)](assets/demonstrations/rewarded_observation_16_cylinder_volume/knowledge_files/kf_03-13T15-48-25-648687.py): Latest knowledge/theory version immediately before this observation.
+- [kf_03-13T16-01-10-289415.py (14.7 KB)](assets/demonstrations/rewarded_observation_16_cylinder_volume/knowledge_files/kf_03-13T16-01-10-289415.py): Promoted knowledge/theory version produced by this observation.
+- [change.diff (605 B)](assets/demonstrations/rewarded_observation_16_cylinder_volume/knowledge_files/change.diff): Unified diff between the latest pre-observation theory version and the promoted theory version.
+- [versions.json (27.4 KB)](assets/demonstrations/rewarded_observation_16_cylinder_volume/knowledge_files/versions.json): Full knowledge/theory version ledger.

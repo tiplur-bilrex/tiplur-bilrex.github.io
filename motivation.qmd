@@ -1,0 +1,75 @@
+---
+title: "Motivation"
+toc: false
+body-classes: reading-page
+---
+
+## World Learning Algorithm
+
+Original publication date: [May 11, 2025](https://x.com/tiplur_bilrex/status/1921449086105899350?s=20)
+
+**Relevance:** This is the theory that inspired the current 'Theory Learner' prototype defined in the 'Aim of Science' essay. It defines a distinct Critical Rationalist (agreement-based) learning algorithm and a concept for optimizing an LLM to generate and observe better, more useful theories of the physical world.
+
+<iframe src="assets/prior_work/world_learning_algorithm.pdf" title="World Learning Algorithm PDF" class="pdf-embed" loading="lazy"></iframe>
+
+- [Read PDF](assets/prior_work/world_learning_algorithm.pdf)
+- [Download PDF](assets/prior_work/world_learning_algorithm.pdf){download="world_learning_algorithm.pdf"}
+
+## Explanatory World Model Builder
+
+Original publication date: [Dec 26, 2024](https://x.com/tiplur_bilrex/status/1872500868417003929?s=20)
+
+**Relevance:** A proof-of-concept automated learner designed around a Popperian framing of science. The system learns by automatically querying an LLM that updates a Python knowledge file; objects in that file are composed, computed, and passed back to the LLM to evaluate consistency with reality. It gradually builds a formal model with maximum consistency against the knowledge encoded in the LLM, demonstrating agreement-based selection of better theories of the world. This prototype did not learn useful knowledge on its own, which led to the World Learning Algorithm theory.
+
+<div class="site-video">
+  <video class="site-video-player" controls preload="metadata" playsinline tabindex="0">
+    <source src="assets/videos/202_12_31_demo_video_1080p_1900k.mp4" type="video/mp4">
+    Your browser does not support HTML5 video. You can <a href="assets/videos/202_12_31_demo_video_1080p_1900k.mp4">download the video</a>.
+  </video>
+</div>
+
+Project GitHub: [https://github.com/tiplur-bilrex/ewm_learner](https://github.com/tiplur-bilrex/ewm_learner)
+
+## Applied Fallibilism Concept
+
+Original publication date: [Dec 3, 2023](https://x.com/tiplur_bilrex/status/1731478077291557218?s=20)
+<p>Original essay on <a href="https://join.tlon.io/0v7.0rtqo.vuiqt.ttjvu.kj66v.56o5e">Urbit</a></p>
+
+**Relevance:** A blog series where I first tried to define and contrast Popper's framing of science, his critique of inductive probability, and the progress of probabilistic machine learning. I then proposed a toy Popperian science-learning prototype that led directly to the Explanatory World Model Builder proof of concept.
+
+::: {.part-grid}
+::: {.part-card}
+<a href="applied-fallibilism/part-1.qmd"><img src="assets/applied_fallibilism/headers/part-1-karl-popper.jpg" alt="Part 1 header image" class="part-card-image" loading="lazy" decoding="async"></a>
+
+### [Part 1](applied-fallibilism/part-1.qmd)
+Two Categories of Knowledge
+:::
+
+::: {.part-card}
+<a href="applied-fallibilism/part-2.qmd"><img src="assets/applied_fallibilism/headers/part-2-alchemist.jpg" alt="Part 2 header image" class="part-card-image" loading="lazy" decoding="async"></a>
+
+### [Part 2](applied-fallibilism/part-2.qmd)
+Design Principles for an Explanatory World Model (and for AGI)
+:::
+
+::: {.part-card}
+<a href="applied-fallibilism/part-3.qmd"><img src="assets/applied_fallibilism/headers/part-3-neural-network.png" alt="Part 3 header image" class="part-card-image" loading="lazy" decoding="async"></a>
+
+### [Part 3](applied-fallibilism/part-3.qmd)
+Comparison with Present AI Methods
+:::
+
+::: {.part-card}
+<a href="applied-fallibilism/part-4.qmd"><img src="assets/applied_fallibilism/headers/part-4-crystal-ball.jpg" alt="Part 4 header image" class="part-card-image" loading="lazy" decoding="async"></a>
+
+### [Part 4](applied-fallibilism/part-4.qmd)
+Predictions
+:::
+
+::: {.part-card}
+<a href="applied-fallibilism/part-5.qmd"><img src="assets/applied_fallibilism/headers/part-5-kristalizacija.jpg" alt="Part 5 header image" class="part-card-image" loading="lazy" decoding="async"></a>
+
+### [Part 5](applied-fallibilism/part-5.qmd)
+A Toy Example: Automating Construction of an Explanatory Knowledge Structure Using an LLM
+:::
+:::

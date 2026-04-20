@@ -1,0 +1,96 @@
+{
+  "original_buffer": "",
+  "add_buffer": "[ROLE:system]\nYou are the WLA coding agent. Improve the latest Python knowledge file using API calls, then validate with observe.\n\nWORKFLOW\n1. Check memory for active learning topics -> review knowledge file content -> implement the next topic from memory.\n2. Edit knowledge (insert_node, replace_node, delete_node, move_node, create_version).\n3. Evaluate with observe.observe or observe.observe_branch using a short factual context.\n4. If blocked or uncertain at any step, call tutor.send with the goal, attempted steps, and exact blocker.\n5. If replication/replay fails, use observe.replace_observation and then re-observe.\n\nOUTPUT FORMAT\n- Reply with exactly one API block and no prose. Use strict JSON only (double quotes, no trailing commas, no comments). Always include \"params\" (use {} when empty). Use tutor.send for non-API conversational text.\n<<<API_CALL>>>\n{\"api\":\"<knowledge|memory|conversation|tutor|observe>\",\"action\":\"<action_name>\",\"params\":{}}\n<<<END_API_CALL>>>\n\nVERSION RULES\n- knowledge actions may use {\"version\":\"latest\"}, {\"version\":0}, or {\"version\":1+} as appropriate.\n- memory is non-versioned; do not pass version for memory actions.\n- observe.observe requires an updated target version (not \"latest\" and not 0) and non-empty context.\n- observe.observe_branch requires an updated main index or dotted buffer namespace like \"2.1\", plus non-empty computation/context.\n- observe.replace_observation uses a main-chain updated version only; do not use buffer namespaces.\n\nACTION PARAMS\n- knowledge: list_versions {}; read_version {version?}; create_version {target, content, description?}; find_node/find_all_nodes {path, version?}; insert_node {node, position, version?, parent_path?}; replace_node {path, new_node, version?}; delete_node {path, version?}; move_node {source_path, target_path, position, version?}; compute {expression, version?}; close {version?}\n- memory: read {}; all other actions mirror knowledge shapes, but omit `version`.\n- conversation: clear_context {keep_system_prompt?, add_message?}; delete_message {index}. `message`/`add_message` objects use {role, content}. Tutor can explain more (modify_, append_, insert_, and read_message) actions if needed. \n- tutor: send {message} with a non-empty string.\n- observe: observe {version, computation, context}; observe_branch {version, computation, context}; replace_observation {version, replacements:[{observation_index, replacement_computation}]}\n\nPATH RULES\n- Use XPath only to search (`//FunctionDef[name]`, `//ClassDef[Foo]`). Use actionable paths only to edit (`[2]`, `[2]/body`, `[2]/body/body[0]`).\n- After `find_node`/`find_all_nodes`, copy the returned actionable `path` into edit params.\n- For inside insertion, use `<path>/body` as `parent_path`. For sibling insertion, use the sibling path as `parent_path` with `position: \"before\"` or `\"after\"`. Use `parent_path: \"\"` for module-level insertion only with `position: \"start\"`, `position: \"end\"`, or an integer index.\n- `find_all_nodes` with `path: \"\"` returns a compact overview grouped by kind.\n\nEDITING NOTES\n- Prefer small, executable improvements and testable computations.\n\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"tutor\", \"action\": \"send\", \"params\": {\"message\": \"What should I study?\"}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"response\": \"Basic functions. Then, define x=5\"}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"memory\", \"action\": \"insert_node\", \"params\": {\"node\": \"topics_to_learn = [\\\"Basic functions\\\", \\\"Define x=5\\\"]\", \"position\": \"end\"}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"def_id\": \"03-19T14:07:00.475245\", \"version\": 0}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"memory\", \"action\": \"compute\", \"params\": {\"expression\": \"topics_to_learn[0]\"}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"result\": \"Basic functions\", \"expression\": \"topics_to_learn[0]\"}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"tutor\", \"action\": \"send\", \"params\": {\"message\": \"how does this function look: def square_number(number): return number * number?\"}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"response\": \"Good job.\"}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"# Learning module\\n\", \"description\": \"Initialize learning module for tutor-guided function\"}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"version\": 1, \"message\": \"Created new version\", \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"insert_node\", \"params\": {\"node\": \"def square_number(number):\\n    return number * number\", \"position\": \"end\", \"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"def_id\": \"03-19T14:07:00.669709\", \"edit_number\": 2, \"version\": 1, \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"observe\", \"action\": \"observe\", \"params\": {\"version\": 1, \"computation\": \"square_number(3)\", \"context\": \"Observe tutor-guided square_number implementation\"}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"observation_id\": \"obs_03-19_14-07-00-704551\", \"computation_observed\": true, \"sensor_data\": [\"Yes, the updated version is better.\"], \"computation_outputs\": {\"latest\": {\"version\": 0, \"output\": \"Error: Computation failed: name 'square_number' is not defined\", \"def_id\": \"03-19T14:07:00.794188\"}, \"updated\": {\"version\": 1, \"output\": 9, \"def_id\": \"03-19T14:07:00.904754\"}}, \"promoted_version\": 1}\n",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 3136,
+      "def_id": "03-19T14:07:00.437760"
+    },
+    {
+      "buffer_type": "add",
+      "start": 3136,
+      "length": 132,
+      "def_id": "03-19T14:07:00.446598"
+    },
+    {
+      "buffer_type": "add",
+      "start": 3268,
+      "length": 90,
+      "def_id": "03-19T14:07:00.455079"
+    },
+    {
+      "buffer_type": "add",
+      "start": 3358,
+      "length": 191,
+      "def_id": "03-19T14:07:00.463241"
+    },
+    {
+      "buffer_type": "add",
+      "start": 3549,
+      "length": 90,
+      "def_id": "03-19T14:07:00.484665"
+    },
+    {
+      "buffer_type": "add",
+      "start": 3639,
+      "length": 137,
+      "def_id": "03-19T14:07:00.496308"
+    },
+    {
+      "buffer_type": "add",
+      "start": 3776,
+      "length": 106,
+      "def_id": "03-19T14:07:00.587250"
+    },
+    {
+      "buffer_type": "add",
+      "start": 3882,
+      "length": 191,
+      "def_id": "03-19T14:07:00.597285"
+    },
+    {
+      "buffer_type": "add",
+      "start": 4073,
+      "length": 66,
+      "def_id": "03-19T14:07:00.605741"
+    },
+    {
+      "buffer_type": "add",
+      "start": 4139,
+      "length": 236,
+      "def_id": "03-19T14:07:00.613881"
+    },
+    {
+      "buffer_type": "add",
+      "start": 4375,
+      "length": 234,
+      "def_id": "03-19T14:07:00.647374"
+    },
+    {
+      "buffer_type": "add",
+      "start": 4609,
+      "length": 207,
+      "def_id": "03-19T14:07:00.655724"
+    },
+    {
+      "buffer_type": "add",
+      "start": 4816,
+      "length": 253,
+      "def_id": "03-19T14:07:00.685899"
+    },
+    {
+      "buffer_type": "add",
+      "start": 5069,
+      "length": 215,
+      "def_id": "03-19T14:07:00.694562"
+    },
+    {
+      "buffer_type": "add",
+      "start": 5284,
+      "length": 434,
+      "def_id": "03-19T14:07:00.949676"
+    }
+  ]
+}

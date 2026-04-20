@@ -1,0 +1,27 @@
+---
+title: "Predictions"
+toc: false
+body-classes: reading-page
+---
+
+<div class="branch-nav-tree">
+<div class="series-nav branch-child-nav"><div class="branch-child-label">Applied Fallibilism</div><div class="branch-child-links"><a href="part-1.qmd">Part 1</a><a href="part-2.qmd">Part 2</a><a href="part-3.qmd">Part 3</a><a class="current" href="part-4.qmd">Part 4</a><a href="part-5.qmd">Part 5</a></div></div>
+</div>
+
+<figure>
+  <img src="../assets/applied_fallibilism/headers/part-4-crystal-ball.jpg" alt="The Crystal Ball (John William Waterhouse)" class="part-header-image">
+  <figcaption><a href="https://upload.wikimedia.org/wikipedia/commons/9/99/John_William_Waterhouse_-_The_Crystal_Ball.JPG">The Crystal Ball (John William Waterhouse)</a></figcaption>
+</figure>
+
+Original publication date: [Dec 3, 2023](https://x.com/tiplur_bilrex/status/1731478077291557218?s=20)
+
+<div class="part-section-map">
+<span class="part-section-map-label">In this part</span>
+<div class="part-section-map-links"><a href="#part4-alignment">AI Alignment</a><a href="#part4-takeoff">AI Takeoff</a><a href="#part4-data-efficiency">Data Efficiency</a><a href="#part4-compute-efficiency">Computational Efficiency</a><a href="#part4-turing-thresholds">Turing Test Thresholds</a><a href="#part4-kolmogorov">Kolmogorov Complexity</a></div>
+</div>
+
+<div class="af-part-body">
+{{< include ../includes/applied-fallibilism/part-4-body.qmd >}}
+</div>
+
+<div class="part-pager"><a href="part-3.qmd">Previous: Part 3</a><a href="part-5.qmd">Next: Part 5</a></div>

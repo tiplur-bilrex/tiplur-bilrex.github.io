@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Design Principles for an Explanatory World Model (and for AGI)</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-1b746c6a0c29cc93384f211e187dc4db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed reading-page fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Main Essay</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../artifacts.html"> 
+<span class="menu-text">Artifacts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../motivation.html"> 
+<span class="menu-text">Motivation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../contact.html"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Design Principles for an Explanatory World Model (and for AGI)</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="branch-nav-tree">
+<div class="series-nav branch-child-nav">
+<div class="branch-child-label">
+Applied Fallibilism
+</div>
+<div class="branch-child-links">
+<a href="../applied-fallibilism/part-1.html">Part 1</a><a class="current" href="../applied-fallibilism/part-2.html">Part 2</a><a href="../applied-fallibilism/part-3.html">Part 3</a><a href="../applied-fallibilism/part-4.html">Part 4</a><a href="../applied-fallibilism/part-5.html">Part 5</a>
+</div>
+</div>
+</div>
+<figure class="figure">
+<img src="../assets/applied_fallibilism/headers/part-2-alchemist.jpg" alt="The Alchemist (Joseph Wright of Derby)" class="part-header-image figure-img">
+<figcaption>
+<a href="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Joseph_Wright_of_Derby_The_Alchemist.jpg/800px-Joseph_Wright_of_Derby_The_Alchemist.jpg">The Alchemist (Joseph Wright of Derby)</a>
+</figcaption>
+</figure>
+<p>Original publication date: <a href="https://x.com/tiplur_bilrex/status/1731478077291557218?s=20">Dec 3, 2023</a></p>
+<div class="part-section-map">
+<span class="part-section-map-label">In this part</span>
+<div class="part-section-map-links">
+<a href="#part2-intransitivity">Intransitivity</a><a href="#part2-non-confirmability">Non-Confirmability</a><a href="#part2-data-observation">Data via Explanations</a><a href="#part2-better-explanations">Better Explanations</a><a href="#part2-creativity-strategies">Creativity Strategies</a><a href="#part2-low-vs-high">Low vs High-Dimensional Induction</a>
+</div>
+</div>
+<div class="af-part-body">
+<p>I expect that engineering the automated formation of an explanatory knowledge structure will follow some specific principles. I expect the easiest, and perhaps necessary, way to automate this is by using a high dimensional interrogative knowledge structure (e.g.&nbsp;an LLM). These design principles are derived from the properties of the two categories of knowledge described earlier. These principles also help illustrate the ideas; they can surely be improved upon.</p>
+<section id="part2-intransitivity" class="level3">
+<h3 class="anchored" data-anchor-id="part2-intransitivity">Intransitivity of Inductive Constraint</h3>
+<ul>
+<li><p>Observation (the mapping of a pattern within a knowledge-storing information media to a pattern in input data), when mapped to an assertive knowledge structure (possibly with an interrogative intermediary – a generalization of the data), has accompanying implicit or explicit explanatory context (the circumstance of the observation). The observation only constrains the statements that have causal relationships to it. That is, data can only constrain the statements that can be consistent or inconsistent with an observation in a specific circumstance.</p>
+<ul>
+<li><p>Assertive knowledge is essentially probing or feeling whether its rigid statements ‘fit’ within the physical world, not adjusting them to the shapes of observed data. The statements cannot have Bayesian credences. If an explanatory structure observes data (e.g.&nbsp;results of a scientific experiment), the results constrain the statements that are causally related (the statements constituting the hypothesis and methodology).</p></li>
+<li><p>In the case of an assertive knowledge structure learning from an LLM, the output of an LLM (equivalent to experimental results) constrains the statements causally related to the generation of the prompt (e.g.&nbsp;an assertive knowledge structure that has learned the statements: “microwave ovens heat material” and “styrofoam is a material”, asking an LLM “does a microwave oven heat styrofoam?”; if the answer is “no” one of the assertive statements requires further constraint).</p></li>
+</ul></li>
+</ul>
+</section>
+<section id="part2-non-confirmability" class="level3">
+<h3 class="anchored" data-anchor-id="part2-non-confirmability">Non-Confirmability of Knowledge</h3>
+<ul>
+<li><p>Statements and observations are always fallible; they are only accepted as tentatively true.</p></li>
+<li><p>Statements cannot be ‘supported’ and they do not have Bayesian credences; they can only be consistent or not with the observed data.</p></li>
+<li><p>When hypotheses do not fit with observations, either the statement is incorrect or component(s) of the explanatory context of the observation are incorrect.</p>
+<ul>
+<li>Observations can be refuted when their explanatory context is refuted.</li>
+</ul></li>
+<li><p>Statements can never be refuted absolutely. Statements removed from the explanatory model may be archived as historical (self-descriptive) knowledge, or archived as heuristics (e.g.&nbsp;Newtonian gravity).</p></li>
+</ul>
+</section>
+<section id="part2-data-observation" class="level3">
+<h3 class="anchored" data-anchor-id="part2-data-observation">Data Is Observed via Explanatory Structures</h3>
+<ul>
+<li><p>This principle cannot be applied until the explanatory knowledge structure contains sufficient knowledge to give context to data (e.g.&nbsp;the knowledge structure can understand the methodology of an experiment, or the data sources and algorithms used to train an LLM it is learning from). As the explanatory knowledge structure grows it will be able to understand the meaning (context) of the data it receives. Initially the explanatory knowledge structure must naively believe what it is being told (either by a human or an LLM). Eventually it will evaluate data based on accompanying descriptive statements (e.g.&nbsp;“this data was produced by a the CFX Opus 96 Real-Time PCR System” and “the CFX Opus 96 Real-Time PCR System uses Peltier thermoelectric cooling”), and eventually may be able to deduce the context of data it receives without accompanying descriptive statements.</p></li>
+<li><p>Explanatory context of observations or observation sets can be changed, which can change the meaning of the observation data.</p>
+<ul>
+<li>Example: “the primer used in the PCR reaction was inappropriate for the target sequence” or “the temperature in the laboratory was -10° C and outside the operational range of the machine”).</li>
+</ul></li>
+<li><p>Prediction and explanation are symmetric. Compositions of statements can predict (input→output) or explain (output → input) patterns in data.</p></li>
+<li><p>Separation of explanatory assertive knowledge (mechanistic statements) from descriptive assertive knowledge (statements about the state of the world):</p>
+<ul>
+<li><p>Both explanatory and descriptive assertive knowledge are constrained by inductive knowledge; however, separation formalizes the “theory-laden” structure of observation, may help prevent overfitting of the the explanatory world model to a specific learning environment, and may potentiate the re-interpretation of observations via new explanations.</p></li>
+<li><p>Example:</p>
+<ul>
+<li><p>Explanatory memory structure: “A capital city is the municipality holding the seat of government of a country.”</p></li>
+<li><p>Descriptive memory structure: “Tegucigalpa is the capital city of Honduras.”</p></li>
+</ul></li>
+</ul></li>
+<li><p>New assertive statements must contain some unambiguous explanatory content (context):</p>
+<ul>
+<li><p>Statements which lack connection to the world model cannot be added unless context can be found. Disconnected statements are incompatible with the explanatory world model and cannot be computed by it. Excluding disconnected statements like “the sun rises every day because the sun rises every day” may be necessary to prevent overfitting or model collapse during training.</p>
+<ul>
+<li><p>Example 1:</p>
+<ul>
+<li><p>Disconnected statement: “All flums are squirbly.”</p></li>
+<li><p>Contextualized statement: “There exist logical statements that do not describe the physical world. First-order logic consists of the following rules… This input data is a statement of first-order logic that does not describe the physical world: “All flums are squirbly.”</p></li>
+</ul></li>
+<li><p>Example 2: when Van Leeuwenhoek first observed microbes he may have generated a statement like “The microbe is the smallest living structure”, where the term “microbe” had never been used before in science; however, other components of the statement connect it with the greater explanatory structure. Additional explanations can then be connected to the new term, “microbe”.</p></li>
+</ul></li>
+</ul></li>
+<li><p>New assertive statements must be observable:</p>
+<ul>
+<li><p>Observations occur when a statement or statement composition in an assertive knowledge structure maps (or fails to map) to a pattern in data (either from a measuring device or induced from measurement).</p>
+<ul>
+<li>Example: If building an assertive world model using an LLM, adding a new statement to the knowledge of chemical reactions should increase mapping of the assertive knowledge structure to the interrogative knowledge structure (e.g.&nbsp;if the statement “acid + base → salt + water” is generated by the LLM and incorporated into an assertive knowledge structure containing other basic statements about chemistry, like balancing equations, the new statement can be used to generate the chemical equation “HCl + NaOH → NaCl + H2O”, an output that can then be compared to knowledge contained in the LLM).</li>
+</ul></li>
+<li><p>Not every consequence of a new statement needs to be observed in data but the statement must be observable within data we have.</p>
+<ul>
+<li>Example: when Einstein conjectured the general theory of relativity, the theory was observable via its consistency with other knowledge and data, and its explanatory power (see below). Specific consequences of the theory, like the existence of black holes, were not observed until much later.</li>
+</ul></li>
+<li><p>Inconsistency indicates error in a statement and opportunity for statement addition or substitution.</p></li>
+</ul></li>
+<li><p>Assertive statements may include error terms representing stochastic variables.</p>
+<ul>
+<li><p>Error terms may represent entropy inherent in observations. Entropy is predictive or explanatory imprecision with respect to data. Entropy is caused by deficiencies in descriptive and explanatory knowledge (except in the case of quantum mechanical uncertainty). Entropy is practically unavoidable when generating explanations or predictions. The presence of entropy in an observation indicates that additional context can be added or existing explanatory statements may be improved.</p></li>
+<li><p>Error terms are distinct from the other content of explanatory statements because they are fixed to specific explanatory perspectives (context of observations).</p></li>
+<li><p>Example: heighti = b0 + b1agei + εi , where b0 is the intercept, b1 is a parameter that age is multiplied by to obtain a prediction of height, εi is the error term, and i identifies a child. This implies that height is predicted by age, with some error. The error term is derived from the distribution of data that constitute observation from a specific explanatory perspective. Adding additional connections between observation data and explanatory statements (e.g.&nbsp;heighti = (b0 + b1agei) (b2sexi) (b3∑genotypei) … + εi) changes the error. Shifting the explanatory context of data also changes the error (e.g.&nbsp;heighti = length of Procrustes bed + εi).</p></li>
+</ul></li>
+</ul>
+</section>
+<section id="part2-better-explanations" class="level3">
+<h3 class="anchored" data-anchor-id="part2-better-explanations">Optimize Toward Better Explanations</h3>
+<ul>
+<li><p>Better explanations increase explanatory power of the model. This is different from optimizing for predictive success, as in training of LLMs, because better explanations are determined by comparing a world model to the world, not to an environment (context). Incorporating a better explanation may decrease predictive success of the model relative to a specific environment.</p></li>
+<li><p>Replace an old statement with a new statement when the new statement can correct inconsistencies (e.g.&nbsp;if new data causes a statement to conflict with its observation), can resolve a conflict between statements, or substitute the predictions of an old statement while increasing explanatory power .</p>
+<ul>
+<li>Example: The statement “maggots are generated spontaneously from inanimate matter” is observable in some data (e.g.&nbsp;“day 0: no flies seen in garbage can; day 3: 6 flies seen in garbage can”). The statement can be replaced by other statements with greater explanatory power that also reproduce observations (e.g.&nbsp;explanatory statements such as “arthropods lay eggs” “flies are arthropods” “flies develop through sequential stages: egg, larva, pupa and adult” and a descriptive statement “the lid of the garbage can is not sealed”). The new statements constitute a better explanation for the data if the new statements are also consistent with other measured or inferred data)</li>
+</ul></li>
+<li><p>Explanatory power is equivalent to predictive or explanatory resolution. When a statement can describe (allow observation of) some previously unknown mechanic of the world, it increases explanatory power of the knowledge structure.</p>
+<ul>
+<li><p>Example: the addition of the statements constituting Einstein’s field equations enables prediction and explanation of new phenomena, like gravitational lensing and black holes, and finer prediction of previously described phenomena, like the perihelion precession of Mercury.</p></li>
+<li><p>Explanatory power is analogous to the term “reach” as defined by David Deutsch as “the ability of some explanations to solve problems beyond those that they were created to solve”. Interrogative knowledge does not have reach in the absolute sense that assertive knowledge does.</p></li>
+<li><p>A traditional metric of relative information loss (e.g.&nbsp;Akaike information criterion) may be useful for evaluating explanatory power. The method should avoid estimation via Bayesian statistics or using absolute probabilities, neither of which would be compatible with assertive learning.</p></li>
+<li><p>Some metric of how fundamental a statement is with respect to the global knowledge structure may also be useful (e.g.&nbsp;betweenness centrality); more fundamental statements are harder to vary.</p></li>
+</ul></li>
+<li><p>Good explanations tend to be concise.</p>
+<ul>
+<li><p>Because assertive statements are composable and they predict via statement structures, more concise statements generally have greater reach. Thus, parsimony should tend to optimize explanatory power of the model.</p>
+<ul>
+<li>Effective statement generation using an LLM would likely be a process of accreting simple patterns rather than generating complex patterns in a single shot.</li>
+</ul></li>
+<li><p>Conciseness also enables more focused observations and refutations.</p></li>
+<li><p>Example 1: a single point mutation is more likely to be adaptive than many simultaneous point mutations</p></li>
+<li><p>Example 2: Pythagorean theory is more likely to consistent with observations than the set of theories in Pythagoreanism.</p></li>
+</ul></li>
+</ul>
+</section>
+<section id="part2-creativity-strategies" class="level3">
+<h3 class="anchored" data-anchor-id="part2-creativity-strategies">Strategies for Creating New Explanatory Statements</h3>
+<ul>
+<li><p>Mapping an assertive knowledge structure to a high dimensional interrogative knowledge structure:</p>
+<ul>
+<li><p>When the explanatory structure has not recreated regions of the interrogative knowledge structure, that indicates remaining unexplained and learnable patterns in the world. The spaces where the two structures do not overlap indicate where deficiencies in knowledge exist.</p></li>
+<li><p>Example: within a human mind (containing both assertive and interrogative knowledge) we can notice when an intuition about the world lacks explanation, then seek to explain the intuition. An analogous process can conceivably work in an AI.</p></li>
+</ul></li>
+<li><p>Highlighting internal explanatory deficiencies or conflicts:</p>
+<ul>
+<li><p>An explanatory deficiency exists when some explanation is observable in the data but the explanation is poorly connected to the rest of the explanatory world model (e.g.&nbsp;observing that the sun periodically rises and falls while lacking an explanation for why it does so, or lacking an explanation of what the sun is with respect to the earth).</p></li>
+<li><p>When a conflict between explanatory statements is discovered (or emerges once a better explanation is introduced) new explanations can be created specifically for resolving the conflict.</p>
+<ul>
+<li><p>Because inductive constraint is intransitive and because observations have explanatory context, conflicts between patterns in data and patterns in the assertive world model should be tentatively attributed multiple statements. Possible explanations refuted by the data should be labeled as possibly incorrect, then inspected individually (from different directions in the network) until the source of the error can be identified or a better explanation can be substituted.</p></li>
+<li><p>Example 1: New data from the Michelson-Morley experiment were inconsistent with the theory of a luminiferous aether. The theory of the luminiferous aether was later replaced the better theories of special relativity.</p></li>
+<li><p>Example 2: The famous internal explanatory conflict of Achilles and the tortoise. I think this is caused by the mistaken assumption that velocity is not discrete.</p></li>
+<li><p>Example 3: The Algol paradox caused by the mistaken assumption that the masses of binary stars are fixed.</p></li>
+</ul></li>
+<li><p>Notably, sometimes conflicts between statements will only exist between extrapolations or compositions of explanations which are not present in existing (training) data. In this case investigating the conflict may require collection of new data (experimentation); the world model should become capable of generating methods for such experiments.</p></li>
+<li><p>Automated conflict identification may be similar to automated sanity checking of software.</p></li>
+</ul></li>
+<li><p>Identifying and relating common explanatory statements or statement structures:</p>
+<ul>
+<li><p>When explanations for multiple phenomena have identical “shapes”, that may indicate that the phenomena and the explanations for them can be unified.</p></li>
+<li><p>This process may be able to utilize some existing methods of automated code refactoring.</p></li>
+</ul></li>
+</ul>
+</section>
+<section id="part2-low-vs-high" class="level3">
+<h3 class="anchored" data-anchor-id="part2-low-vs-high">Assertive Knowledge Creation: Low vs High-Dimensional Induction</h3>
+<ul>
+<li><p>Low dimensional interrogative knowledge can be used as constrained sensory inputs to an assertive structure (e.g.&nbsp;biological senses). When explanatory knowledge exists, low dimensional interrogative knowledge can be used for experiment (focused data collection and statement testing).</p></li>
+<li><p>High dimensional interrogative knowledge can be used for these same purposes. A high dimensional interrogative structure (especially, and perhaps exclusively, one that is trained on assertive statements) can be used for kickstarting an assertive structure. Patterns of the environment are translated into features within the interrogative structure. The features map to discrete symbols in a natural language that can be used to compose formal assertive statements. The high dimensional interrogative structure has enough encoded patterns to rapidly test/refute many statements without the need to receive new sensory or experimental data.</p>
+<ul>
+<li>Kickstarting may not be complete until the model has an assertive world model sufficient to simulate the mechanics of its environment, including itself, and begin generating new (targeted) experiments to improve its knowledge (by referencing data outside the interrogative knowledge structure).</li>
+</ul></li>
+<li><p>Progress in independent assertive knowledge creation beyond learning from an interrogative knowledge structure and from available data will require a versatile physical vehicle for interacting with the world (either a mechanical body or a proxy like a human body).</p></li>
+</ul>
+</section>
+</div>
+<div class="part-pager">
+<a href="../applied-fallibilism/part-1.html">Previous: Part 1</a><a href="../applied-fallibilism/part-3.html">Next: Part 3</a>
+</div>
+
+
+
+</main> <!-- /main -->
+<script src="assets/site-video.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p><a href="https://x.com/tiplur_bilrex">@tiplur_bilrex</a> • Updated April 2026</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,42 @@
+{
+  "original_buffer": "",
+  "add_buffer": "# Test CST edge cases\n\nMAX_SIZE = 100\nDEFAULT_NAME = \"test\"\n\nclass Calculator:\n    \"\"\"A simple calculator class\"\"\"\n    \n    def __init__(self):\n        self.result = 0\n    \n    def add(self, value):\n        \"\"\"Add a value\"\"\"\n        self.result += value\n        return self.result\n    \n    def multiply(self, value):\n        \"\"\"Multiply the result\"\"\"\n        self.result *= value\n        return self.result\n\ndef process_data(data):\n    \"\"\"Process input data\"\"\"\n    if len(data) > MAX_SIZE:\n        return \"Too large\"\n    return data.upper()\n\ndef validate_input(value):\n    \"\"\"Validate input value\"\"\"\n    return value is not None\ndef handle_data(data):\n    \"\"\"Process input data\"\"\"\n    if len(data) > MAX_SIZE:\n        return \"Too large\"\n    return data.upper()class ComputeEngine:\n    \"\"\"A simple calculator class\"\"\"\n    \n    def __init__(self):\n        self.result = 0\n    \n    def add(self, value):\n        \"\"\"Add a value\"\"\"\n        self.result += value\n        return self.result\n    \n    def multiply(self, value):\n        \"\"\"Multiply the result\"\"\"\n        self.result *= value\n        return self.result\nMAX_SIZE = 200\nDEFAULT_NAME = \"production\"\nclass ComputeEngine:\n    \"\"\"Enhanced compute engine\"\"\"\n    \n    def __init__(self):\n        self.result = 0\n        self.history = []\n    \n    def add(self, value):\n        \"\"\"Add with history tracking\"\"\"\n        self.result += value\n        self.history.append((\"add\", value))\n        return self.result\n",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 23,
+      "def_id": "03-19T14:07:34.310179"
+    },
+    {
+      "buffer_type": "add",
+      "start": 1109,
+      "length": 15,
+      "def_id": "03-19T14:07:35.078137"
+    },
+    {
+      "buffer_type": "add",
+      "start": 1124,
+      "length": 28,
+      "def_id": "03-19T14:07:35.359738"
+    },
+    {
+      "buffer_type": "add",
+      "start": 1152,
+      "length": 305,
+      "def_id": "03-19T14:07:35.611984"
+    },
+    {
+      "buffer_type": "add",
+      "start": 629,
+      "length": 131,
+      "def_id": "03-19T14:07:34.590761"
+    },
+    {
+      "buffer_type": "add",
+      "start": 540,
+      "length": 88,
+      "def_id": "03-19T14:07:34.310179"
+    }
+  ]
+}

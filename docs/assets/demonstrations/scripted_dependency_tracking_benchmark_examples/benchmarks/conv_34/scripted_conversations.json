@@ -1,0 +1,77 @@
+{
+  "benchmark_name": "conv_34",
+  "conversation_numbers": [
+    34
+  ],
+  "script_source": "ALL_CONVERSATIONS benchmark fixture",
+  "conversations": [
+    {
+      "conversation_number": 34,
+      "source_reference": "ALL_CONVERSATIONS[33]",
+      "llm_api_response_count": 3,
+      "canned_tutor_response_count": 1,
+      "turn_count": 4,
+      "turns": [
+        {
+          "turn_index": 1,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 1,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"def branch_value():\\n    return 5\", \"description\": \"Branch base with branch_value()\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "create_version",
+            "params": {
+              "target": "latest",
+              "content": "def branch_value():\n    return 5",
+              "description": "Branch base with branch_value()"
+            }
+          }
+        },
+        {
+          "turn_index": 2,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 2,
+          "raw": "<<<API_CALL>>>{\"api\": \"observe\", \"action\": \"observe_branch\", \"params\": {\"version\": 1, \"computation\": \"branch_value()\", \"context\": \"Observe branch for dependency tracking\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "observe",
+            "action": "observe_branch",
+            "params": {
+              "version": 1,
+              "computation": "branch_value()",
+              "context": "Observe branch for dependency tracking"
+            }
+          }
+        },
+        {
+          "turn_index": 3,
+          "actor": "tutor",
+          "kind": "canned_response",
+          "script_index": 1,
+          "trigger": {
+            "api": "observe",
+            "action": "observe_branch"
+          },
+          "text": "Tutor response for branch observation."
+        },
+        {
+          "turn_index": 4,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 3,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"branch_value()\", \"version\": \"latest\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "compute",
+            "params": {
+              "expression": "branch_value()",
+              "version": "latest"
+            }
+          }
+        }
+      ],
+      "unmatched_tutor_responses": []
+    }
+  ]
+}

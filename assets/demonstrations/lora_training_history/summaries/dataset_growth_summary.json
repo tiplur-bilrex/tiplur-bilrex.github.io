@@ -1,0 +1,61 @@
+{
+  "title": "Dataset growth by saved version",
+  "versions": [
+    {
+      "version_id": "v0001__20260303T0302Z",
+      "save_ordinal": 1,
+      "num_examples": 30,
+      "archive_successful_non_replace_observation_count": 1,
+      "training_dataset_observation_count": 1,
+      "num_definitions": 30
+    },
+    {
+      "version_id": "v0002__20260312T0007Z",
+      "save_ordinal": 2,
+      "num_examples": 124,
+      "archive_successful_non_replace_observation_count": 6,
+      "training_dataset_observation_count": 6,
+      "num_definitions": 508
+    },
+    {
+      "version_id": "v0003__20260313T1659Z",
+      "save_ordinal": 3,
+      "num_examples": 168,
+      "archive_successful_non_replace_observation_count": 12,
+      "training_dataset_observation_count": 12,
+      "num_definitions": 1063
+    },
+    {
+      "version_id": "v0004__20260313T2323Z",
+      "save_ordinal": 4,
+      "num_examples": 168,
+      "archive_successful_non_replace_observation_count": 18,
+      "training_dataset_observation_count": 13,
+      "num_definitions": 1157
+    },
+    {
+      "version_id": "v0005__20260317T1223Z",
+      "save_ordinal": 5,
+      "num_examples": 166,
+      "archive_successful_non_replace_observation_count": 24,
+      "training_dataset_observation_count": 23,
+      "num_definitions": 1353
+    },
+    {
+      "version_id": "v0006__20260318T2120Z",
+      "save_ordinal": 6,
+      "num_examples": 164,
+      "archive_successful_non_replace_observation_count": 28,
+      "training_dataset_observation_count": 28,
+      "num_definitions": 1636
+    },
+    {
+      "version_id": "v0007__20260319T2126Z",
+      "save_ordinal": 7,
+      "num_examples": 168,
+      "archive_successful_non_replace_observation_count": 32,
+      "training_dataset_observation_count": 30,
+      "num_definitions": 1824
+    }
+  ]
+}

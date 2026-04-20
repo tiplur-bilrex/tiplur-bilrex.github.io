@@ -1,0 +1,1137 @@
+{
+  "definitions": {
+    "03-19T14:07:43.621521": {
+      "def_id": "03-19T14:07:43.621521",
+      "content": "[Prompt text omitted in public artifact: placeholder_prompt]",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "prompt_text",
+        "file": "core/prompts/system_prompt_placeholder.md",
+        "key": "system_prompt",
+        "version": "placeholder_prompt"
+      }
+    },
+    "03-19T14:07:43.622045": {
+      "def_id": "03-19T14:07:43.622045",
+      "content": "[Prompt text omitted in public artifact: production_v1]",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "prompt_text",
+        "file": "core/prompts/system_prompt_production_v1.md",
+        "key": "system_prompt",
+        "version": "production_v1"
+      }
+    },
+    "03-19T14:07:43.622108": {
+      "def_id": "03-19T14:07:43.622108",
+      "content": "[Prompt text omitted in public artifact: production_v2]",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "prompt_text",
+        "file": "core/prompts/system_prompt_production_v2.md",
+        "key": "system_prompt",
+        "version": "production_v2"
+      }
+    },
+    "03-19T14:07:43.622216": {
+      "def_id": "03-19T14:07:43.622216",
+      "content": "system_op:pass_prompt",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:07:43.667515"
+      ],
+      "metadata": {
+        "type": "system_op:pass_prompt",
+        "description": "Pass prompt to recipient"
+      }
+    },
+    "03-19T14:07:43.622274": {
+      "def_id": "03-19T14:07:43.622274",
+      "content": "system_op:knowledge:find_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:find_node",
+        "description": "Find single node by path"
+      }
+    },
+    "03-19T14:07:43.622310": {
+      "def_id": "03-19T14:07:43.622310",
+      "content": "system_op:knowledge:find_all_nodes",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:find_all_nodes",
+        "description": "Find all nodes by path"
+      }
+    },
+    "03-19T14:07:43.622364": {
+      "def_id": "03-19T14:07:43.622364",
+      "content": "system_op:knowledge:insert_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:insert_node",
+        "description": "Insert node at path"
+      }
+    },
+    "03-19T14:07:43.622391": {
+      "def_id": "03-19T14:07:43.622391",
+      "content": "system_op:knowledge:replace_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:replace_node",
+        "description": "Replace node at path"
+      }
+    },
+    "03-19T14:07:43.622414": {
+      "def_id": "03-19T14:07:43.622414",
+      "content": "system_op:knowledge:delete_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:delete_node",
+        "description": "Delete node at path"
+      }
+    },
+    "03-19T14:07:43.622434": {
+      "def_id": "03-19T14:07:43.622434",
+      "content": "system_op:knowledge:move_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:move_node",
+        "description": "Move node to new location"
+      }
+    },
+    "03-19T14:07:43.622456": {
+      "def_id": "03-19T14:07:43.622456",
+      "content": "system_op:knowledge:list_versions",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:list_versions",
+        "description": "List knowledge file versions"
+      }
+    },
+    "03-19T14:07:43.622477": {
+      "def_id": "03-19T14:07:43.622477",
+      "content": "system_op:knowledge:read_version",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:read_version",
+        "description": "Read specific knowledge version"
+      }
+    },
+    "03-19T14:07:43.622497": {
+      "def_id": "03-19T14:07:43.622497",
+      "content": "system_op:knowledge:create_version",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:07:43.687236",
+        "03-19T14:07:43.695487",
+        "03-19T14:07:43.711452"
+      ],
+      "metadata": {
+        "type": "system_op:knowledge:create_version",
+        "description": "Create knowledge version"
+      }
+    },
+    "03-19T14:07:43.622518": {
+      "def_id": "03-19T14:07:43.622518",
+      "content": "system_op:knowledge:compute",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:07:44.205620",
+        "03-19T14:07:44.656527",
+        "03-19T14:07:46.098423",
+        "03-19T14:07:46.784621"
+      ],
+      "metadata": {
+        "type": "system_op:knowledge:compute",
+        "description": "Execute knowledge computation"
+      }
+    },
+    "03-19T14:07:43.622538": {
+      "def_id": "03-19T14:07:43.622538",
+      "content": "system_op:knowledge:close",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:close",
+        "description": "Close knowledge module"
+      }
+    },
+    "03-19T14:07:43.622559": {
+      "def_id": "03-19T14:07:43.622559",
+      "content": "system_op:tutor:send",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:tutor:send",
+        "description": "Send message to tutor"
+      }
+    },
+    "03-19T14:07:43.622579": {
+      "def_id": "03-19T14:07:43.622579",
+      "content": "system_op:memory:read",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:read",
+        "description": "Read memory contents"
+      }
+    },
+    "03-19T14:07:43.622598": {
+      "def_id": "03-19T14:07:43.622598",
+      "content": "system_op:memory:find_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:find_node",
+        "description": "Find single node by path"
+      }
+    },
+    "03-19T14:07:43.622617": {
+      "def_id": "03-19T14:07:43.622617",
+      "content": "system_op:memory:find_all_nodes",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:find_all_nodes",
+        "description": "Find all nodes by path"
+      }
+    },
+    "03-19T14:07:43.622636": {
+      "def_id": "03-19T14:07:43.622636",
+      "content": "system_op:memory:insert_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:07:44.690084",
+        "03-19T14:07:44.698989"
+      ],
+      "metadata": {
+        "type": "system_op:memory:insert_node",
+        "description": "Insert node at path"
+      }
+    },
+    "03-19T14:07:43.622657": {
+      "def_id": "03-19T14:07:43.622657",
+      "content": "system_op:memory:replace_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:replace_node",
+        "description": "Replace node at path"
+      }
+    },
+    "03-19T14:07:43.622676": {
+      "def_id": "03-19T14:07:43.622676",
+      "content": "system_op:memory:delete_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:delete_node",
+        "description": "Delete node at path"
+      }
+    },
+    "03-19T14:07:43.622696": {
+      "def_id": "03-19T14:07:43.622696",
+      "content": "system_op:memory:move_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:move_node",
+        "description": "Move node to new location"
+      }
+    },
+    "03-19T14:07:43.622715": {
+      "def_id": "03-19T14:07:43.622715",
+      "content": "system_op:memory:compute",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:07:46.038034"
+      ],
+      "metadata": {
+        "type": "system_op:memory:compute",
+        "description": "Execute memory computation"
+      }
+    },
+    "03-19T14:07:43.622736": {
+      "def_id": "03-19T14:07:43.622736",
+      "content": "system_op:memory:close",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:close",
+        "description": "Close memory module"
+      }
+    },
+    "03-19T14:07:43.637444": {
+      "def_id": "03-19T14:07:43.637444",
+      "content": "system_op:conversation:clear_context",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:clear_context",
+        "description": "Clear conversation context"
+      }
+    },
+    "03-19T14:07:43.637948": {
+      "def_id": "03-19T14:07:43.637948",
+      "content": "system_op:conversation:modify_message",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:modify_message",
+        "description": "Modify existing message"
+      }
+    },
+    "03-19T14:07:43.638012": {
+      "def_id": "03-19T14:07:43.638012",
+      "content": "system_op:conversation:delete_message",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:delete_message",
+        "description": "Delete message by index"
+      }
+    },
+    "03-19T14:07:43.638039": {
+      "def_id": "03-19T14:07:43.638039",
+      "content": "system_op:conversation:append_message",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:07:43.965996",
+        "03-19T14:07:44.025231",
+        "03-19T14:07:44.084391",
+        "03-19T14:07:44.118088",
+        "03-19T14:07:44.415939",
+        "03-19T14:07:44.480672",
+        "03-19T14:07:44.526670",
+        "03-19T14:07:44.564150",
+        "03-19T14:07:46.303178",
+        "03-19T14:07:46.407101",
+        "03-19T14:07:46.446105",
+        "03-19T14:07:46.520579",
+        "03-19T14:07:46.614052",
+        "03-19T14:07:46.692752"
+      ],
+      "metadata": {
+        "type": "system_op:conversation:append_message",
+        "description": "Add message to end"
+      }
+    },
+    "03-19T14:07:43.638062": {
+      "def_id": "03-19T14:07:43.638062",
+      "content": "system_op:conversation:insert_message",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:insert_message",
+        "description": "Insert message at index"
+      }
+    },
+    "03-19T14:07:43.638080": {
+      "def_id": "03-19T14:07:43.638080",
+      "content": "system_op:conversation:read_message",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:read_message",
+        "description": "Read message by selector"
+      }
+    },
+    "03-19T14:07:43.638100": {
+      "def_id": "03-19T14:07:43.638100",
+      "content": "system_op:observe:observe",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:observe:observe",
+        "description": "Observe a computation"
+      }
+    },
+    "03-19T14:07:43.638118": {
+      "def_id": "03-19T14:07:43.638118",
+      "content": "system_op:observe:observe_branch",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:observe:observe_branch",
+        "description": "Observe a computation on a branch namespace"
+      }
+    },
+    "03-19T14:07:43.638135": {
+      "def_id": "03-19T14:07:43.638135",
+      "content": "system_op:observe:replace_observation",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:observe:replace_observation",
+        "description": "Replace observation computation"
+      }
+    },
+    "03-19T14:07:43.638153": {
+      "def_id": "03-19T14:07:43.638153",
+      "content": "system_op:llm:generation",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:07:43.678266",
+        "03-19T14:07:43.720248",
+        "03-19T14:07:44.216986",
+        "03-19T14:07:44.669995",
+        "03-19T14:07:44.711245",
+        "03-19T14:07:46.142750"
+      ],
+      "metadata": {
+        "type": "system_op:llm:generation",
+        "description": "LLM text generation"
+      }
+    },
+    "03-19T14:07:43.638170": {
+      "def_id": "03-19T14:07:43.638170",
+      "content": "system_op:manual_edit",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:manual_edit",
+        "description": "Manual conversation edit via API"
+      }
+    },
+    "03-19T14:07:43.638188": {
+      "def_id": "03-19T14:07:43.638188",
+      "content": "system_op:api_parse_error",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:api_parse_error",
+        "description": "API call parsing error"
+      }
+    },
+    "03-19T14:07:43.638207": {
+      "def_id": "03-19T14:07:43.638207",
+      "content": "system_op:api_error",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:api_error",
+        "description": "Fallback API execution error"
+      }
+    },
+    "03-19T14:07:43.667515": {
+      "def_id": "03-19T14:07:43.667515",
+      "content": "[Prompt-in-context text omitted in public artifact]",
+      "parent_op": "03-19T14:07:43.622216",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:43.622108"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:43.667515"
+      ],
+      "metadata": {
+        "type": "prompt_in_context"
+      }
+    },
+    "03-19T14:07:43.678266": {
+      "def_id": "03-19T14:07:43.678266",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"# Knowledge module that tests collection dependency tracking\\n\\ndef test_list_operations():\\n    \\\"\\\"\\\"Test dependency tracking through list operations\\\"\\\"\\\"\\n    # Test 1: List append with API result\\n    messages = []\\n    result1 = conversation.append_message({'role': 'user', 'content': 'List test 1'})\\n    messages.append(result1)  # Should track result1 dependency\\n    \\n    # Test 2: Multiple appends\\n    result2 = conversation.append_message({'role': 'user', 'content': 'List test 2'})\\n    messages.append(result2)  # Should track result2 dependency\\n    \\n    # Test 3: List without API result (control)\\n    plain_list = []\\n    plain_value = \\\"No API call\\\"\\n    plain_list.append(plain_value)  # Should not track API dependencies\\n    \\n    return {\\n        'messages_count': len(messages),\\n        'plain_list_count': len(plain_list),\\n        'messages': messages  # Return to show dependencies are tracked\\n    }\\n\\ndef test_dict_operations():\\n    \\\"\\\"\\\"Test dependency tracking through dict operations\\\"\\\"\\\"\\n    # Test 1: Dict assignment with API result\\n    results_dict = {}\\n    result1 = conversation.append_message({'role': 'user', 'content': 'Dict test 1'})\\n    results_dict['first'] = result1  # Should track result1 dependency\\n    \\n    # Test 2: Another assignment\\n    result2 = conversation.append_message({'role': 'user', 'content': 'Dict test 2'})\\n    results_dict['second'] = result2  # Should track result2 dependency\\n    \\n    # Test 3: Dict without API result\\n    plain_dict = {}\\n    plain_dict['key'] = \\\"Plain value\\\"  # No API dependency\\n    \\n    return {\\n        'dict_keys': list(results_dict.keys()),\\n        'plain_dict_keys': list(plain_dict.keys()),\\n        'results': results_dict  # Return to show dependencies\\n    }\\n\\ndef test_mixed_operations():\\n    \\\"\\\"\\\"Test complex scenarios with multiple collections\\\"\\\"\\\"\\n    # Create a value with dependencies\\n    api_result = memory.compute(\\\"get_test_value()\\\")\\n    if not api_result:\\n        api_result = \\\"default\\\"\\n    \\n    # Add to various collections\\n    my_list = []\\n    my_dict = {}\\n    my_list.append(api_result)  # Should track memory API dependency\\n    my_dict['data'] = api_result  # Should also track dependency\\n    \\n    # Nested structure\\n    nested = {'list': my_list, 'dict': my_dict}\\n    \\n    return nested\\n\\ndef get_api_result():\\n    \\\"\\\"\\\"Helper function that returns an API result\\\"\\\"\\\"\\n    return conversation.append_message({'role': 'user', 'content': 'From function'})\\n\\ndef test_complex_expressions():\\n    \\\"\\\"\\\"Test complex expression tracking\\\"\\\"\\\"\\n    results = []\\n    \\n    # Test 1: Function call result\\n    results.append(get_api_result())  # Should track through function return\\n    \\n    # Test 2: Attribute access\\n    api_obj = conversation.append_message({'role': 'user', 'content': 'Object test'})\\n    if api_obj and 'status' in api_obj:\\n        results.append(api_obj.get('status'))  # Should track through method call\\n    \\n    # Test 3: Subscript access\\n    api_dict = conversation.append_message({'role': 'user', 'content': 'Dict access test'})\\n    if api_dict and 'message' in api_dict:\\n        results.append(api_dict['message'])  # Should track through subscript\\n    \\n    return {\\n        'result_count': len(results),\\n        'results': results\\n    }\", \"description\": \"Module testing collection dependency tracking with complex expressions\"}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:07:43.638153",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:43.667515"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:43.678266"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-07-43-668032"
+      }
+    },
+    "03-19T14:07:43.687236": {
+      "def_id": "03-19T14:07:43.687236",
+      "content": "",
+      "parent_op": "03-19T14:07:43.622497",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:43.678266"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:43.687236"
+      ],
+      "metadata": {
+        "type": "knowledge_content",
+        "version_id": "03-19T14-07-43-687147",
+        "description": "Initial empty version",
+        "file": "knowledge_files/kf_03-19T14-07-43-687147.py"
+      }
+    },
+    "03-19T14:07:43.695487": {
+      "def_id": "03-19T14:07:43.695487",
+      "content": "# Knowledge module that tests collection dependency tracking\n\ndef test_list_operations():\n    \"\"\"Test dependency tracking through list operations\"\"\"\n    # Test 1: List append with API result\n    messages = []\n    result1 = conversation.append_message({'role': 'user', 'content': 'List test 1'})\n    messages.append(result1)  # Should track result1 dependency\n    \n    # Test 2: Multiple appends\n    result2 = conversation.append_message({'role': 'user', 'content': 'List test 2'})\n    messages.append(result2)  # Should track result2 dependency\n    \n    # Test 3: List without API result (control)\n    plain_list = []\n    plain_value = \"No API call\"\n    plain_list.append(plain_value)  # Should not track API dependencies\n    \n    return {\n        'messages_count': len(messages),\n        'plain_list_count': len(plain_list),\n        'messages': messages  # Return to show dependencies are tracked\n    }\n\ndef test_dict_operations():\n    \"\"\"Test dependency tracking through dict operations\"\"\"\n    # Test 1: Dict assignment with API result\n    results_dict = {}\n    result1 = conversation.append_message({'role': 'user', 'content': 'Dict test 1'})\n    results_dict['first'] = result1  # Should track result1 dependency\n    \n    # Test 2: Another assignment\n    result2 = conversation.append_message({'role': 'user', 'content': 'Dict test 2'})\n    results_dict['second'] = result2  # Should track result2 dependency\n    \n    # Test 3: Dict without API result\n    plain_dict = {}\n    plain_dict['key'] = \"Plain value\"  # No API dependency\n    \n    return {\n        'dict_keys': list(results_dict.keys()),\n        'plain_dict_keys': list(plain_dict.keys()),\n        'results': results_dict  # Return to show dependencies\n    }\n\ndef test_mixed_operations():\n    \"\"\"Test complex scenarios with multiple collections\"\"\"\n    # Create a value with dependencies\n    api_result = memory.compute(\"get_test_value()\")\n    if not api_result:\n        api_result = \"default\"\n    \n    # Add to various collections\n    my_list = []\n    my_dict = {}\n    my_list.append(api_result)  # Should track memory API dependency\n    my_dict['data'] = api_result  # Should also track dependency\n    \n    # Nested structure\n    nested = {'list': my_list, 'dict': my_dict}\n    \n    return nested\n\ndef get_api_result():\n    \"\"\"Helper function that returns an API result\"\"\"\n    return conversation.append_message({'role': 'user', 'content': 'From function'})\n\ndef test_complex_expressions():\n    \"\"\"Test complex expression tracking\"\"\"\n    results = []\n    \n    # Test 1: Function call result\n    results.append(get_api_result())  # Should track through function return\n    \n    # Test 2: Attribute access\n    api_obj = conversation.append_message({'role': 'user', 'content': 'Object test'})\n    if api_obj and 'status' in api_obj:\n        results.append(api_obj.get('status'))  # Should track through method call\n    \n    # Test 3: Subscript access\n    api_dict = conversation.append_message({'role': 'user', 'content': 'Dict access test'})\n    if api_dict and 'message' in api_dict:\n        results.append(api_dict['message'])  # Should track through subscript\n    \n    return {\n        'result_count': len(results),\n        'results': results\n    }",
+      "parent_op": "03-19T14:07:43.622497",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:43.678266"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:43.695487"
+      ],
+      "metadata": {
+        "type": "knowledge_content",
+        "version_id": "03-19T14-07-43-694719",
+        "parent_version_id": "03-19T14-07-43-687147",
+        "description": "Module testing collection dependency tracking with complex expressions",
+        "file": "knowledge_files/kf_03-19T14-07-43-694719.py"
+      }
+    },
+    "03-19T14:07:43.711452": {
+      "def_id": "03-19T14:07:43.711452",
+      "content": "{\"status\": \"success\", \"version\": 1, \"message\": \"Created new version\", \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}",
+      "parent_op": "03-19T14:07:43.622497",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:43.678266"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:43.711452"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:create_version:result",
+        "conversation_id": "03-19_14-07-43-668032",
+        "is_void": false,
+        "write_def_ids": [
+          "03-19T14:07:43.695487"
+        ]
+      }
+    },
+    "03-19T14:07:43.720248": {
+      "def_id": "03-19T14:07:43.720248",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"test_list_operations()\",\"version\": 1}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:07:43.638153",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:43.678266",
+        "03-19T14:07:43.667515",
+        "03-19T14:07:43.711452"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:43.720248"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-07-43-668032"
+      }
+    },
+    "03-19T14:07:43.965996": {
+      "def_id": "03-19T14:07:43.965996",
+      "content": "List test 1",
+      "parent_op": "03-19T14:07:43.638039",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:43.720248",
+        "03-19T14:07:43.695487"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:43.965996"
+      ],
+      "metadata": {
+        "type": "conversation:append:content",
+        "conversation_id": "03-19_14-07-43-668032",
+        "role": "user",
+        "message_index": 4
+      }
+    },
+    "03-19T14:07:44.025231": {
+      "def_id": "03-19T14:07:44.025231",
+      "content": "{\"status\": \"success\", \"action\": \"append_message\", \"new_index\": 4, \"message\": {\"role\": \"user\", \"content\": \"List test 1\"}, \"total_message_count\": 5}",
+      "parent_op": "03-19T14:07:43.638039",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:43.720248",
+        "03-19T14:07:43.695487"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:44.025231"
+      ],
+      "metadata": {
+        "type": "module:conversation:append_message:result",
+        "module_path": "knowledge_files/kf_03-19T14-07-43-694719.py",
+        "write_def_ids": [
+          "03-19T14:07:43.965996"
+        ]
+      }
+    },
+    "03-19T14:07:44.084391": {
+      "def_id": "03-19T14:07:44.084391",
+      "content": "List test 2",
+      "parent_op": "03-19T14:07:43.638039",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:43.720248",
+        "03-19T14:07:43.695487"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:44.084391"
+      ],
+      "metadata": {
+        "type": "conversation:append:content",
+        "conversation_id": "03-19_14-07-43-668032",
+        "role": "user",
+        "message_index": 5
+      }
+    },
+    "03-19T14:07:44.118088": {
+      "def_id": "03-19T14:07:44.118088",
+      "content": "{\"status\": \"success\", \"action\": \"append_message\", \"new_index\": 5, \"message\": {\"role\": \"user\", \"content\": \"List test 2\"}, \"total_message_count\": 6}",
+      "parent_op": "03-19T14:07:43.638039",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:43.720248",
+        "03-19T14:07:43.695487"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:44.118088"
+      ],
+      "metadata": {
+        "type": "module:conversation:append_message:result",
+        "module_path": "knowledge_files/kf_03-19T14-07-43-694719.py",
+        "write_def_ids": [
+          "03-19T14:07:44.084391"
+        ]
+      }
+    },
+    "03-19T14:07:44.205620": {
+      "def_id": "03-19T14:07:44.205620",
+      "content": "{\"status\": \"success\", \"result\": {\"messages_count\": 2, \"plain_list_count\": 1, \"messages\": [{\"status\": \"success\", \"action\": \"append_message\", \"new_index\": 4, \"message\": {\"role\": \"user\", \"content\": \"List test 1\"}, \"total_message_count\": 5}, {\"status\": \"success\", \"action\": \"append_message\", \"new_index\": 5, \"message\": {\"role\": \"user\", \"content\": \"List test 2\"}, \"total_message_count\": 6}]}, \"expression\": \"test_list_operations()\"}",
+      "parent_op": "03-19T14:07:43.622518",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:43.695487",
+        "03-19T14:07:43.720248",
+        "03-19T14:07:44.025231",
+        "03-19T14:07:44.118088"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:44.205620"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-07-43-668032",
+        "is_void": false
+      }
+    },
+    "03-19T14:07:44.216986": {
+      "def_id": "03-19T14:07:44.216986",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"test_dict_operations()\",\"version\": 1}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:07:43.638153",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:43.678266",
+        "03-19T14:07:43.667515",
+        "03-19T14:07:44.084391",
+        "03-19T14:07:44.205620",
+        "03-19T14:07:43.965996",
+        "03-19T14:07:43.720248",
+        "03-19T14:07:43.711452"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:44.216986"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-07-43-668032"
+      }
+    },
+    "03-19T14:07:44.415939": {
+      "def_id": "03-19T14:07:44.415939",
+      "content": "Dict test 1",
+      "parent_op": "03-19T14:07:43.638039",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:44.216986",
+        "03-19T14:07:43.695487"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:44.415939"
+      ],
+      "metadata": {
+        "type": "conversation:append:content",
+        "conversation_id": "03-19_14-07-43-668032",
+        "role": "user",
+        "message_index": 8
+      }
+    },
+    "03-19T14:07:44.480672": {
+      "def_id": "03-19T14:07:44.480672",
+      "content": "{\"status\": \"success\", \"action\": \"append_message\", \"new_index\": 8, \"message\": {\"role\": \"user\", \"content\": \"Dict test 1\"}, \"total_message_count\": 9}",
+      "parent_op": "03-19T14:07:43.638039",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:44.216986",
+        "03-19T14:07:43.695487"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:44.480672"
+      ],
+      "metadata": {
+        "type": "module:conversation:append_message:result",
+        "module_path": "knowledge_files/kf_03-19T14-07-43-694719.py",
+        "write_def_ids": [
+          "03-19T14:07:44.415939"
+        ]
+      }
+    },
+    "03-19T14:07:44.526670": {
+      "def_id": "03-19T14:07:44.526670",
+      "content": "Dict test 2",
+      "parent_op": "03-19T14:07:43.638039",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:44.216986",
+        "03-19T14:07:43.695487"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:44.526670"
+      ],
+      "metadata": {
+        "type": "conversation:append:content",
+        "conversation_id": "03-19_14-07-43-668032",
+        "role": "user",
+        "message_index": 9
+      }
+    },
+    "03-19T14:07:44.564150": {
+      "def_id": "03-19T14:07:44.564150",
+      "content": "{\"status\": \"success\", \"action\": \"append_message\", \"new_index\": 9, \"message\": {\"role\": \"user\", \"content\": \"Dict test 2\"}, \"total_message_count\": 10}",
+      "parent_op": "03-19T14:07:43.638039",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:44.216986",
+        "03-19T14:07:43.695487"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:44.564150"
+      ],
+      "metadata": {
+        "type": "module:conversation:append_message:result",
+        "module_path": "knowledge_files/kf_03-19T14-07-43-694719.py",
+        "write_def_ids": [
+          "03-19T14:07:44.526670"
+        ]
+      }
+    },
+    "03-19T14:07:44.656527": {
+      "def_id": "03-19T14:07:44.656527",
+      "content": "{\"status\": \"success\", \"result\": {\"dict_keys\": [\"first\", \"second\"], \"plain_dict_keys\": [\"key\"], \"results\": {\"first\": {\"status\": \"success\", \"action\": \"append_message\", \"new_index\": 8, \"message\": {\"role\": \"user\", \"content\": \"Dict test 1\"}, \"total_message_count\": 9}, \"second\": {\"status\": \"success\", \"action\": \"append_message\", \"new_index\": 9, \"message\": {\"role\": \"user\", \"content\": \"Dict test 2\"}, \"total_message_count\": 10}}}, \"expression\": \"test_dict_operations()\"}",
+      "parent_op": "03-19T14:07:43.622518",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:43.695487",
+        "03-19T14:07:44.216986",
+        "03-19T14:07:44.480672",
+        "03-19T14:07:44.564150"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:44.656527"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-07-43-668032",
+        "is_void": false
+      }
+    },
+    "03-19T14:07:44.669995": {
+      "def_id": "03-19T14:07:44.669995",
+      "content": "<<<API_CALL>>>{\"api\": \"memory\", \"action\": \"insert_node\", \"params\": {\"node\": \"def get_test_value():\\n    \\\"\\\"\\\"Get test value from memory\\\"\\\"\\\"\\n    return \\\"test_value_from_memory\\\"\\n\", \"position\": \"end\"}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:07:43.638153",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:44.526670",
+        "03-19T14:07:43.678266",
+        "03-19T14:07:43.667515",
+        "03-19T14:07:44.084391",
+        "03-19T14:07:44.216986",
+        "03-19T14:07:44.205620",
+        "03-19T14:07:43.965996",
+        "03-19T14:07:44.415939",
+        "03-19T14:07:44.656527",
+        "03-19T14:07:43.720248",
+        "03-19T14:07:43.711452"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:44.669995"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-07-43-668032"
+      }
+    },
+    "03-19T14:07:44.690084": {
+      "def_id": "03-19T14:07:44.690084",
+      "content": "{\"type\": \"memory_insert_node\", \"edit_type\": \"path_based_edit\", \"operation\": \"insert_node\", \"file\": \"memory/memory.py\", \"version_id\": \"memory\", \"old_length\": 0, \"new_length\": 94}",
+      "parent_op": "03-19T14:07:43.622636",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:44.669995"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:44.690084"
+      ],
+      "metadata": {
+        "type": "memory_insert_node",
+        "edit_type": "path_based_edit",
+        "file": "memory/memory.py",
+        "operation": "insert_node",
+        "version_id": "memory"
+      }
+    },
+    "03-19T14:07:44.698989": {
+      "def_id": "03-19T14:07:44.698989",
+      "content": "{\"status\": \"success\", \"def_id\": \"03-19T14:07:44.690084\", \"version\": 0}",
+      "parent_op": "03-19T14:07:43.622636",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:44.669995"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:44.698989"
+      ],
+      "metadata": {
+        "type": "conversation:memory:insert_node:result",
+        "conversation_id": "03-19_14-07-43-668032",
+        "is_void": false,
+        "write_def_ids": [
+          "03-19T14:07:44.690084"
+        ]
+      }
+    },
+    "03-19T14:07:44.711245": {
+      "def_id": "03-19T14:07:44.711245",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"test_mixed_operations()\",\"version\": 1}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:07:43.638153",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:44.526670",
+        "03-19T14:07:43.678266",
+        "03-19T14:07:43.667515",
+        "03-19T14:07:44.084391",
+        "03-19T14:07:44.216986",
+        "03-19T14:07:44.205620",
+        "03-19T14:07:44.669995",
+        "03-19T14:07:43.965996",
+        "03-19T14:07:44.415939",
+        "03-19T14:07:44.698989",
+        "03-19T14:07:44.656527",
+        "03-19T14:07:43.720248",
+        "03-19T14:07:43.711452"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:44.711245"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-07-43-668032"
+      }
+    },
+    "03-19T14:07:46.038034": {
+      "def_id": "03-19T14:07:46.038034",
+      "content": "\"test_value_from_memory\"",
+      "parent_op": "03-19T14:07:43.622715",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:44.711245",
+        "03-19T14:07:43.695487",
+        "03-19T14:07:44.690084"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:46.038034"
+      ],
+      "metadata": {
+        "type": "module:memory:compute:result",
+        "module_path": "knowledge_files/kf_03-19T14-07-43-694719.py",
+        "expression": "get_test_value()"
+      }
+    },
+    "03-19T14:07:46.098423": {
+      "def_id": "03-19T14:07:46.098423",
+      "content": "{\"status\": \"success\", \"result\": {\"list\": [\"test_value_from_memory\"], \"dict\": {\"data\": \"test_value_from_memory\"}}, \"expression\": \"test_mixed_operations()\"}",
+      "parent_op": "03-19T14:07:43.622518",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:43.695487",
+        "03-19T14:07:44.690084",
+        "03-19T14:07:44.711245",
+        "03-19T14:07:46.038034"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:46.098423"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-07-43-668032",
+        "is_void": false
+      }
+    },
+    "03-19T14:07:46.142750": {
+      "def_id": "03-19T14:07:46.142750",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"test_complex_expressions()\",\"version\": 1}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:07:43.638153",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:44.526670",
+        "03-19T14:07:43.678266",
+        "03-19T14:07:43.667515",
+        "03-19T14:07:44.084391",
+        "03-19T14:07:44.216986",
+        "03-19T14:07:44.205620",
+        "03-19T14:07:44.669995",
+        "03-19T14:07:43.965996",
+        "03-19T14:07:44.415939",
+        "03-19T14:07:44.698989",
+        "03-19T14:07:44.711245",
+        "03-19T14:07:44.656527",
+        "03-19T14:07:43.720248",
+        "03-19T14:07:43.711452",
+        "03-19T14:07:46.098423"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:46.142750"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-07-43-668032"
+      }
+    },
+    "03-19T14:07:46.303178": {
+      "def_id": "03-19T14:07:46.303178",
+      "content": "From function",
+      "parent_op": "03-19T14:07:43.638039",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:46.142750",
+        "03-19T14:07:43.695487"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:46.303178"
+      ],
+      "metadata": {
+        "type": "conversation:append:content",
+        "conversation_id": "03-19_14-07-43-668032",
+        "role": "user",
+        "message_index": 16
+      }
+    },
+    "03-19T14:07:46.407101": {
+      "def_id": "03-19T14:07:46.407101",
+      "content": "{\"status\": \"success\", \"action\": \"append_message\", \"new_index\": 16, \"message\": {\"role\": \"user\", \"content\": \"From function\"}, \"total_message_count\": 17}",
+      "parent_op": "03-19T14:07:43.638039",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:46.142750",
+        "03-19T14:07:43.695487"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:46.407101"
+      ],
+      "metadata": {
+        "type": "module:conversation:append_message:result",
+        "module_path": "knowledge_files/kf_03-19T14-07-43-694719.py",
+        "write_def_ids": [
+          "03-19T14:07:46.303178"
+        ]
+      }
+    },
+    "03-19T14:07:46.446105": {
+      "def_id": "03-19T14:07:46.446105",
+      "content": "Object test",
+      "parent_op": "03-19T14:07:43.638039",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:46.142750",
+        "03-19T14:07:43.695487"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:46.446105"
+      ],
+      "metadata": {
+        "type": "conversation:append:content",
+        "conversation_id": "03-19_14-07-43-668032",
+        "role": "user",
+        "message_index": 17
+      }
+    },
+    "03-19T14:07:46.520579": {
+      "def_id": "03-19T14:07:46.520579",
+      "content": "{\"status\": \"success\", \"action\": \"append_message\", \"new_index\": 17, \"message\": {\"role\": \"user\", \"content\": \"Object test\"}, \"total_message_count\": 18}",
+      "parent_op": "03-19T14:07:43.638039",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:46.142750",
+        "03-19T14:07:43.695487"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:46.520579"
+      ],
+      "metadata": {
+        "type": "module:conversation:append_message:result",
+        "module_path": "knowledge_files/kf_03-19T14-07-43-694719.py",
+        "write_def_ids": [
+          "03-19T14:07:46.446105"
+        ]
+      }
+    },
+    "03-19T14:07:46.614052": {
+      "def_id": "03-19T14:07:46.614052",
+      "content": "Dict access test",
+      "parent_op": "03-19T14:07:43.638039",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:46.142750",
+        "03-19T14:07:43.695487"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:46.614052"
+      ],
+      "metadata": {
+        "type": "conversation:append:content",
+        "conversation_id": "03-19_14-07-43-668032",
+        "role": "user",
+        "message_index": 18
+      }
+    },
+    "03-19T14:07:46.692752": {
+      "def_id": "03-19T14:07:46.692752",
+      "content": "{\"status\": \"success\", \"action\": \"append_message\", \"new_index\": 18, \"message\": {\"role\": \"user\", \"content\": \"Dict access test\"}, \"total_message_count\": 19}",
+      "parent_op": "03-19T14:07:43.638039",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:46.142750",
+        "03-19T14:07:43.695487"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:46.692752"
+      ],
+      "metadata": {
+        "type": "module:conversation:append_message:result",
+        "module_path": "knowledge_files/kf_03-19T14-07-43-694719.py",
+        "write_def_ids": [
+          "03-19T14:07:46.614052"
+        ]
+      }
+    },
+    "03-19T14:07:46.784621": {
+      "def_id": "03-19T14:07:46.784621",
+      "content": "{\"status\": \"success\", \"result\": {\"result_count\": 3, \"results\": [{\"status\": \"success\", \"action\": \"append_message\", \"new_index\": 16, \"message\": {\"role\": \"user\", \"content\": \"From function\"}, \"total_message_count\": 17}, \"success\", {\"role\": \"user\", \"content\": \"Dict access test\"}]}, \"expression\": \"test_complex_expressions()\"}",
+      "parent_op": "03-19T14:07:43.622518",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:07:43.695487",
+        "03-19T14:07:46.142750",
+        "03-19T14:07:46.407101",
+        "03-19T14:07:46.520579",
+        "03-19T14:07:46.692752"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:07:46.784621"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-07-43-668032",
+        "is_void": false
+      }
+    }
+  },
+  "indices": {
+    "terminal_definitions": []
+  }
+}

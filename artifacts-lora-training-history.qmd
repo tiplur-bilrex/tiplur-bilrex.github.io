@@ -1,0 +1,89 @@
+---
+title: "LoRA Training History"
+toc: false
+body-classes: artifact-page
+---
+
+<div class="branch-nav-tree artifact-nav-tree">
+<div class="series-nav branch-child-nav"><div class="branch-child-label">Artifact Packages</div><div class="branch-child-links"><a href="artifacts-scripted-dependency-tracking-benchmark-examples.qmd">Benchmarks</a><a href="artifacts-rewarded-observation-01.qmd">Observation 1</a><a href="artifacts-rewarded-observation-16.qmd">Observation 16</a><a href="artifacts-rewarded-observation-32.qmd">Observation 32</a><a href="artifacts-jenks-observation-loss-evaluation.qmd">Equality Proxy</a><a class="current" href="artifacts-lora-training-history.qmd">LoRA History</a></div></div>
+</div>
+
+This package summarizes the saved low-rank adapter checkpoint history for the current fine-tuned model runs, including the stable training setup, dataset growth across saved versions, training stability diagnostics, and reward consumption versus archive backlog.
+
+For readers coming from the main essay, this artifact is a compact record of how the saved LoRA checkpoints accumulated rewarded training data over time. It shows what each run trained on, which parts of the recipe changed while the core setup stayed fixed, and how much credited supervision remained unused after each checkpoint because of selection thresholds or run-size caps.
+
+Download bundle:
+
+- [lora_training_history.zip (171 KB)](assets/demonstrations/lora_training_history.zip){download="lora_training_history.zip"}
+
+## Summary
+
+- Saved checkpoints: `7`
+- Checkpoint span: `March 3, 2026` to `March 19, 2026`
+- Base model: `unsloth/gpt-oss-20b-unsloth-bnb-4bit`
+- Training stack: `UnSloth`, `PEFT 0.18.0`, `Transformers 4.57.1`, `PyTorch 2.9.1+cu128`
+- LoRA rank / alpha: `8 / 16`
+- Rewarded observations available by the latest checkpoint: `32`
+- Current credited SFT corpus available for future runs: `951` pairs
+- Platform: `ml.g6e.xlarge` in `us-east-2`
+- Sequence limits: `4600` training tokens, `600` max completion tokens
+
+## Training and Serving Setup
+
+- Fine-tuning method: reward-weighted SFT on credited model-output records (`llm_output` artifacts in the implementation logs) from rewarded observations
+- Serving model: base model plus the latest LoRA adapter checkpoint
+- Training stabilizer: `clip_higher`, a ratio-clipping rule that limits upward policy jumps relative to cached pre-training completion log-probabilities
+- Training precision / optimizer: `bf16` with `adamw_8bit`
+- Recipe tuning across runs: some run-level hyperparameters changed while the core setup stayed fixed; recorded changes include learning rate `5e-5` through `v6`, `4e-5` at `v7`, and a `168`-example cap from `v4` onward
+- Checkpoint progression: each saved adapter resumes from the previous saved adapter when available
+- Target modules adapted: `60`
+
+## Figure Previews
+
+### Dataset Growth
+
+This figure shows how the saved checkpoint series grew in three ways: examples included in each training run, cumulative rewarded observations available by training time, and tracked definition count.
+
+The main pattern is that the run size flattens at `168` examples from `v4` onward while rewarded observations and tracked definitions continue to increase. Once more rewarded examples were available than the cap allowed, the trainer raised the effective minimum reward until the selected set fit under the cap, keeping the highest-reward examples and deferring lower-reward ones for later runs.
+
+<img src="assets/demonstrations/lora_training_history/figures/dataset_growth.png" alt="Line chart showing training examples flattening at a 168-example cap while rewarded observations and tracked definitions continue to rise across LoRA checkpoints v1 through v7." style="width: 100%;">
+
+### Training Stability by Checkpoint
+
+This figure shows two internal run-level training diagnostics rather than held-out task-success metrics. The top panel shows the mean example reward across the logged training batches for that run. The bottom panel shows the share of logged completion tokens clipped by the `clip_higher` stabilizer across the whole run; lower values mean fewer completion tokens fell outside the allowed policy-ratio band and needed stabilizer intervention.
+
+The main visible pattern is that mean example reward peaks early and then softens modestly, while the clipped-token share rises after the first two runs and then stays in a relatively narrow band. These curves should still be compared with caution because the recipe changed over time: `v7` used learning rate `4e-5` versus `5e-5` earlier, and the `168`-example cap appears from `v4` onward.
+
+<img src="assets/demonstrations/lora_training_history/figures/training_stability_by_checkpoint.png" alt="Two-panel line chart showing mean example reward by checkpoint and the share of completion tokens clipped by the clip_higher stabilizer across checkpoints v1 through v7." style="width: 100%;">
+
+### Reward Consumption by Checkpoint
+
+This figure compares, for each saved training job, the amount of credited training reward selected into that run with the amount that remained pending in the archive immediately afterward.
+
+Across the full series, some credited supervision remains unused after every checkpoint because examples were only selected when their reward met the minimum threshold for that run, which was `0.01` here, and from `v4` onward the run size was also capped at `168` examples. The pending bar therefore reflects deferred training signal rather than model error or failed observations.
+
+It is also important that the number of new rewarded observations between training runs was not constant. The saved checkpoints were triggered after cumulative archive counts of `1`, `6`, `12`, `18`, `24`, `28`, and `32` rewarded observations, which corresponds to per-run increments of `+1`, `+5`, `+6`, `+6`, `+6`, `+4`, and `+4`. Differences between neighboring bars therefore reflect both the reward-selection policy and the operational timing of when training jobs were launched, rather than a pure trend in per-observation reward dynamics.
+
+<img src="assets/demonstrations/lora_training_history/figures/reward_consumption_by_checkpoint.png" alt="Grouped bar chart showing credited training reward consumed at each checkpoint and credited reward still pending in the archive after checkpoints v1 through v7." style="width: 100%;">
+
+## Included Files
+
+The downloadable bundle includes both compact summaries for quick inspection and raw source records for reproducibility.
+
+### Summaries
+
+- [README.md (1.72 KB)](assets/demonstrations/lora_training_history/README.md): Plain-language overview of the artifact.
+- [package_manifest.json (3.80 KB)](assets/demonstrations/lora_training_history/package_manifest.json): Public overview manifest and file guide for the training-history bundle.
+- [checkpoint_history.csv (3.06 KB)](assets/demonstrations/lora_training_history/summaries/checkpoint_history.csv): One row per saved checkpoint with metrics, dataset scale, and configuration fields.
+- [training_setup_summary.json (2.55 KB)](assets/demonstrations/lora_training_history/summaries/training_setup_summary.json): Stable training setup summary, including max token sequence length.
+- [dataset_growth_summary.json (1.77 KB)](assets/demonstrations/lora_training_history/summaries/dataset_growth_summary.json): Per-version examples, rewarded observations, and tracked definitions.
+- [reward_consumption_summary.csv (1.04 KB)](assets/demonstrations/lora_training_history/summaries/reward_consumption_summary.csv): Per-checkpoint credited training reward selected into that run and credited reward still pending afterward.
+- [reward_consumption_summary.json (3.72 KB)](assets/demonstrations/lora_training_history/summaries/reward_consumption_summary.json): JSON form of the consumed-versus-pending credited reward history.
+
+### Source Records
+
+The raw records below are reader-facing summaries of the latest checkpoint and run. Host-specific storage paths, staging roots, cache directories, and other deployment bookkeeping have been removed.
+
+- [latest_checkpoint_provenance.json (1.57 KB)](assets/demonstrations/lora_training_history/source_records/latest_checkpoint_provenance.json): Latest-checkpoint provenance summary with code revision, package versions, adapter shape, and dataset counts.
+- [latest_run_record.json (6.56 KB)](assets/demonstrations/lora_training_history/source_records/latest_run_record.json): Latest run record with trainer scalar summaries and distributions.
+- [latest_reward_consumption_receipt.json (32.3 KB)](assets/demonstrations/lora_training_history/source_records/latest_reward_consumption_receipt.json): Latest reward-consumption receipt showing what archived reward was applied at the newest checkpoint.

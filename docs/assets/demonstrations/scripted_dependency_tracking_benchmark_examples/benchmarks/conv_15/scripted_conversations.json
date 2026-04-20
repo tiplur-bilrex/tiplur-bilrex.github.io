@@ -1,0 +1,126 @@
+{
+  "benchmark_name": "conv_15",
+  "conversation_numbers": [
+    15
+  ],
+  "script_source": "ALL_CONVERSATIONS benchmark fixture",
+  "conversations": [
+    {
+      "conversation_number": 15,
+      "source_reference": "ALL_CONVERSATIONS[14]",
+      "llm_api_response_count": 7,
+      "canned_tutor_response_count": 0,
+      "turn_count": 7,
+      "turns": [
+        {
+          "turn_index": 1,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 1,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"# Knowledge module for list manipulation test\\n\\n# Initial module with no list defined yet\", \"description\": \"Initial version for list manipulation\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "create_version",
+            "params": {
+              "target": "latest",
+              "content": "# Knowledge module for list manipulation test\n\n# Initial module with no list defined yet",
+              "description": "Initial version for list manipulation"
+            }
+          }
+        },
+        {
+          "turn_index": 2,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 2,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"insert_node\", \"params\": {\"node\": \"# Define an empty list\\nmy_list = []\", \"position\": \"end\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "insert_node",
+            "params": {
+              "node": "# Define an empty list\nmy_list = []",
+              "position": "end",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 3,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 3,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"my_list.append(3)\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "compute",
+            "params": {
+              "expression": "my_list.append(3)",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 4,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 4,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"my_list.append('string')\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "compute",
+            "params": {
+              "expression": "my_list.append('string')",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 5,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 5,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"my_list.append(None)\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "compute",
+            "params": {
+              "expression": "my_list.append(None)",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 6,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 6,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"my_list[-2:]\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "compute",
+            "params": {
+              "expression": "my_list[-2:]",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 7,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 7,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"my_list[0] if my_list[2] is None else None\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "compute",
+            "params": {
+              "expression": "my_list[0] if my_list[2] is None else None",
+              "version": 1
+            }
+          }
+        }
+      ],
+      "unmatched_tutor_responses": []
+    }
+  ]
+}

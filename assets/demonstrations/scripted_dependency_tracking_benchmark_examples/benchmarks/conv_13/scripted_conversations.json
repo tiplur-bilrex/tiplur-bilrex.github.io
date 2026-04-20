@@ -1,0 +1,176 @@
+{
+  "benchmark_name": "conv_13",
+  "conversation_numbers": [
+    13
+  ],
+  "script_source": "ALL_CONVERSATIONS benchmark fixture",
+  "conversations": [
+    {
+      "conversation_number": 13,
+      "source_reference": "ALL_CONVERSATIONS[12]",
+      "llm_api_response_count": 10,
+      "canned_tutor_response_count": 0,
+      "turn_count": 10,
+      "turns": [
+        {
+          "turn_index": 1,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 1,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"# Test CST edge cases\\n\\nMAX_SIZE = 100\\nDEFAULT_NAME = \\\"test\\\"\\n\\nclass Calculator:\\n    \\\"\\\"\\\"A simple calculator class\\\"\\\"\\\"\\n    \\n    def __init__(self):\\n        self.result = 0\\n    \\n    def add(self, value):\\n        \\\"\\\"\\\"Add a value\\\"\\\"\\\"\\n        self.result += value\\n        return self.result\\n    \\n    def multiply(self, value):\\n        \\\"\\\"\\\"Multiply the result\\\"\\\"\\\"\\n        self.result *= value\\n        return self.result\\n\\ndef process_data(data):\\n    \\\"\\\"\\\"Process input data\\\"\\\"\\\"\\n    if len(data) > MAX_SIZE:\\n        return \\\"Too large\\\"\\n    return data.upper()\\n\\ndef validate_input(value):\\n    \\\"\\\"\\\"Validate input value\\\"\\\"\\\"\\n    return value is not None\", \"description\": \"Initial module for edge case testing\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "create_version",
+            "params": {
+              "target": "latest",
+              "content": "# Test CST edge cases\n\nMAX_SIZE = 100\nDEFAULT_NAME = \"test\"\n\nclass Calculator:\n    \"\"\"A simple calculator class\"\"\"\n    \n    def __init__(self):\n        self.result = 0\n    \n    def add(self, value):\n        \"\"\"Add a value\"\"\"\n        self.result += value\n        return self.result\n    \n    def multiply(self, value):\n        \"\"\"Multiply the result\"\"\"\n        self.result *= value\n        return self.result\n\ndef process_data(data):\n    \"\"\"Process input data\"\"\"\n    if len(data) > MAX_SIZE:\n        return \"Too large\"\n    return data.upper()\n\ndef validate_input(value):\n    \"\"\"Validate input value\"\"\"\n    return value is not None",
+              "description": "Initial module for edge case testing"
+            }
+          }
+        },
+        {
+          "turn_index": 2,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 2,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"replace_node\", \"params\": {\"path\": \"[3]\", \"new_node\": \"def handle_data(data):\\n    \\\"\\\"\\\"Process input data\\\"\\\"\\\"\\n    if len(data) > MAX_SIZE:\\n        return \\\"Too large\\\"\\n    return data.upper()\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "replace_node",
+            "params": {
+              "path": "[3]",
+              "new_node": "def handle_data(data):\n    \"\"\"Process input data\"\"\"\n    if len(data) > MAX_SIZE:\n        return \"Too large\"\n    return data.upper()",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 3,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 3,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"replace_node\", \"params\": {\"path\": \"[2]\", \"new_node\": \"class ComputeEngine:\\n    \\\"\\\"\\\"A simple calculator class\\\"\\\"\\\"\\n    \\n    def __init__(self):\\n        self.result = 0\\n    \\n    def add(self, value):\\n        \\\"\\\"\\\"Add a value\\\"\\\"\\\"\\n        self.result += value\\n        return self.result\\n    \\n    def multiply(self, value):\\n        \\\"\\\"\\\"Multiply the result\\\"\\\"\\\"\\n        self.result *= value\\n        return self.result\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "replace_node",
+            "params": {
+              "path": "[2]",
+              "new_node": "class ComputeEngine:\n    \"\"\"A simple calculator class\"\"\"\n    \n    def __init__(self):\n        self.result = 0\n    \n    def add(self, value):\n        \"\"\"Add a value\"\"\"\n        self.result += value\n        return self.result\n    \n    def multiply(self, value):\n        \"\"\"Multiply the result\"\"\"\n        self.result *= value\n        return self.result",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 4,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 4,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"replace_node\", \"params\": {\"path\": \"[0]\", \"new_node\": \"MAX_SIZE = 200\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "replace_node",
+            "params": {
+              "path": "[0]",
+              "new_node": "MAX_SIZE = 200",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 5,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 5,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"replace_node\", \"params\": {\"path\": \"[2]/body/body[2]\", \"new_node\": \"\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "replace_node",
+            "params": {
+              "path": "[2]/body/body[2]",
+              "new_node": "",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 6,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 6,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"replace_node\", \"params\": {\"path\": \"[1]\", \"new_node\": \"DEFAULT_NAME = \\\"production\\\"\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "replace_node",
+            "params": {
+              "path": "[1]",
+              "new_node": "DEFAULT_NAME = \"production\"",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 7,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 7,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"replace_node\", \"params\": {\"path\": \"[999]\", \"new_node\": \"def modified_function():\\n    pass\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "replace_node",
+            "params": {
+              "path": "[999]",
+              "new_node": "def modified_function():\n    pass",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 8,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 8,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"replace_node\", \"params\": {\"path\": \"[2]\", \"new_node\": \"class ComputeEngine:\\n    \\\"\\\"\\\"Enhanced compute engine\\\"\\\"\\\"\\n    \\n    def __init__(self):\\n        self.result = 0\\n        self.history = []\\n    \\n    def add(self, value):\\n        \\\"\\\"\\\"Add with history tracking\\\"\\\"\\\"\\n        self.result += value\\n        self.history.append((\\\"add\\\", value))\\n        return self.result\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "replace_node",
+            "params": {
+              "path": "[2]",
+              "new_node": "class ComputeEngine:\n    \"\"\"Enhanced compute engine\"\"\"\n    \n    def __init__(self):\n        self.result = 0\n        self.history = []\n    \n    def add(self, value):\n        \"\"\"Add with history tracking\"\"\"\n        self.result += value\n        self.history.append((\"add\", value))\n        return self.result",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 9,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 9,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"read_version\", \"params\": {\"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "read_version",
+            "params": {
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 10,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 10,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"engine = ComputeEngine(); engine.add(5)\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "compute",
+            "params": {
+              "expression": "engine = ComputeEngine(); engine.add(5)",
+              "version": 1
+            }
+          }
+        }
+      ],
+      "unmatched_tutor_responses": []
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "original_buffer": "",
+  "add_buffer": "# Test find operations\ndef calculate_sum(a, b):\n    \"\"\"Calculate sum of two numbers\"\"\"\n    return a + b\ndef calculate_product(a, b):\n    \"\"\"Calculate product of two numbers\"\"\"\n    return a * b\nclass Calculator:\n    \"\"\"Calculator class\"\"\"\n    \n    def __init__(self):\n        self.memory = 0\n    def add(self, value):\n        self.memory += value\n        return self.memory\n    def clear(self):\n        self.memory = 0",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 22,
+      "def_id": "03-19T14:07:14.977323"
+    },
+    {
+      "buffer_type": "add",
+      "start": 22,
+      "length": 81,
+      "def_id": "03-19T14:07:15.014766"
+    },
+    {
+      "buffer_type": "add",
+      "start": 103,
+      "length": 89,
+      "def_id": "03-19T14:07:15.055468"
+    },
+    {
+      "buffer_type": "add",
+      "start": 192,
+      "length": 98,
+      "def_id": "03-19T14:07:15.105643"
+    },
+    {
+      "buffer_type": "add",
+      "start": 290,
+      "length": 82,
+      "def_id": "03-19T14:07:15.167022"
+    },
+    {
+      "buffer_type": "add",
+      "start": 372,
+      "length": 45,
+      "def_id": "03-19T14:07:15.234545"
+    }
+  ]
+}

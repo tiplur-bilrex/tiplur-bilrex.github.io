@@ -1,0 +1,18 @@
+{
+  "original_buffer": "",
+  "add_buffer": "def get_config(key: str) -> str:\n    \"\"\"Get configuration value\"\"\"\n    configs = {\n        \"debug_mode\": \"true\",\n        \"log_level\": \"INFO\",\n        \"max_retries\": \"3\"\n    }\n    return configs.get(key, \"\")\ndef set_config(key: str, value: str) -> None:\n    \"\"\"Set configuration value\"\"\"\n    # This would normally persist to storage\n    passdef get_config(key: str, default: str = \"\") -> str:\n    \"\"\"Get configuration value with default\"\"\"\n    configs = {\n        \"debug_mode\": \"false\",\n        \"log_level\": \"DEBUG\",\n        \"max_retries\": \"5\",\n        \"timeout\": \"30\"\n    }\n    return configs.get(key, default)\n",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 340,
+      "length": 271,
+      "def_id": "03-19T14:07:49.032245"
+    },
+    {
+      "buffer_type": "add",
+      "start": 207,
+      "length": 133,
+      "def_id": "03-19T14:07:48.810320"
+    }
+  ]
+}

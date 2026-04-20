@@ -1,0 +1,77 @@
+## Knowledge Change Diff
+
+This update adds the initial measurement scaffold: core unit and value types, meter-centimeter and gram-kilogram conversion factors, and a small validation probe.
+
+<details class="knowledge-diff-details" open>
+<summary>Show unified diff</summary>
+
+<pre class="knowledge-diff"><code><span class="knowledge-diff-line file">--- kf_02-27T08-43-03-067303.py</span>
+<span class="knowledge-diff-line file">+++ kf_03-02T15-25-10-840374.py</span>
+<span class="knowledge-diff-line hunk">@@ -1 +1,65 @@</span>
+<span class="knowledge-diff-line"> </span>
+<span class="knowledge-diff-line add">+class Name:</span>
+<span class="knowledge-diff-line add">+    def __init__(self, name: str):</span>
+<span class="knowledge-diff-line add">+        self.name = str(name)</span>
+<span class="knowledge-diff-line add">+class Symbol:</span>
+<span class="knowledge-diff-line add">+    def __init__(self, symbol: str):</span>
+<span class="knowledge-diff-line add">+        self.symbol = str(symbol)</span>
+<span class="knowledge-diff-line add">+class Unit:</span>
+<span class="knowledge-diff-line add">+    def __init__(self, name: Name, symbols: list[Symbol]):</span>
+<span class="knowledge-diff-line add">+        if not isinstance(name, Name):</span>
+<span class="knowledge-diff-line add">+            raise TypeError(&#x27;name must be a Name instance.&#x27;)</span>
+<span class="knowledge-diff-line add">+        if not isinstance(symbols, list) or not symbols or any(not isinstance(symbol, Symbol) for symbol in symbols):</span>
+<span class="knowledge-diff-line add">+            raise TypeError(&#x27;symbols must be a non-empty list of Symbol instances.&#x27;)</span>
+<span class="knowledge-diff-line add">+        self.name = name</span>
+<span class="knowledge-diff-line add">+        self.symbols = list(symbols)</span>
+<span class="knowledge-diff-line add">+meter_unit = Unit(name=Name(&#x27;meter&#x27;), symbols=[Symbol(&#x27;m&#x27;)])</span>
+<span class="knowledge-diff-line add">+centimeter_unit = Unit(name=Name(&#x27;centimeter&#x27;), symbols=[Symbol(&#x27;cm&#x27;)])</span>
+<span class="knowledge-diff-line add">+gram_unit = Unit(name=Name(&#x27;gram&#x27;), symbols=[Symbol(&#x27;g&#x27;)])</span>
+<span class="knowledge-diff-line add">+kilogram_unit = Unit(name=Name(&#x27;kilogram&#x27;), symbols=[Symbol(&#x27;kg&#x27;)])</span>
+<span class="knowledge-diff-line add">+class Value:</span>
+<span class="knowledge-diff-line add">+    def __init__(self, number: float, unit: Unit):</span>
+<span class="knowledge-diff-line add">+        if unit is None:</span>
+<span class="knowledge-diff-line add">+            raise ValueError(&#x27;unit is required.&#x27;)</span>
+<span class="knowledge-diff-line add">+        if not isinstance(unit, Unit):</span>
+<span class="knowledge-diff-line add">+            raise TypeError(&#x27;unit must be a Unit instance.&#x27;)</span>
+<span class="knowledge-diff-line add">+        self.number = float(number)</span>
+<span class="knowledge-diff-line add">+        self.unit = unit</span>
+<span class="knowledge-diff-line add">+    def convert_to(self, target_unit: Unit) -&gt; &#x27;Value&#x27;:</span>
+<span class="knowledge-diff-line add">+        if not isinstance(target_unit, Unit):</span>
+<span class="knowledge-diff-line add">+            raise TypeError(&#x27;target_unit must be a Unit instance.&#x27;)</span>
+<span class="knowledge-diff-line add">+        source_name = self.unit.name.name</span>
+<span class="knowledge-diff-line add">+        target_name = target_unit.name.name</span>
+<span class="knowledge-diff-line add">+        if source_name == target_name:</span>
+<span class="knowledge-diff-line add">+            return Value(self.number, self.unit)</span>
+<span class="knowledge-diff-line add">+        factor = unit_conversion_factors.get((source_name, target_name))</span>
+<span class="knowledge-diff-line add">+        if factor is None:</span>
+<span class="knowledge-diff-line add">+            raise ValueError(f&#x27;No conversion from {source_name} to {target_name}.&#x27;)</span>
+<span class="knowledge-diff-line add">+        return Value(self.number * factor, target_unit)</span>
+<span class="knowledge-diff-line add">+class Distance:</span>
+<span class="knowledge-diff-line add">+    def __init__(self, value: Value):</span>
+<span class="knowledge-diff-line add">+        if not isinstance(value, Value):</span>
+<span class="knowledge-diff-line add">+            raise TypeError(&#x27;value must be a Value instance.&#x27;)</span>
+<span class="knowledge-diff-line add">+        if value.unit.name.name not in {&#x27;meter&#x27;, &#x27;centimeter&#x27;}:</span>
+<span class="knowledge-diff-line add">+            raise ValueError(&#x27;Distance only accepts meter or centimeter units.&#x27;)</span>
+<span class="knowledge-diff-line add">+        self.value = value</span>
+<span class="knowledge-diff-line add">+unit_conversion_factors: dict[tuple[str, str], float] = {</span>
+<span class="knowledge-diff-line add">+    (&#x27;meter&#x27;, &#x27;centimeter&#x27;): 100.0,</span>
+<span class="knowledge-diff-line add">+    (&#x27;centimeter&#x27;, &#x27;meter&#x27;): 0.01,</span>
+<span class="knowledge-diff-line add">+    (&#x27;gram&#x27;, &#x27;kilogram&#x27;): 0.001,</span>
+<span class="knowledge-diff-line add">+    (&#x27;kilogram&#x27;, &#x27;gram&#x27;): 1000.0,</span>
+<span class="knowledge-diff-line add">+}</span>
+<span class="knowledge-diff-line add">+def distance_validation_probe() -&gt; dict[str, bool]:</span>
+<span class="knowledge-diff-line add">+    value_requires_unit = False</span>
+<span class="knowledge-diff-line add">+    distance_in_kg_rejected = False</span>
+<span class="knowledge-diff-line add">+    distance_in_m_ok = False</span>
+<span class="knowledge-diff-line add">+    try:</span>
+<span class="knowledge-diff-line add">+        Value(5, None)</span>
+<span class="knowledge-diff-line add">+    except ValueError:</span>
+<span class="knowledge-diff-line add">+        value_requires_unit = True</span>
+<span class="knowledge-diff-line add">+    try:</span>
+<span class="knowledge-diff-line add">+        Distance(Value(2.0, kilogram_unit))</span>
+<span class="knowledge-diff-line add">+    except ValueError:</span>
+<span class="knowledge-diff-line add">+        distance_in_kg_rejected = True</span>
+<span class="knowledge-diff-line add">+    distance_in_m_ok = Distance(Value(2.0, meter_unit)).value.unit.name.name == &#x27;meter&#x27;</span>
+<span class="knowledge-diff-line add">+    return dict(value_requires_unit=value_requires_unit, distance_in_kg_rejected=distance_in_kg_rejected, distance_in_m_ok=distance_in_m_ok)</span></code></pre>
+
+</details>

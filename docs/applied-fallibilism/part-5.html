@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>A Toy Example: Automating Construction of an Explanatory Knowledge Structure Using an LLM</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-1b746c6a0c29cc93384f211e187dc4db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed reading-page fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Main Essay</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../artifacts.html"> 
+<span class="menu-text">Artifacts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../motivation.html"> 
+<span class="menu-text">Motivation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../contact.html"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">A Toy Example: Automating Construction of an Explanatory Knowledge Structure Using an LLM</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="branch-nav-tree">
+<div class="series-nav branch-child-nav">
+<div class="branch-child-label">
+Applied Fallibilism
+</div>
+<div class="branch-child-links">
+<a href="../applied-fallibilism/part-1.html">Part 1</a><a href="../applied-fallibilism/part-2.html">Part 2</a><a href="../applied-fallibilism/part-3.html">Part 3</a><a href="../applied-fallibilism/part-4.html">Part 4</a><a class="current" href="../applied-fallibilism/part-5.html">Part 5</a>
+</div>
+</div>
+</div>
+<figure class="figure">
+<img src="../assets/applied_fallibilism/headers/part-5-kristalizacija.jpg" alt="Crystallization photograph" class="part-header-image figure-img">
+<figcaption>
+<a href="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Kristalizacija.jpg/1280px-Kristalizacija.jpg">Crystallization photograph</a>
+</figcaption>
+</figure>
+<p>Original publication date: <a href="https://x.com/tiplur_bilrex/status/1731478077291557218?s=20">Dec 3, 2023</a></p>
+<div class="part-section-map">
+<span class="part-section-map-label">In this part</span>
+<div class="part-section-map-links">
+<a href="#part5-step-1">Step 1</a><a href="#part5-step-2">Step 2</a><a href="#part5-step-3">Step 3</a><a href="#part5-step-4">Step 4</a><a href="#part5-step-5">Step 5</a><a href="#part5-step-6">Step 6</a>
+</div>
+</div>
+<div class="af-part-body">
+<p>This example is very primitive. The example does not include a completely autonomous explanatory knowledge creating system. It is meant to demonstrate that an LLM can query its own interrogative knowledge structure and use a simple prompt to create a seed statement, then use the statement to assemble coherent assertive statements and construct an explanatory world model. Much more engineering would be required to create something like AGI, if the method I described can actually solve the problem. The team I know of with the most experience constructing something like I have described is Subbarao et al., who have addressed many technical challenges in generating assertive knowledge using an LLM. I believe the “Design Principles for an Explanatory World Model” that I described may be helpful to someone seriously intending implement the concept.</p>
+<p>Kickstarting an assertive knowledge structure using an LLM (a high dimensional interrogative knowledge structure) allows an explanatory assertive knowledge structure to be generated within a narrow range of trial and error (like genetic mutation but constrained by the approximate knowledge structure already learned by the LLM) to generate a statement structure that is increasingly consistent with the physical world. At the beginning, the explanatory knowledge structure has no or little knowledge; it must naively accept statements generated for it by the LLM. Later, the LLM simulates the physical environment and the explanatory knowledge structure learns from it (the LLM may initially need to assist it with the mechanics of learning). The explanatory knowledge structure passively learns (statement addition) from the LLM as it adds context to its knowledge structure. Then, the explanatory knowledge structure compares the computations produced by its own explanatory structures to the data from its environment (outputs of the LLM) in order to optimize toward creating better explanations (statement substitution). Explanations are refined to better match the global intuitions of the LLM.</p>
+<section id="part5-step-1" class="level3">
+<h3 class="anchored" data-anchor-id="part5-step-1">Step 1: Seed Prompting</h3>
+<p>A genesis prompt stimulates an LLM to compose knowledge stored in its feature (interrogative knowledge) structures into natural language. The genesis prompt can be about anything connected directly or indirectly to the physical world; genesis prompts referring to features that the LLM has strong ‘intuitions’ about (e.g.&nbsp;common human knowledge) may generate seed statements that ‘grow’ most successfully.</p>
+<p>Example:</p>
+<ul>
+<li><p>Genesis prompt: “What is a planet?”</p></li>
+<li><p>ChatGPT 3.5 output: “A planet is a celestial body that orbits a star, typically a star like our Sun, and exhibits several defining characteristics: 1. Orbiting a Star…”</p></li>
+</ul>
+<p>The output response from the prompt is stored and returned to the LLM for 1) formalization, and 2) contextualization.</p>
+</section>
+<section id="part5-step-2" class="level3">
+<h3 class="anchored" data-anchor-id="part5-step-2">Step 2: Statement Formalization, Contextualization, and Integration</h3>
+<p>LLMs are effective translators. They can translate natural language into formal language (e.g.&nbsp;mathematical statements, PDDL statements, computer programs).</p>
+<p>Questions are automatically derived from the seed statement (or from the informal natural language output that the seed is translated from). The questions (e.g.&nbsp;“What is a celestial body?”, “What is the sun?”, “What is a star?”) are used to further prompt the LLM to generate contextual explanatory knowledge around the seed. The LLM can produce more contextual natural language statements about the seed statement.</p>
+<p>Example:</p>
+<ul>
+<li><p>Context prompt: “What is a star?”</p></li>
+<li><p>ChatGPT 3.5 output: “A star is a massive, luminous celestial object primarily composed of hydrogen and helium, held together by its own gravity. Stars are the fundamental building blocks of the universe.”</p></li>
+<li><p>Next context prompt: “What does massive mean?”</p></li>
+<li><p>ChatGPT 3.5 output: “Massive” is a term used to describe an object or entity that has a large amount of mass. In physics, mass is a fundamental property of matter …”</p></li>
+</ul>
+<p>The natural language statements output by the LLM can be used by an LLM to generate concise formal statements.</p>
+<p>Example formal statements derived from LLM outputs (Note: I manually produced the statements below to save time but an LLM should be able to automatically perform this task.):</p>
+<ul>
+<li><p>“Planets and stars are celestial bodies.”</p></li>
+<li><p>“Celestial bodies can orbit.”</p></li>
+<li><p>“The Sun is a star.”</p></li>
+<li><p>“Celestial bodies are composed of matter.”</p></li>
+<li><p>“All matter has mass.”</p></li>
+</ul>
+<p>Note that the terms “celestial body” and “celestial object” would need to be recognized by the LLM as having the same meaning for the above formal statements to be produced. With these new contextual statements, an LLM can begin composing the statements into an assertive knowledge structure. Ideally, I expect this structure will be constructed using a common general programming language.</p>
+<p>Below is an example statement composition output generated by ChatGPT using the above input statements:</p>
+<p>Let’s define the symbols:</p>
+<p>Let P represent planets.</p>
+<p>Let S represent stars.</p>
+<p>Let C represent celestial bodies.</p>
+<p>Let O represent the property of being able to orbit.</p>
+<p>Let M represent matter.</p>
+<p>Let m represent the property of having mass.</p>
+<p>Now, we’ll convert each statement:</p>
+<p>Planets and stars are celestial bodies.</p>
+<p>P⊆C and S⊆C</p>
+<p>Celestial bodies can orbit.</p>
+<p>∀x∈C, x has property O</p>
+<p>Celestial bodies are composed of matter.</p>
+<p>∀x∈C, x is composed of M</p>
+<p>All matter has mass.</p>
+<p>∀x that is M, x has property m</p>
+<p>Combining these statements while preserving correctness:</p>
+<p>(P⊆C and S⊆C) and (∀x∈C, x has property O and x is composed of M) and (∀x that is M, x has property m)</p>
+<p>The system will require automated methods for organizing and refactoring knowledge statements within the explanatory model.</p>
+</section>
+<section id="part5-step-3" class="level3">
+<h3 class="anchored" data-anchor-id="part5-step-3">Step 3: Error Detection</h3>
+<p>An automated system can be used to detect and filter statements with syntax errors and internal logical conflicts (like automated sanity checking or like a VAL for a PDDL model). The LLM may need prompting strategies to resolve factual conflicts between statements.</p>
+<p>Example using ChatGPT 3.5:</p>
+<p>Q: What is a star?</p>
+<p>A: A star is a massive, luminous celestial object primarily composed of hydrogen and helium, held together by its own gravity. Stars are the fundamental building blocks of the universe …</p>
+<p>Q: What are galaxies?</p>
+<p>A: Galaxies are vast systems of stars, stellar remnants, interstellar gas, dust, and dark matter bound together by gravity. These immense structures exist throughout the universe and are the fundamental building blocks of the cosmos …</p>
+<p>If these natural language outputs were formalized they may create a factual conflict (i.e.&nbsp;“stars are fundamental building blocks of the universe” and “galaxies are fundamental building blocks of the cosmos”. The LLM may be capable of resolving the factual conflict with further prompting. Importantly, the prompting does not require outside knowledge of the world and can be generated automatically.</p>
+<p>Q: Below are two statements. Please help me make these statements more precise and resolve any conflicts between them.</p>
+<ol type="1">
+<li><p>Stars are the fundamental building blocks of the universe.</p></li>
+<li><p>Galaxies are the fundamental building blocks of the cosmos.</p></li>
+</ol>
+<p>A: To make these statements more precise and resolve any conflicts, we can refine them as follows:</p>
+<p>Stars are fundamental components of galaxies.</p>
+<p>Galaxies are fundamental structures of the cosmos.</p>
+<p>… By rephrasing the statements in this way, we avoid conflicts and provide more precise descriptions of the roles of stars and galaxies within the universe and cosmos, respectively.</p>
+<p>Obviously, these statements require further refinement; however, the LLM demonstrates an ability to refine formal statements when presented with a conflict.</p>
+</section>
+<section id="part5-step-4" class="level3">
+<h3 class="anchored" data-anchor-id="part5-step-4">Step 4: Generating Better Explanations</h3>
+<p>As context is accumulated and the ‘reach’ of the explanatory model grows, it becomes capable of substituting more of the interrogative knowledge in the LLM, existing statements may be re-evaluated from new perspectives and may require substitution by statements constituting “better explanations”. I have not included an automated, LLM-driven example. Below is a manually created example (with some LLM assistance) of what the process may look like:</p>
+<p>Original learned statement:</p>
+<ul>
+<li>Fg=m⋅g; where “Fg” is force due to gravity, “m” is mass, and “g” is acceleration due to gravity.</li>
+</ul>
+<p>Later, further contextual prompting generates the statement:</p>
+<ul>
+<li>Fg=G((m1⋅m2)/r2); where “Fg” is the gravitational force between two masses “G” is the gravitational constant, “m1” and “m2” are are the masses of two objects, and “r” is the distance between the centers of the two masses.</li>
+</ul>
+<p>The second statement can substitute for the first statement while retaining its original explanatory function (assuming the mass and radius of earth is known). The second statement is a better explanation because it also explains the force of gravity at large distances, with objects of any mass; therefore it connects to more statements in the knowledge structure. Better explanations for these phenomena can later be created. The original statement may be archived as ‘self-knowledge’ and used as a heuristic for computations requiring less precision.</p>
+<p>In addition to accidentally generating better explanations through exploring context, the system should be able to generate better explanations by testing its explanatory knowledge structure against the intuitions of the LLM. Compositions of learned explanatory statements can be computed to generate outputs. The outputs, along with the fully observable explanations can be tested against the interrogative knowledge of the LLM. This process would require a specialized prompting system, but I believe it can be automated and would not require outside knowledge. If the computations of the assertive knowledge structure conflict with the intuitions of the LLM, that may indicate the LLM needs to search for the specific statement(s) responsible for the conflict and attempt correct it.</p>
+<p>Example:</p>
+<p>The explanatory model knows that “Celestial bodies are composed of matter”, and “All matter has mass.” The model learns that “Black holes are celestial bodies.” The model can now generate a new output through composition with its existing knowledge.</p>
+<p>Output generated using explanatory knowledge structure:</p>
+<p>“Black holes have mass and are composed of matter because 1) black holes are celestial bodies, 2) celestial bodies are composed of matter, and 3) all matter has mass.”</p>
+<p>Prompt LLM to compare the output to its own knowledge:</p>
+<p>Q1: Do black holes have mass?</p>
+<p>A1 (ChatGPT 3.5): Yes…</p>
+<p>The first conclusion from the explanatory statement composition is consistent with the knowledge in the LLM.</p>
+<p>Q2: Are black holes composed of matter?</p>
+<p>A2: Black holes are not composed of ordinary matter in the way that stars, planets, or other celestial objects are composed of matter…</p>
+<p>The second conclusion from the explanatory statement composition is not consistent with the knowledge in the LLM. This indicates that one or more of the statements can be improved.</p>
+</section>
+<section id="part5-step-5" class="level3">
+<h3 class="anchored" data-anchor-id="part5-step-5">Step 5: Retraining with an Explanatory Skeleton</h3>
+<p>Gradually, explanatory knowledge will become consistent with more of the training environment (outputs from the LLM) and the explanatory structure will become an explicit assertive representation of the implicit interrogative knowledge stored in the features of the LLM. The interrogative knowledge structure of the LLM may contain biases or distortions that cannot be explained. It may become necessary retrain a model using the explanatory knowledge structure (like AlphaZero, training around an explicit world model) to eliminate biases of the original LLM and develop ‘sharper’ intuitions.</p>
+</section>
+<section id="part5-step-6" class="level3">
+<h3 class="anchored" data-anchor-id="part5-step-6">Step 6: Automated Science</h3>
+<p>New data collection and experimentation guided by the explanatory knowledge structure. See “Design Principles for an Explanatory World Model” for some related comments.</p>
+</section>
+</div>
+<div class="part-pager">
+<a href="../applied-fallibilism/part-4.html">Previous: Part 4</a><a href="../motivation.html">Back to Motivation</a>
+</div>
+
+
+
+</main> <!-- /main -->
+<script src="assets/site-video.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p><a href="https://x.com/tiplur_bilrex">@tiplur_bilrex</a> • Updated April 2026</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

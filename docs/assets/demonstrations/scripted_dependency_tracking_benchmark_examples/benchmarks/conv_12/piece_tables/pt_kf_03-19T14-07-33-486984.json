@@ -1,0 +1,12 @@
+{
+  "original_buffer": "",
+  "add_buffer": "def get_user_name():\n    \"\"\"Get user name from tutor\"\"\"\n    name = tutor.ask(\"What is your name?\")\n    return f\"Hello, {name}!\"\n\ndef get_user_age():\n    \"\"\"Get user age and validate\"\"\"\n    age_str = tutor.ask(\"How old are you?\")\n    try:\n        age = int(age_str)\n        if age < 0:\n            return \"Invalid age\"\n        elif age < 18:\n            return \"You are a minor\"\n        else:\n            return \"You are an adult\"\n    except ValueError:\n        return \"Invalid age format\"",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 488,
+      "def_id": "03-19T14:07:33.487551"
+    }
+  ]
+}

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Comparison with Present AI Methods</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-1b746c6a0c29cc93384f211e187dc4db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed reading-page fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Main Essay</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../artifacts.html"> 
+<span class="menu-text">Artifacts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../motivation.html"> 
+<span class="menu-text">Motivation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../contact.html"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Comparison with Present AI Methods</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="branch-nav-tree">
+<div class="series-nav branch-child-nav">
+<div class="branch-child-label">
+Applied Fallibilism
+</div>
+<div class="branch-child-links">
+<a href="../applied-fallibilism/part-1.html">Part 1</a><a href="../applied-fallibilism/part-2.html">Part 2</a><a class="current" href="../applied-fallibilism/part-3.html">Part 3</a><a href="../applied-fallibilism/part-4.html">Part 4</a><a href="../applied-fallibilism/part-5.html">Part 5</a>
+</div>
+</div>
+</div>
+<figure class="figure">
+<img src="../assets/applied_fallibilism/headers/part-3-neural-network.png" alt="Neural network diagram" class="part-header-image figure-img">
+<figcaption>
+<a href="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Neural_network_with_dark_background.png/1024px-Neural_network_with_dark_background.png">Neural network diagram</a>
+</figcaption>
+</figure>
+<p>Original publication date: <a href="https://x.com/tiplur_bilrex/status/1731478077291557218?s=20">Dec 3, 2023</a></p>
+<div class="part-section-map">
+<span class="part-section-map-label">In this part</span>
+<div class="part-section-map-links">
+<a href="#part3-progress">Progress via Scaling</a><a href="#part3-bias-reduction">Bias Reduction via Multi-Modality</a><a href="#part3-deductive-die">Deductive Die for Inductive Models</a><a href="#part3-assertive-world-model">Referencing an Assertive World Model</a>
+</div>
+</div>
+<div class="af-part-body">
+<p>Today (Dec 3, 2023), prominent AI systems develop high dimensional interrogative knowledge structures from their training environments. The knowledge in auto-regressive generative models (ChatGPT by OpenAI, Llama-2 by FAIR, LaMDA/Bard by Google, Alpaca by Stanford) adjusts to stochastically predict future from past patterns (token prediction). The structure of knowledge in these models is a continuous vector representation in a high-dimensional space. They can approximate any computable function to an arbitrary degree of accuracy [ref]. Despite the absence of absolute discreteness, features can be identified within this continuous structure. Some of these models (particularly LLMs) can can give an impression of systematic reasoning abilities. However, because formal assertive statements are present within the training sets (and prompts) of LLMs, the observed ability is a kind of approximate mimicry.</p>
+<section id="part3-progress" class="level3">
+<h3 class="anchored" data-anchor-id="part3-progress">Progress via Scaling</h3>
+<p>Many people predict that, given enough parameters, data, and computing power, stochastic gradient descent will suffice for inductive models to acquire the capability of reasoning [ref]. Indeed, reasoning may be an essential method of optimizing the objective of making accurate sequence predictions. I conjecture that, because of the conflict between training for predictive success and training for explanatory power, LLMs lacking explanatory models cannot learn to reason arbitrarily well.</p>
+<p>The recent interpretability paper from Anthropic, seemed to indicate this limitation within the their models knowledge structure. Anthropic demonstrated that their autoregressive model did not contain a knowledge structure with “compositional representations” of features (i.e.&nbsp;the composability inherent in assertive knowledge). The features they identified often consisted of “local representations” of token-context pairs, replicated many times in different contexts:</p>
+<p>“Why do we see hundreds of different features for”the” (such as “the” in Physics, as distinct from “the” in mathematics). We also observe this for other common words (e.g.&nbsp;“a”, “of”), and for punctuation like periods. These features are not what we expected to find when we set out to investigate one-layer models!”</p>
+<p>The researchers at Anthropic expected the model to contain “compositional representations”, where features like “the” are independent from a context like “Physics”. They hypothesized that “The underlying transformer is genuinely using a local code (at least in part)” and the reason is that models require many local representations of features in various contexts to produce “sharper” predictions. I believe this is because developing an explanatory world model requires a distinct method of learning (the formation of assertive knowledge, which has distinct properties from interrogative knowledge) that autoregressive models do not natively do.</p>
+<p>This is why the researchers at Anthropic found that LLM features are over-represented; why neurons and features are not discrete, evade disentanglement (forming abstract high dimensional surfaces), why they mostly replicate regardless of the LLM training (the interrogative structure is regressive measurement of the environment, sensitive to patterns in the data and insensitive to internal statement structure), and why despite this some features demonstrate constrained algorithmic relationships to other features. The knowledge in the LLM is an impression of a high dimensional deterministic structure. The formation of the interrogative knowledge structure lacks incentive or means of explaining or understanding the mechanics of the system it learns. It seems like it has explanatory knowledge, but those explanation-like features are just impressions of explanatory structures made by humans; the LLM does not have a reasoning structure for observing the world. Despite demonstrating some reasoning abilities, autoregressive models have limited ability to plan answers and limited ability to produce factual and consistent answers (they hallucinate).</p>
+<p>I believe LLMs are the most impressive form of AI to-date because they are trained on language, which contains explicit deductive structure. Although the knowledge in the LLM remains implicit, it can ‘intuit’ explanatory structure. The phenomena is even more evident in the case of code generation, where the autoregressive model is trained on a strictly formal deterministic environment. I think there is a much more efficient path to AGI available to us than further scaling interrogative models.</p>
+<section id="part3-bias-reduction" class="level4">
+<h4 class="anchored" data-anchor-id="part3-bias-reduction">Bias Reduction via Multi-Modality</h4>
+<p>Data-generating (measuring) systems interact with their environment via mechanistic patterns; all measurement is theory-laden. The meaning of data from a scale is contingent on patterns of interaction between the weighting mechanism and the environment (how the scale works; whether it is being used on Earth, Jupiter, or under water, etc.). The data generated by humans is contingent the relationship between human perceptual and cognitive ‘biases’, and the physical environment (e.g.&nbsp;how our retina interacts with light in the room, what it means to Texas ER physician when she learns there will be freezing rain this weekend, etc.). Explanatory models can separate the context of the data they receive from the data itself. Unlike interrogative models, they are robust to the specific distortions caused by the system generating their data. Interrogative models do not interpret data through an explanatory structure and cannot distinguish reality from the data set (they lack a reality model to contextualize the data), an interrogative model does not understand the meaning of what it has learned. Moreover, interrogative knowledge (because it is continuous) does not transfer efficiently to different contexts.</p>
+<p>Multi-modal interrogative training is an effective technique for decreasing the distortion of data sources on the knowledge structure. Training an interrogative model on multiple data contexts can help a model ‘see’ and approximate patterns of the world that exists between the environments that generated its data. A term used for this phenomena is “inter-subjectivity”; I think of it as analogous to the phenomena of a parallax. However, because an assertive knowledge structure has fundamentally different properties from an interrogative knowledge structure (as discussed above), I would not expect a coherent unifying explanatory world model to emerge from multi-modal training alone.</p>
+<p>For example, the multi-modal generalist agent Gato [5] from DeepMind, was trained using data including vision and language, robotics, and simulated control tasks. As would be expected from the interrogative-assertive perspective of knowledge, the Gato embeddings from different tasks remained largely segregated. The model can solve problems in many environments but the knowledge is not well integrated. The model was susceptible to confuse tasks tasks when they shared similar observation and actions specifications. The designers of Gato “hypothesize that [a generalist] agent can be obtained through scaling data, compute and model parameters, continually broadening the training distribution while maintaining performance, towards covering any task, behavior and embodiment of interest.” I think this is effect would not manifest in the absence of assertive knowledge structure. I do agree with the Gato team that “natural language can act as a common grounding across otherwise incompatible embodiments, unlocking combinatorial generalization to new behaviors.” I agree because I think natural language serves as an essential intermediary substrate to translate interrogative knowledge patterns into formal assertive statements.</p>
+<p>A recent review paper by Ravid Shwartz-Ziv and Yann Lecun (Meta’s FAIR) seems to support the theory that a conflict exists between predictive performance and descriptive accuracy of interrogative knowledge structures. The performance of an interrogative model in a specific environment relies on the ability of the model to create an impression of the patterns in the environment “the objective for obtaining an optimal representation is to maximize the mutual information between each input and its representation”, yet “we cannot separate relevant and irrelevant information… compressing irrelevant information when the Multiview assumption [essentially asserting that a single general world model must be sufficient for all tasks] does not hold presents one of the most significant challenges in self-supervised learning”. One can compress a multimodal interrogative knowledge into a tighter structure at a cost of losing knowledge (information) relevant to domain-specific decision making. An interrogative knowledge structure, absent an explanatory world model, cannot distinguish learning environments from the world generally. Because explanatory knowledge optimizes toward better explanations, which have the property of reach, the model will model must become more general as it improves. I do not believe that compressing the approximate knowledge in an interrogative model can give it this property.</p>
+</section>
+<section id="part3-deductive-die" class="level4">
+<h4 class="anchored" data-anchor-id="part3-deductive-die">Deductive Die for Inductive Models</h4>
+<p>Many improvements to the performance of inductive models have been made by various methods of increasing the deductive capability of the models (see below) while failing to build an assertive knowledge structure. In a way, these methods attempt to “harden” the “soft” interrogative knowledge structures or force outputs through a “hard” deductive structure.</p>
+<p>Some examples I have encountered from my brief review include:</p>
+<ul>
+<li><p>“Hardening” the interrogative model:</p>
+<ul>
+<li><p>Multi-modal and multiview representation learning (as described above)</p></li>
+<li><p>Consistency models [a distillation technique]</p></li>
+<li><p>Joint embedding architectures</p></li>
+<li><p>Nested and multi-agent models</p></li>
+<li><p>RLHF</p></li>
+</ul></li>
+<li><p>“Hardening” the output:</p>
+<ul>
+<li><p>“Chain-of-thought” prompting [1] [2]</p></li>
+<li><p>“Tree of thoughts” prompting</p></li>
+<li><p>Faithful reasoning using LLMs</p></li>
+</ul></li>
+</ul>
+<p>I will not go into further detail of these various approaches in this essay. While these approaches may improve some capabilities of interrogative knowledge structures, I do not expect them to yield AGI because they cannot construct a coherent world model with the properties of assertive knowledge.</p>
+</section>
+<section id="part3-assertive-world-model" class="level4">
+<h4 class="anchored" data-anchor-id="part3-assertive-world-model">Referencing an Assertive World Model</h4>
+<p>AI models have been built around assertive structures and have had success in mastering simple worlds with known rules. These models are designed with predefined rules, domain knowledge, or specific instructions programmed into them. They rely on human expertise define decision boundaries or logic. AlphaZero is an example of such a model, which rapidly achieved superhuman performance at a number of games (the rules of which were available to the model during training). These models were essentially provided an assertive world model and did not have the capability of learning it.</p>
+<p>MuZero (a successor of AlphaZero) and Dreamer v3 are examples of AI systems capable of learning the rules (mechanics) of an environment. They learn and store knowledge of environment mechanics in neural networks. MuZero learns interrogative models which represent the game state, the dynamics of states, and predictions of future position values. These models, while being able to generate distinct models of their environments, still lack an explanatory knowledge structure with the properties described above; therefore, I do not expect these approaches to be able to understand or explain the worlds they learn, to distinguish between their training environment and the world beyond it, to generate statements with the property of reach, to be capable of refuting statements, to reorganize their knowledge structures by incorporating better explanations, etc. MuZero and Dreamer v3 are capable of learning close approximations of the rules of simple worlds. Interestingly, Dreamer v3 uses a dynamics predictor with discrete latent representations (that performed better than continuous representations); which may be because discrete world representations can replicate some properties of assertive knowledge (e.g.&nbsp;reach, composability, absolute predictions), but I am not confident I understand their architecture well enough make this conclusion.</p>
+<p>The project I have found which is most similar to the explanatory world model concept is this work lead by Subbarao Kambhampati. Subbarao et al.&nbsp;have demonstrated that GPT-4 can extract a high quality assertive “PDDL” world model from a natural language description of a physical environment [ref]. They used the extracted world model to plan actions using an automated deterministic local-search planner. Therefore, the environment and actions are fully observable. They also utilized the LLM to correct errors in the PDDL world model. World model correction was accomplished, in part, using automated model validators; however, their system also required human feedback. Model errors identified by the automated validator and by humans were communicated to the LLM, which translated the feedback into formal PDDL statements).</p>
+<p>Subbarao et al.&nbsp;did not attempt to create an explanatory model of the physical world. They constructed assertive knowledge models of narrow environments by providing the LLM with a “detailed description of a specific domain including contextual information about the agent’s tasks and physical constraints due to the specific embodiment of the agent” and “a description of the agent’s action”. Importantly, however, they demonstrated that a high dimensional interrogative knowledge structure can produce assertive knowledge statements, which can be assembled into an assertive world model. This is a basic demonstration of the general process that I believe will be essential for achieving AGI. Creating an explanatory model of the physical world through an automated process of questioning the knowledge already present within an LLM (perhaps using the design principles I have described) may be the next step toward superhuman general intelligence.</p>
+<p>A few more comments about the work by Subbarao et al.&nbsp;and how they relate to the ideas described in this text.</p>
+<ul>
+<li><p>Classical PDDL systems may not have adequate generality for supporting a model of the physical world. I expect the system supporting the model will require both discrete and continuous dynamics, and will benefit from a kind of flexible divided memory database for maintaining information about the state (descriptive assertive knowledge) and mechanics (explanatory assertive knowledge) of the world. A generic programming language may be better suited for kickstarting the model.</p></li>
+<li><p>Like Subbarao’s method, I expect that automating creation of an explanatory world model will require detailed instructions for the formal model generation task, including example input and output formats. Outputs will have retrievable lists of explicit supporting statements as well as information about state changes.</p></li>
+<li><p>Automated creation of an explanatory world model will require a kind of “VAL”, as in the case of the PDDL model creation. The system will help detect syntax errors and should be able to detect internal logical conflicts.</p></li>
+<li><p>Subbarao et al.&nbsp;observed that GPT-4 had difficulty constructing formal models of actions involving spatial reasoning (e.g.&nbsp;when asked to construct the action of “pick up an object from a furniture piece” it failed to generate the precondition that other objects are not stacked on top of the target object), and in rare occasions GPT-4 output contradictory effects. This observation may indicate that optimal action planning will consist of a kind of interrogative intuition learned on top of a dynamic explanatory assertive wold model (somewhat like the Dreamer v3 and MuZero systems), where planning is performed neither through pure interrogative intuition (solving by LLM) nor pure assertive model search, but a combination of both.</p></li>
+<li><p>Finally, automated explanatory world model creation should provide an LLM multiple opportunities to learn the statements which represent common emergent patterns of the physical world. That is, the LLM will not only be prompted to create formal statements describing an environment (e.g.&nbsp;a block stacking game) from one perspective (e.g.&nbsp;the perspective of the game environment), it will be prompted from many directions to learn the properties of physical reality shared among many physical environments (e.g.&nbsp;learning statements describing force vectors, friction, momentum etc. in many scenarios responsive to such dynamics), and will be less likely to exclude such statements from its world model.</p></li>
+</ul>
+<p>Induction of deduction:</p>
+<p>An assertive knowledge structure can be closely approximated with interrogative learning (as I believe is demonstrated by MuZero). An interrogative system can intuitively learn when and where to compute using refined deduction-like features, despite the model not using assertive statements (which are discrete, absolutely constrained, modular, and explicitly observable in the presence of explanatory knowledge). Training in a narrow deterministic environment (e.g.&nbsp;the simple rule-based world of an Atari game) can help an interrogative model develop an effective assertive-like knowledge structure that simulates mechanics of the training environment. Because our physical world seems to also have a structure of deterministic rules instantiated by emergent and fundamental phenomena, LMs may, eventually, organically intuit that modes of thinking which approximate deduction consistently work and that rigid, precise, specifications of phenomena can be computed following formal rules (i.e.&nbsp;they can learn that ‘thinking’ using assertive knowledge structures is effective).</p>
+<p>I believe LMs specifically can possibly ‘evolve’ to create a deductive knowledge structure for two reasons. First, their training data (unlike vision of training data for example) consists of the symbols in natural language, which are building blocks for creating formal assertive statements. Second, the natural language data they learn from already contains many examples formally structured knowledge encoded in Turing complete symbolic languages (e.g.&nbsp;some of ordinary language, statements from physical sciences, perhaps all of software). LMs can already demonstrate superficially convincing deductive reasoning abilities. Trained on sufficient quantities of deductive knowledge, a pure interrogative model may closely approximate human reasoning abilities, and, combined with their advantages in computational speed and attention, may surpass human deductive abilities in some domains. Yet, as long as these models can only approximate assertive knowledge we should expect that their deductive abilities will remain bounded and that these systems will continue to hallucinate (not being able to identify logical inconsistencies absolutely). Although present LLMs have quite limited ability to solve complicated or extended reasoning problems [ref], the possibility remains that they will learn to build explanatory knowledge structures of their own, as humans have. I believe that if we can recognize the different properties of the two categories of knowledge, AGI can be built by intelligent design rather than waiting for it to develop through a process of natural selection.</p>
+<p>Building from a deductive seed (and the WolframAlpha project):</p>
+<p>Many humans have tried to formalize all of our knowledge. A notable modern example is Stephen Wolfram and his WolframAlpha project, an answer engine with the mission “to collect and curate all objective data; implement every known model, method and algorithm; and make it possible to compute whatever can be computed about anything… to provide a single source that can be relied on by everyone for definitive answers to factual queries.”</p>
+<p>Like humans referring to WolframAlpha software, interrogative AI systems can be furnished with tools (which compute using assertive knowledge structures) to improve their reasoning abilities. Again, I suspect that lacking an explanatory world model of their own (integrated with their interrogative knowledge), that the AI system can independently improve, its knowledge of the world will remain fundamentally intuitive, implicit, and vague. It may have a sense of when to use a calculator, which can generate precise answers, but it will not know precisely why or how these answers were produced or what they mean.</p>
+<p>Some tool that contains an assertive knowledge structure, used to augment an LLM may be the ‘seed’ that AGI evolves from (once the LLM learns how to improve the tool by creating better explanatory statements). That seed may be a complex deductive system like WolframAlpha or NVIDIA’s PhysX, or it may be a single seed statement (as I propose) used to construct its world model from scratch. Once the model can make progress in generating better explanations I expect it will quickly surpass the best human-generated deductive models (whether in the minds of scientists or written by teams like WolframAlpha). An alternative path may be to train an assertive model from scratch, alongside inductive learning (similar the approach used in developing Consistency Models); however, it may be much easier to leverage a large interrogative model as a learning orthotic to more quickly find the assertive statements needed to assemble the world model. One day, a coherent automated knowledge curator will be built (it will mostly build itself) and it will not rely on a committee to decide what it believes (as in the case of the respectable effort of the “world-class team and… top outside experts in countless fields” who have created WolframAlpha).</p>
+</section>
+</section>
+</div>
+<div class="part-pager">
+<a href="../applied-fallibilism/part-2.html">Previous: Part 2</a><a href="../applied-fallibilism/part-4.html">Next: Part 4</a>
+</div>
+
+
+
+</main> <!-- /main -->
+<script src="assets/site-video.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p><a href="https://x.com/tiplur_bilrex">@tiplur_bilrex</a> • Updated April 2026</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

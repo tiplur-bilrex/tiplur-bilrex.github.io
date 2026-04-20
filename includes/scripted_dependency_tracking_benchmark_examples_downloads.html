@@ -1,0 +1,297 @@
+<div class="benchmark-link-browser">
+<div class="benchmark-link-group" data-group="paired">
+<h3>Paired Benchmarks</h3>
+<div class="benchmark-link-item">
+<div id="benchmark-pair_01_02"></div>
+<p class="benchmark-link-title"><strong>Conversations 1 and 2</strong></p>
+<p class="benchmark-link-summary">Two-conversation knowledge-version example showing inserted-node dependencies, then a follow-up version where static knowledge dependencies persist but prior dynamic state does not.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 1 API actions:</span> <code>knowledge.create_version</code> | <code>knowledge.insert_node</code> | <code>knowledge.compute</code></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 2 API actions:</span> <code>knowledge.create_version</code> | <code>knowledge.read_version</code> | <code>knowledge.compute</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">2 graph renders</span><span class="benchmark-link-chip">4 ledgers</span><span class="benchmark-link-chip">conversation and theory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_01_02/scripted_conversations.json">scripted_conversations.json (8.33 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_01_02/dependency_graphs/dependency_graph.json">dependency_graph.json (35.9 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_01_02/dependency_graphs/dep_viz_03-19T14-06-59-277103.png">dep_viz_03-19T14-06-59-277103.png (454 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_01_02/dependency_graphs/dep_viz_03-19T14-06-59-911629.png">dep_viz_03-19T14-06-59-911629.png (414 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_01_02/piece_tables/pt_conv_03-19_14-06-58-916324.json">pt_conv_03-19_14-06-58-916324.json (7.01 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_01_02/piece_tables/pt_conv_03-19_14-06-59-657542.json">pt_conv_03-19_14-06-59-657542.json (7.85 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_01_02/piece_tables/pt_kf_03-19T14-06-58-947846.json">pt_kf_03-19T14-06-58-947846.json (1015 B)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_01_02/piece_tables/pt_kf_03-19T14-06-59-674883.json">pt_kf_03-19T14-06-59-674883.json (912 B)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-pair_03_04"></div>
+<p class="benchmark-link-title"><strong>Conversations 3 and 4</strong></p>
+<p class="benchmark-link-summary">Tutor-guided learning example that stores topics in memory, writes a new function to knowledge, and then reuses that memory and knowledge state in a follow-up observation.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 3 API actions:</span> <code>tutor.send</code> | <code>memory.insert_node</code> | <code>memory.compute</code> | <code>knowledge.create_version</code> | <code>knowledge.insert_node</code> | <code>observe.observe</code></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 4 API actions:</span> <code>memory.compute</code> | <code>knowledge.insert_node</code> | <code>knowledge.compute</code> | <code>observe.observe</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">4 graph renders</span><span class="benchmark-link-chip">7 ledgers</span><span class="benchmark-link-chip">conversation, theory, and memory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_03_04/scripted_conversations.json">scripted_conversations.json (8.04 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_03_04/dependency_graphs/dependency_graph.json">dependency_graph.json (46.3 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_03_04/dependency_graphs/dep_viz_03-19T14-07-00-904754.png">dep_viz_03-19T14-07-00-904754.png (856 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_03_04/dependency_graphs/dep_viz_03-19T14-07-00-976892.png">dep_viz_03-19T14-07-00-976892.png (41.1 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_03_04/dependency_graphs/dep_viz_03-19T14-07-02-560767.png">dep_viz_03-19T14-07-02-560767.png (809 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_03_04/dependency_graphs/dep_viz_03-19T14-07-02-643094.png">dep_viz_03-19T14-07-02-643094.png (45.4 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_03_04/piece_tables/pt_conv_03-19_14-07-00-438236.json">pt_conv_03-19_14-07-00-438236.json (7.81 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_03_04/piece_tables/pt_conv_03-19_14-07-00-977972.json">pt_conv_03-19_14-07-00-977972.json (3.32 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_03_04/piece_tables/pt_conv_03-19_14-07-01-976963.json">pt_conv_03-19_14-07-01-976963.json (5.96 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_03_04/piece_tables/pt_conv_03-19_14-07-02-643179.json">pt_conv_03-19_14-07-02-643179.json (3.32 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_03_04/piece_tables/pt_kf_03-19T14-07-00-629031.json">pt_kf_03-19T14-07-00-629031.json (380 B)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_03_04/piece_tables/pt_kf_03-19T14-07-02-125517.json">pt_kf_03-19T14-07-02-125517.json (506 B)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_03_04/piece_tables/pt_mem_memory_py_0d9221a2df4d.json">pt_mem_memory_py_0d9221a2df4d.json (240 B)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-pair_05_06"></div>
+<p class="benchmark-link-title"><strong>Conversations 5 and 6</strong></p>
+<p class="benchmark-link-summary">Memory-editing example that builds and revises storage helpers, then separately exercises observation, version listing, and promotion behavior across knowledge versions.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 5 API actions:</span> <code>memory.read</code> | <code>memory.insert_node</code> | <code>memory.compute</code> | <code>knowledge.create_version</code> | <code>knowledge.compute</code> | <code>memory.find_all_nodes</code> | <code>memory.replace_node</code></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 6 API actions:</span> <code>knowledge.create_version</code> | <code>knowledge.list_versions</code> | <code>observe.observe</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">3 graph renders</span><span class="benchmark-link-chip">7 ledgers</span><span class="benchmark-link-chip">conversation, theory, and memory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_05_06/scripted_conversations.json">scripted_conversations.json (9.85 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_05_06/dependency_graphs/dependency_graph.json">dependency_graph.json (49.3 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_05_06/dependency_graphs/dep_viz_03-19T14-07-05-668292.png">dep_viz_03-19T14-07-05-668292.png (1.49 MB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_05_06/dependency_graphs/dep_viz_03-19T14-07-07-573054.png">dep_viz_03-19T14-07-07-573054.png (498 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_05_06/dependency_graphs/dep_viz_03-19T14-07-07-660405.png">dep_viz_03-19T14-07-07-660405.png (88.0 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_05_06/piece_tables/pt_conv_03-19_14-07-04-668578.json">pt_conv_03-19_14-07-04-668578.json (9.51 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_05_06/piece_tables/pt_conv_03-19_14-07-07-158735.json">pt_conv_03-19_14-07-07-158735.json (6.87 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_05_06/piece_tables/pt_conv_03-19_14-07-07-640895.json">pt_conv_03-19_14-07-07-640895.json (3.90 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_05_06/piece_tables/pt_kf_03-19T14-07-04-951391.json">pt_kf_03-19T14-07-04-951391.json (261 B)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_05_06/piece_tables/pt_kf_03-19T14-07-07-204579.json">pt_kf_03-19T14-07-07-204579.json (223 B)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_05_06/piece_tables/pt_kf_03-19T14-07-07-241298.json">pt_kf_03-19T14-07-07-241298.json (401 B)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/pair_05_06/piece_tables/pt_mem_memory_py_4629beeedabe.json">pt_mem_memory_py_4629beeedabe.json (1.03 KB)</a></p>
+</details>
+</div>
+</div>
+<div class="benchmark-link-group" data-group="single">
+<h3>Single Benchmarks</h3>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_07"></div>
+<p class="benchmark-link-title"><strong>Conversation 7</strong></p>
+<p class="benchmark-link-summary">Knowledge proxy-computation example covering dynamic code that calls the conversation API directly for context clearing, appended notes, and multiple API calls inside one computed expression.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 7 API actions:</span> <code>knowledge.create_version</code> | <code>knowledge.compute</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">1 graph render</span><span class="benchmark-link-chip">2 ledgers</span><span class="benchmark-link-chip">conversation and theory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_07/scripted_conversations.json">scripted_conversations.json (4.43 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_07/dependency_graphs/dependency_graph.json">dependency_graph.json (28.5 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_07/dependency_graphs/dep_viz_03-19T14-07-09-491369.png">dep_viz_03-19T14-07-09-491369.png (461 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_07/piece_tables/pt_conv_03-19_14-07-08-596794.json">pt_conv_03-19_14-07-08-596794.json (7.00 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_07/piece_tables/pt_kf_03-19T14-07-08-621848.json">pt_kf_03-19T14-07-08-621848.json (832 B)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_08"></div>
+<p class="benchmark-link-title"><strong>Conversation 8</strong></p>
+<p class="benchmark-link-summary">Precise dynamic-dependency example combining imported symbols, inserted helper functions, and redefined dynamic values in date computations.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 8 API actions:</span> <code>knowledge.create_version</code> | <code>knowledge.insert_node</code> | <code>knowledge.compute</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">1 graph render</span><span class="benchmark-link-chip">2 ledgers</span><span class="benchmark-link-chip">conversation and theory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_08/scripted_conversations.json">scripted_conversations.json (6.47 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_08/dependency_graphs/dependency_graph.json">dependency_graph.json (33.7 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_08/dependency_graphs/dep_viz_03-19T14-07-11-086441.png">dep_viz_03-19T14-07-11-086441.png (1.66 MB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_08/piece_tables/pt_conv_03-19_14-07-10-208786.json">pt_conv_03-19_14-07-10-208786.json (9.39 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_08/piece_tables/pt_kf_03-19T14-07-10-239685.json">pt_kf_03-19T14-07-10-239685.json (1.24 KB)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_09"></div>
+<p class="benchmark-link-title"><strong>Conversation 9</strong></p>
+<p class="benchmark-link-summary">Dynamic-state reload example showing that module edits reset transient computed values until those values are established again.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 9 API actions:</span> <code>knowledge.create_version</code> | <code>knowledge.compute</code> | <code>knowledge.insert_node</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">1 graph render</span><span class="benchmark-link-chip">2 ledgers</span><span class="benchmark-link-chip">conversation and theory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_09/scripted_conversations.json">scripted_conversations.json (5.11 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_09/dependency_graphs/dependency_graph.json">dependency_graph.json (31.2 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_09/dependency_graphs/dep_viz_03-19T14-07-13-782131.png">dep_viz_03-19T14-07-13-782131.png (1.30 MB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_09/piece_tables/pt_conv_03-19_14-07-12-868209.json">pt_conv_03-19_14-07-12-868209.json (9.20 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_09/piece_tables/pt_kf_03-19T14-07-12-898005.json">pt_kf_03-19T14-07-12-898005.json (382 B)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_10"></div>
+<p class="benchmark-link-title"><strong>Conversation 10</strong></p>
+<p class="benchmark-link-summary">Find-operations example covering function, class, method, index-path, and XPath-style node queries over a small knowledge module.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 10 API actions:</span> <code>knowledge.create_version</code> | <code>knowledge.insert_node</code> | <code>knowledge.find_node</code> | <code>knowledge.find_all_nodes</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">1 graph render</span><span class="benchmark-link-chip">2 ledgers</span><span class="benchmark-link-chip">conversation and theory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_10/scripted_conversations.json">scripted_conversations.json (9.90 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_10/dependency_graphs/dependency_graph.json">dependency_graph.json (54.4 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_10/dependency_graphs/dep_viz_03-19T14-07-18-492005.png">dep_viz_03-19T14-07-18-492005.png (6.65 MB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_10/piece_tables/pt_conv_03-19_14-07-14-946889.json">pt_conv_03-19_14-07-14-946889.json (18.3 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_10/piece_tables/pt_kf_03-19T14-07-14-976173.json">pt_kf_03-19T14-07-14-976173.json (1.21 KB)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_11"></div>
+<p class="benchmark-link-title"><strong>Conversation 11</strong></p>
+<p class="benchmark-link-summary">CST-editing example covering inserts, replacements, reordering, nested class edits, and one intentionally invalid insertion target.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 11 API actions:</span> <code>knowledge.create_version</code> | <code>knowledge.insert_node</code> | <code>knowledge.replace_node</code> | <code>knowledge.move_node</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">1 graph render</span><span class="benchmark-link-chip">2 ledgers</span><span class="benchmark-link-chip">conversation and theory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_11/scripted_conversations.json">scripted_conversations.json (10.00 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_11/dependency_graphs/dependency_graph.json">dependency_graph.json (53.8 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_11/dependency_graphs/dep_viz_03-19T14-07-28-835117.png">dep_viz_03-19T14-07-28-835117.png (3.11 MB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_11/piece_tables/pt_conv_03-19_14-07-27-172272.json">pt_conv_03-19_14-07-27-172272.json (13.1 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_11/piece_tables/pt_kf_03-19T14-07-27-197226.json">pt_kf_03-19T14-07-27-197226.json (2.77 KB)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_12"></div>
+<p class="benchmark-link-title"><strong>Conversation 12</strong></p>
+<p class="benchmark-link-summary">Knowledge proxy-computation example where dynamically executed code calls the tutor API directly to request user data and branch on validated responses.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 12 API actions:</span> <code>knowledge.create_version</code> | <code>knowledge.compute</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">1 graph render</span><span class="benchmark-link-chip">2 ledgers</span><span class="benchmark-link-chip">conversation and theory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_12/scripted_conversations.json">scripted_conversations.json (3.16 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_12/dependency_graphs/dependency_graph.json">dependency_graph.json (22.9 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_12/dependency_graphs/dep_viz_03-19T14-07-33-857323.png">dep_viz_03-19T14-07-33-857323.png (303 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_12/piece_tables/pt_conv_03-19_14-07-33-460953.json">pt_conv_03-19_14-07-33-460953.json (5.64 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_12/piece_tables/pt_kf_03-19T14-07-33-486984.json">pt_kf_03-19T14-07-33-486984.json (717 B)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_13"></div>
+<p class="benchmark-link-title"><strong>Conversation 13</strong></p>
+<p class="benchmark-link-summary">CST edge-case example covering renames, scalar replacements, node deletion, failed multi-node targeting, and whole-class replacement.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 13 API actions:</span> <code>knowledge.create_version</code> | <code>knowledge.replace_node</code> | <code>knowledge.read_version</code> | <code>knowledge.compute</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">1 graph render</span><span class="benchmark-link-chip">2 ledgers</span><span class="benchmark-link-chip">conversation and theory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_13/scripted_conversations.json">scripted_conversations.json (9.15 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_13/dependency_graphs/dependency_graph.json">dependency_graph.json (49.0 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_13/dependency_graphs/dep_viz_03-19T14-07-35-895813.png">dep_viz_03-19T14-07-35-895813.png (2.25 MB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_13/piece_tables/pt_conv_03-19_14-07-34-276608.json">pt_conv_03-19_14-07-34-276608.json (12.5 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_13/piece_tables/pt_kf_03-19T14-07-34-309197.json">pt_kf_03-19T14-07-34-309197.json (2.33 KB)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_14"></div>
+<p class="benchmark-link-title"><strong>Conversation 14</strong></p>
+<p class="benchmark-link-summary">Version-close example showing that closing a knowledge version clears its dynamic state while leaving static file content readable.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 14 API actions:</span> <code>knowledge.create_version</code> | <code>knowledge.compute</code> | <code>knowledge.close</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">1 graph render</span><span class="benchmark-link-chip">3 ledgers</span><span class="benchmark-link-chip">conversation and theory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_14/scripted_conversations.json">scripted_conversations.json (6.02 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_14/dependency_graphs/dependency_graph.json">dependency_graph.json (35.3 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_14/dependency_graphs/dep_viz_03-19T14-07-39-803280.png">dep_viz_03-19T14-07-39-803280.png (2.27 MB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_14/piece_tables/pt_conv_03-19_14-07-38-681469.json">pt_conv_03-19_14-07-38-681469.json (10.9 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_14/piece_tables/pt_kf_03-19T14-07-38-707327.json">pt_kf_03-19T14-07-38-707327.json (209 B)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_14/piece_tables/pt_kf_03-19T14-07-38-743793.json">pt_kf_03-19T14-07-38-743793.json (210 B)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_15"></div>
+<p class="benchmark-link-title"><strong>Conversation 15</strong></p>
+<p class="benchmark-link-summary">List-manipulation example that tracks dependencies through append calls, slicing, and conditional reads over a dynamically populated list.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 15 API actions:</span> <code>knowledge.create_version</code> | <code>knowledge.insert_node</code> | <code>knowledge.compute</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">1 graph render</span><span class="benchmark-link-chip">2 ledgers</span><span class="benchmark-link-chip">conversation and theory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_15/scripted_conversations.json">scripted_conversations.json (4.43 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_15/dependency_graphs/dependency_graph.json">dependency_graph.json (27.5 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_15/dependency_graphs/dep_viz_03-19T14-07-42-779304.png">dep_viz_03-19T14-07-42-779304.png (862 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_15/piece_tables/pt_conv_03-19_14-07-42-095979.json">pt_conv_03-19_14-07-42-095979.json (7.62 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_15/piece_tables/pt_kf_03-19T14-07-42-125478.json">pt_kf_03-19T14-07-42-125478.json (433 B)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_16"></div>
+<p class="benchmark-link-title"><strong>Conversation 16</strong></p>
+<p class="benchmark-link-summary">Knowledge proxy-computation example tracing API-derived values through lists, dicts, nested structures, helper functions, attribute access, and subscripting.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 16 API actions:</span> <code>knowledge.create_version</code> | <code>knowledge.compute</code> | <code>memory.insert_node</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">1 graph render</span><span class="benchmark-link-chip">3 ledgers</span><span class="benchmark-link-chip">conversation, theory, and memory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_16/scripted_conversations.json">scripted_conversations.json (10.6 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_16/dependency_graphs/dependency_graph.json">dependency_graph.json (43.7 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_16/dependency_graphs/dep_viz_03-19T14-07-46-784621.png">dep_viz_03-19T14-07-46-784621.png (1.05 MB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_16/piece_tables/pt_conv_03-19_14-07-43-668032.json">pt_conv_03-19_14-07-43-668032.json (12.4 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_16/piece_tables/pt_kf_03-19T14-07-43-694719.json">pt_kf_03-19T14-07-43-694719.json (3.44 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_16/piece_tables/pt_mem_memory_py_ef159b00ec9c.json">pt_mem_memory_py_ef159b00ec9c.json (289 B)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_17"></div>
+<p class="benchmark-link-title"><strong>Conversation 17</strong></p>
+<p class="benchmark-link-summary">Memory CST and proxy-computation example covering insert, find, replace, and compute operations over memory-resident helpers that can participate in direct API calls.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 17 API actions:</span> <code>memory.read</code> | <code>memory.insert_node</code> | <code>memory.find_node</code> | <code>memory.find_all_nodes</code> | <code>memory.replace_node</code> | <code>memory.compute</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">1 graph render</span><span class="benchmark-link-chip">2 ledgers</span><span class="benchmark-link-chip">conversation and memory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_17/scripted_conversations.json">scripted_conversations.json (5.44 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_17/dependency_graphs/dependency_graph.json">dependency_graph.json (32.3 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_17/dependency_graphs/dep_viz_03-19T14-07-49-238665.png">dep_viz_03-19T14-07-49-238665.png (1.01 MB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_17/piece_tables/pt_conv_03-19_14-07-48-118722.json">pt_conv_03-19_14-07-48-118722.json (9.76 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_17/piece_tables/pt_mem_memory_py_458f88811a70.json">pt_mem_memory_py_458f88811a70.json (991 B)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_18"></div>
+<p class="benchmark-link-title"><strong>Conversation 18</strong></p>
+<p class="benchmark-link-summary">Control-flow example showing dependencies propagating through if/else branches, loops, branch switching, and API-backed loop bounds.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 18 API actions:</span> <code>knowledge.create_version</code> | <code>memory.insert_node</code> | <code>knowledge.insert_node</code> | <code>knowledge.compute</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">1 graph render</span><span class="benchmark-link-chip">3 ledgers</span><span class="benchmark-link-chip">conversation, theory, and memory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_18/scripted_conversations.json">scripted_conversations.json (7.84 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_18/dependency_graphs/dependency_graph.json">dependency_graph.json (36.8 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_18/dependency_graphs/dep_viz_03-19T14-07-54-242200.png">dep_viz_03-19T14-07-54-242200.png (1.75 MB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_18/piece_tables/pt_conv_03-19_14-07-50-342251.json">pt_conv_03-19_14-07-50-342251.json (10.1 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_18/piece_tables/pt_kf_03-19T14-07-50-372244.json">pt_kf_03-19T14-07-50-372244.json (1.61 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_18/piece_tables/pt_mem_memory_py_b9fc45eae52c.json">pt_mem_memory_py_b9fc45eae52c.json (432 B)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_19"></div>
+<p class="benchmark-link-title"><strong>Conversation 19</strong></p>
+<p class="benchmark-link-summary">Initialization example that incrementally assembles a module and checks that reads and method calls depend only on the inserted definitions they actually use.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 19 API actions:</span> <code>knowledge.create_version</code> | <code>knowledge.insert_node</code> | <code>conversation.clear_context</code> | <code>knowledge.compute</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">1 graph render</span><span class="benchmark-link-chip">2 ledgers</span><span class="benchmark-link-chip">conversation and theory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_19/scripted_conversations.json">scripted_conversations.json (12.7 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_19/dependency_graphs/dependency_graph.json">dependency_graph.json (55.9 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_19/dependency_graphs/dep_viz_03-19T14-07-58-082900.png">dep_viz_03-19T14-07-58-082900.png (3.95 MB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_19/piece_tables/pt_conv_03-19_14-07-56-464007.json">pt_conv_03-19_14-07-56-464007.json (13.2 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_19/piece_tables/pt_kf_03-19T14-07-56-495483.json">pt_kf_03-19T14-07-56-495483.json (2.31 KB)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_21"></div>
+<p class="benchmark-link-title"><strong>Conversation 21</strong></p>
+<p class="benchmark-link-summary">Loop-tracking example covering tutor-driven loop counts, API-backed while conditions, nested loops, break/continue behavior, and comprehension filters.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 21 API actions:</span> <code>knowledge.create_version</code> | <code>memory.insert_node</code> | <code>knowledge.compute</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">1 graph render</span><span class="benchmark-link-chip">3 ledgers</span><span class="benchmark-link-chip">conversation, theory, and memory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_21/scripted_conversations.json">scripted_conversations.json (12.2 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_21/dependency_graphs/dependency_graph.json">dependency_graph.json (60.4 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_21/dependency_graphs/dep_viz_03-19T14-08-13-417490.png">dep_viz_03-19T14-08-13-417490.png (1.66 MB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_21/piece_tables/pt_conv_03-19_14-08-03-700697.json">pt_conv_03-19_14-08-03-700697.json (19.9 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_21/piece_tables/pt_kf_03-19T14-08-03-763681.json">pt_kf_03-19T14-08-03-763681.json (3.65 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_21/piece_tables/pt_mem_memory_py_b1e5ccb85a84.json">pt_mem_memory_py_b1e5ccb85a84.json (539 B)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_33"></div>
+<p class="benchmark-link-title"><strong>Conversation 33</strong></p>
+<p class="benchmark-link-summary">Read/write dependency example contrasting blind overwrites, simple reads, read-modify-write chains, and function-mediated global access.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 33 API actions:</span> <code>knowledge.create_version</code> | <code>knowledge.compute</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">1 graph render</span><span class="benchmark-link-chip">2 ledgers</span><span class="benchmark-link-chip">conversation and theory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_33/scripted_conversations.json">scripted_conversations.json (5.87 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_33/dependency_graphs/dependency_graph.json">dependency_graph.json (30.1 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_33/dependency_graphs/dep_viz_03-19T14-08-16-238526.png">dep_viz_03-19T14-08-16-238526.png (1.52 MB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_33/piece_tables/pt_conv_03-19_14-08-15-467080.json">pt_conv_03-19_14-08-15-467080.json (8.51 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_33/piece_tables/pt_kf_03-19T14-08-15-498344.json">pt_kf_03-19T14-08-15-498344.json (463 B)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_34"></div>
+<p class="benchmark-link-title"><strong>Conversation 34</strong></p>
+<p class="benchmark-link-summary">Minimal observe-branch example showing branch observation promotion and verification against the latest mainline version.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 34 API actions:</span> <code>knowledge.create_version</code> | <code>observe.observe_branch</code> | <code>knowledge.compute</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">2 graph renders</span><span class="benchmark-link-chip">3 ledgers</span><span class="benchmark-link-chip">conversation and theory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_34/scripted_conversations.json">scripted_conversations.json (2.55 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_34/dependency_graphs/dependency_graph.json">dependency_graph.json (26.2 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_34/dependency_graphs/dep_viz_03-19T14-08-18-104568.png">dep_viz_03-19T14-08-18-104568.png (162 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_34/dependency_graphs/dep_viz_03-19T14-08-18-253524.png">dep_viz_03-19T14-08-18-253524.png (134 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_34/piece_tables/pt_conv_03-19_14-08-17-817051.json">pt_conv_03-19_14-08-17-817051.json (5.24 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_34/piece_tables/pt_conv_03-19_14-08-18-159651.json">pt_conv_03-19_14-08-18-159651.json (3.83 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_34/piece_tables/pt_kf_03-19T14-08-17-845719.json">pt_kf_03-19T14-08-17-845719.json (218 B)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_35"></div>
+<p class="benchmark-link-title"><strong>Conversation 35</strong></p>
+<p class="benchmark-link-summary">Typical replace-observation flow where an updated version breaks replication, a replacement computation is supplied, and a follow-up observation can promote again.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 35 API actions:</span> <code>knowledge.create_version</code> | <code>observe.observe</code> | <code>observe.replace_observation</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">3 graph renders</span><span class="benchmark-link-chip">5 ledgers</span><span class="benchmark-link-chip">conversation and theory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_35/scripted_conversations.json">scripted_conversations.json (4.72 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_35/dependency_graphs/dependency_graph.json">dependency_graph.json (35.9 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_35/dependency_graphs/dep_viz_03-19T14-08-19-197842.png">dep_viz_03-19T14-08-19-197842.png (163 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_35/dependency_graphs/dep_viz_03-19T14-08-22-193866.png">dep_viz_03-19T14-08-22-193866.png (343 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_35/dependency_graphs/dep_viz_03-19T14-08-22-289765.png">dep_viz_03-19T14-08-22-289765.png (42.6 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_35/piece_tables/pt_conv_03-19_14-08-18-900566.json">pt_conv_03-19_14-08-18-900566.json (4.99 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_35/piece_tables/pt_conv_03-19_14-08-19-252073.json">pt_conv_03-19_14-08-19-252073.json (6.07 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_35/piece_tables/pt_conv_03-19_14-08-22-289885.json">pt_conv_03-19_14-08-22-289885.json (3.32 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_35/piece_tables/pt_kf_03-19T14-08-18-933761.json">pt_kf_03-19T14-08-18-933761.json (215 B)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_35/piece_tables/pt_kf_03-19T14-08-20-409116.json">pt_kf_03-19T14-08-20-409116.json (246 B)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_36"></div>
+<p class="benchmark-link-title"><strong>Conversation 36</strong></p>
+<p class="benchmark-link-summary">Branch-and-merge example that seeds a main observation, promotes branch-only work in a buffer, and then merges once the branch surpasses the main chain.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 36 API actions:</span> <code>knowledge.create_version</code> | <code>observe.observe</code> | <code>observe.observe_branch</code> | <code>knowledge.compute</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">4 graph renders</span><span class="benchmark-link-chip">6 ledgers</span><span class="benchmark-link-chip">conversation and theory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_36/scripted_conversations.json">scripted_conversations.json (6.54 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_36/dependency_graphs/dependency_graph.json">dependency_graph.json (47.3 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_36/dependency_graphs/dep_viz_03-19T14-08-23-603403.png">dep_viz_03-19T14-08-23-603403.png (168 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_36/dependency_graphs/dep_viz_03-19T14-08-25-091985.png">dep_viz_03-19T14-08-25-091985.png (160 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_36/dependency_graphs/dep_viz_03-19T14-08-26-555682.png">dep_viz_03-19T14-08-26-555682.png (446 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_36/dependency_graphs/dep_viz_03-19T14-08-26-722687.png">dep_viz_03-19T14-08-26-722687.png (321 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_36/piece_tables/pt_conv_03-19_14-08-23-328459.json">pt_conv_03-19_14-08-23-328459.json (5.00 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_36/piece_tables/pt_conv_03-19_14-08-23-646991.json">pt_conv_03-19_14-08-23-646991.json (8.16 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_36/piece_tables/pt_conv_03-19_14-08-26-645282.json">pt_conv_03-19_14-08-26-645282.json (3.83 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_36/piece_tables/pt_kf_03-19T14-08-23-354774.json">pt_kf_03-19T14-08-23-354774.json (218 B)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_36/piece_tables/pt_kf_03-19T14-08-24-794841.json">pt_kf_03-19T14-08-24-794841.json (291 B)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_36/piece_tables/pt_kf_03-19T14-08-26-292921.json">pt_kf_03-19T14-08-26-292921.json (406 B)</a></p>
+</details>
+</div>
+<div class="benchmark-link-item">
+<div id="benchmark-conv_37"></div>
+<p class="benchmark-link-title"><strong>Conversation 37</strong></p>
+<p class="benchmark-link-summary">Buffer-namespace edge case showing that observe-branch can seed a buffer on a replication-broken update while replace-observation on that buffer is rejected.</p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Conversation 37 API actions:</span> <code>knowledge.create_version</code> | <code>observe.observe</code> | <code>observe.observe_branch</code> | <code>observe.replace_observation</code></p>
+<p class="benchmark-link-facts"><span class="benchmark-link-chip">3 graph renders</span><span class="benchmark-link-chip">4 ledgers</span><span class="benchmark-link-chip">conversation and theory ledgers</span></p>
+<details class="benchmark-link-details">
+<summary>Raw file links</summary>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Core files:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_37/scripted_conversations.json">scripted_conversations.json (5.12 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_37/dependency_graphs/dependency_graph.json">dependency_graph.json (38.8 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Visualizations:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_37/dependency_graphs/dep_viz_03-19T14-08-28-547873.png">dep_viz_03-19T14-08-28-547873.png (160 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_37/dependency_graphs/dep_viz_03-19T14-08-29-283058.png">dep_viz_03-19T14-08-29-283058.png (200 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_37/dependency_graphs/dep_viz_03-19T14-08-29-370797.png">dep_viz_03-19T14-08-29-370797.png (351 KB)</a></p>
+<p class="benchmark-link-row"><span class="benchmark-link-label">Text-state ledgers:</span> <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_37/piece_tables/pt_conv_03-19_14-08-28-245012.json">pt_conv_03-19_14-08-28-245012.json (4.99 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_37/piece_tables/pt_conv_03-19_14-08-28-593467.json">pt_conv_03-19_14-08-28-593467.json (7.68 KB)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_37/piece_tables/pt_kf_03-19T14-08-28-276862.json">pt_kf_03-19T14-08-28-276862.json (215 B)</a> | <a href="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/benchmarks/conv_37/piece_tables/pt_kf_03-19T14-08-28-613396.json">pt_kf_03-19T14-08-28-613396.json (285 B)</a></p>
+</details>
+</div>
+</div>
+</div>

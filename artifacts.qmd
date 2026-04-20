@@ -1,0 +1,68 @@
+---
+title: "Training Artifacts"
+toc: false
+body-classes: artifact-page
+---
+
+This page collects curated artifact packages from the current training runs across 32 rewarded observations.
+
+Throughout these implementation artifacts, `knowledge` refers to the executable **theory** module described as $f$ in the main essay.
+
+## Artifact Packages
+
+<div class="artifact-list">
+<div class="artifact-item">
+<a class="artifact-card-link" href="artifacts-scripted-dependency-tracking-benchmark-examples.qmd">
+<img src="assets/demonstrations/scripted_dependency_tracking_benchmark_examples/suite_preview.png" alt="Dependency visualization preview for the scripted dependency tracking benchmark suite" class="artifact-summary-image" loading="lazy" decoding="async">
+<span class="artifact-summary-text">
+<span class="artifact-summary-title">Benchmarks</span>
+<span class="artifact-summary-caption">Scripted benchmark-test data for validating the dependency-tracking logic, separate from live training runs, including conversations, dependency-graph snapshots, rendered graph visualizations, and text-state ledgers for conversation, theory, and memory.</span>
+</span>
+</a>
+</div>
+<div class="artifact-item">
+<a class="artifact-card-link" href="artifacts-rewarded-observation-01.qmd">
+<img src="assets/demonstrations/rewarded_observation_01_unit_conversion_bootstrap/observation_and_reward/reward_root_slice.svg" alt="Reward DAG preview for rewarded observation 1" class="artifact-summary-image" loading="lazy" decoding="async">
+<span class="artifact-summary-text">
+<span class="artifact-summary-title">Rewarded Observation 1: Unit Conversion</span>
+<span class="artifact-summary-caption">$g(i)$ = "A desk length is 2.37 meters and a parcel mass is 845 grams. Convert the length to centimeters, convert the mass to kilograms, and convert 237 centimeters back to meters. Reply with the three numeric results."<br>$x_i$ = "The answers are: 237 cm, 0.845 kg, and 2.37 m."</span>
+</span>
+</a>
+</div>
+<div class="artifact-item">
+<a class="artifact-card-link" href="artifacts-rewarded-observation-16.qmd">
+<img src="assets/demonstrations/rewarded_observation_16_cylinder_volume/observation_and_reward/reward_root_slice.svg" alt="Reward DAG preview for rewarded observation 16" class="artifact-summary-image" loading="lazy" decoding="async">
+<span class="artifact-summary-text">
+<span class="artifact-summary-title">Rewarded Observation 16: Cylinder Volume</span>
+<span class="artifact-summary-caption">$g(i)$ = "A cylinder has a radius of 0.05 meters and a height of 0.20 meters. What is its volume in cubic meters, rounded to 6 decimal places? Reply exactly: The volume is &lt;value&gt; cubic meters."<br>$x_i$ = "The volume is 0.001571 cubic meters."</span>
+</span>
+</a>
+</div>
+<div class="artifact-item">
+<a class="artifact-card-link" href="artifacts-rewarded-observation-32.qmd">
+<img src="assets/demonstrations/rewarded_observation_32_solar_shadow_estimate/observation_and_reward/reward_root_slice.svg" alt="Reward DAG preview for rewarded observation 32" class="artifact-summary-image" loading="lazy" decoding="async">
+<span class="artifact-summary-text">
+<span class="artifact-summary-title">Rewarded Observation 32: Solar Shadow Estimate</span>
+<span class="artifact-summary-caption">$g(i)$ = "In Kingston, Ontario, about four and a half hours after local solar noon on day 77 of a non-leap year, about how long is the shadow of a vertically standing BIC Crystal pen on level ground? Reply briefly in cm."<br>$x_i$ = "About 56 cm."</span>
+</span>
+</a>
+</div>
+<div class="artifact-item">
+<a class="artifact-card-link" href="artifacts-jenks-observation-loss-evaluation.qmd">
+<img src="assets/demonstrations/jenks_observation_loss_evaluation/figures/jenks_decision_space.png" alt="Decision-space preview for the Equality Proxy artifact" class="artifact-summary-image" loading="lazy" decoding="async">
+<span class="artifact-summary-text">
+<span class="artifact-summary-title">Equality Proxy</span>
+<span class="artifact-summary-caption">Seeded baseline observation-loss records, pooled live-observation comparisons, and calibration figures showing how the decision threshold is fit and updated as new observations accumulate.</span>
+</span>
+</a>
+</div>
+<div class="artifact-item">
+<a class="artifact-card-link" href="artifacts-lora-training-history.qmd">
+<img src="assets/demonstrations/lora_training_history/figures/dataset_growth.png" alt="Dataset growth preview for the LoRA training history artifact" class="artifact-summary-image" loading="lazy" decoding="async">
+<span class="artifact-summary-text">
+<span class="artifact-summary-title">LoRA Training History</span>
+<span class="artifact-summary-caption">Saved adapter-checkpoint lineage, stable training setup, dataset growth, and reward-consumption history for the current fine-tuned model runs.</span>
+</span>
+</a>
+</div>
+</div>

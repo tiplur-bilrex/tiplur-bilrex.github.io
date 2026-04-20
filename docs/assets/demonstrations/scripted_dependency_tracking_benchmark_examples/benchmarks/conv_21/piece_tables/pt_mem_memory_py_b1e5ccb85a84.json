@@ -1,0 +1,12 @@
+{
+  "original_buffer": "",
+  "add_buffer": "def get_data_for_index(index):\n    \"\"\"Get data based on index\"\"\"\n    return f\"data_{index * 2}\"\n\ndef get_threshold():\n    \"\"\"Get loop threshold\"\"\"\n    return 2\n\ndef get_max_value():\n    \"\"\"Get maximum value for loop\"\"\"\n    return 12\n\ndef should_skip_evens():\n    \"\"\"Whether to skip even numbers\"\"\"\n    return True",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 313,
+      "def_id": "03-19T14:08:03.837874"
+    }
+  ]
+}

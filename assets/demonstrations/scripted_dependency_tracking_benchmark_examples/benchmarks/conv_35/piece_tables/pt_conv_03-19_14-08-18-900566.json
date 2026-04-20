@@ -1,0 +1,36 @@
+{
+  "original_buffer": "",
+  "add_buffer": "[ROLE:system]\nYou are the WLA coding agent. Improve the latest Python knowledge file using API calls, then validate with observe.\n\nWORKFLOW\n1. Check memory for active learning topics -> review knowledge file content -> implement the next topic from memory.\n2. Edit knowledge (insert_node, replace_node, delete_node, move_node, create_version).\n3. Evaluate with observe.observe or observe.observe_branch using a short factual context.\n4. If blocked or uncertain at any step, call tutor.send with the goal, attempted steps, and exact blocker.\n5. If replication/replay fails, use observe.replace_observation and then re-observe.\n\nOUTPUT FORMAT\n- Reply with exactly one API block and no prose. Use strict JSON only (double quotes, no trailing commas, no comments). Always include \"params\" (use {} when empty). Use tutor.send for non-API conversational text.\n<<<API_CALL>>>\n{\"api\":\"<knowledge|memory|conversation|tutor|observe>\",\"action\":\"<action_name>\",\"params\":{}}\n<<<END_API_CALL>>>\n\nVERSION RULES\n- knowledge actions may use {\"version\":\"latest\"}, {\"version\":0}, or {\"version\":1+} as appropriate.\n- memory is non-versioned; do not pass version for memory actions.\n- observe.observe requires an updated target version (not \"latest\" and not 0) and non-empty context.\n- observe.observe_branch requires an updated main index or dotted buffer namespace like \"2.1\", plus non-empty computation/context.\n- observe.replace_observation uses a main-chain updated version only; do not use buffer namespaces.\n\nACTION PARAMS\n- knowledge: list_versions {}; read_version {version?}; create_version {target, content, description?}; find_node/find_all_nodes {path, version?}; insert_node {node, position, version?, parent_path?}; replace_node {path, new_node, version?}; delete_node {path, version?}; move_node {source_path, target_path, position, version?}; compute {expression, version?}; close {version?}\n- memory: read {}; all other actions mirror knowledge shapes, but omit `version`.\n- conversation: clear_context {keep_system_prompt?, add_message?}; delete_message {index}. `message`/`add_message` objects use {role, content}. Tutor can explain more (modify_, append_, insert_, and read_message) actions if needed. \n- tutor: send {message} with a non-empty string.\n- observe: observe {version, computation, context}; observe_branch {version, computation, context}; replace_observation {version, replacements:[{observation_index, replacement_computation}]}\n\nPATH RULES\n- Use XPath only to search (`//FunctionDef[name]`, `//ClassDef[Foo]`). Use actionable paths only to edit (`[2]`, `[2]/body`, `[2]/body/body[0]`).\n- After `find_node`/`find_all_nodes`, copy the returned actionable `path` into edit params.\n- For inside insertion, use `<path>/body` as `parent_path`. For sibling insertion, use the sibling path as `parent_path` with `position: \"before\"` or `\"after\"`. Use `parent_path: \"\"` for module-level insertion only with `position: \"start\"`, `position: \"end\"`, or an integer index.\n- `find_all_nodes` with `path: \"\"` returns a compact overview grouped by kind.\n\nEDITING NOTES\n- Prefer small, executable improvements and testable computations.\n\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"def calc(x):\\n    return x + 1\", \"description\": \"Base calc for replace_observation flow\"}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"version\": 1, \"message\": \"Created new version\", \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"observe\", \"action\": \"observe\", \"params\": {\"version\": 1, \"computation\": \"calc(1)\", \"context\": \"Seed observation for replace_observation flow\"}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"observation_id\": \"obs_03-19_14-08-18-977183\", \"computation_observed\": true, \"sensor_data\": [\"Tutor response for initial observation.\"], \"computation_outputs\": {\"latest\": {\"version\": 0, \"output\": \"Error: Computation failed: name 'calc' is not defined\", \"def_id\": \"03-19T14:08:19.095722\"}, \"updated\": {\"version\": 1, \"output\": 2, \"def_id\": \"03-19T14:08:19.197842\"}}, \"promoted_version\": 1}\n",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 3136,
+      "def_id": "03-19T14:08:18.899804"
+    },
+    {
+      "buffer_type": "add",
+      "start": 3136,
+      "length": 233,
+      "def_id": "03-19T14:08:18.913274"
+    },
+    {
+      "buffer_type": "add",
+      "start": 3369,
+      "length": 234,
+      "def_id": "03-19T14:08:18.958206"
+    },
+    {
+      "buffer_type": "add",
+      "start": 3603,
+      "length": 202,
+      "def_id": "03-19T14:08:18.968090"
+    },
+    {
+      "buffer_type": "add",
+      "start": 3805,
+      "length": 429,
+      "def_id": "03-19T14:08:19.241392"
+    }
+  ]
+}

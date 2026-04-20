@@ -1,0 +1,998 @@
+{
+  "definitions": {
+    "03-19T14:06:58.874635": {
+      "def_id": "03-19T14:06:58.874635",
+      "content": "[Prompt text omitted in public artifact: placeholder_prompt]",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "prompt_text",
+        "file": "core/prompts/system_prompt_placeholder.md",
+        "key": "system_prompt",
+        "version": "placeholder_prompt"
+      }
+    },
+    "03-19T14:06:58.875730": {
+      "def_id": "03-19T14:06:58.875730",
+      "content": "[Prompt text omitted in public artifact: production_v1]",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "prompt_text",
+        "file": "core/prompts/system_prompt_production_v1.md",
+        "key": "system_prompt",
+        "version": "production_v1"
+      }
+    },
+    "03-19T14:06:58.875810": {
+      "def_id": "03-19T14:06:58.875810",
+      "content": "[Prompt text omitted in public artifact: production_v2]",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "prompt_text",
+        "file": "core/prompts/system_prompt_production_v2.md",
+        "key": "system_prompt",
+        "version": "production_v2"
+      }
+    },
+    "03-19T14:06:58.876765": {
+      "def_id": "03-19T14:06:58.876765",
+      "content": "system_op:pass_prompt",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:06:58.915383",
+        "03-19T14:06:59.657148"
+      ],
+      "metadata": {
+        "type": "system_op:pass_prompt",
+        "description": "Pass prompt to recipient"
+      }
+    },
+    "03-19T14:06:58.876836": {
+      "def_id": "03-19T14:06:58.876836",
+      "content": "system_op:knowledge:find_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:find_node",
+        "description": "Find single node by path"
+      }
+    },
+    "03-19T14:06:58.876864": {
+      "def_id": "03-19T14:06:58.876864",
+      "content": "system_op:knowledge:find_all_nodes",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:find_all_nodes",
+        "description": "Find all nodes by path"
+      }
+    },
+    "03-19T14:06:58.876888": {
+      "def_id": "03-19T14:06:58.876888",
+      "content": "system_op:knowledge:insert_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:06:59.022282",
+        "03-19T14:06:59.038252"
+      ],
+      "metadata": {
+        "type": "system_op:knowledge:insert_node",
+        "description": "Insert node at path"
+      }
+    },
+    "03-19T14:06:58.876909": {
+      "def_id": "03-19T14:06:58.876909",
+      "content": "system_op:knowledge:replace_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:replace_node",
+        "description": "Replace node at path"
+      }
+    },
+    "03-19T14:06:58.876932": {
+      "def_id": "03-19T14:06:58.876932",
+      "content": "system_op:knowledge:delete_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:delete_node",
+        "description": "Delete node at path"
+      }
+    },
+    "03-19T14:06:58.876954": {
+      "def_id": "03-19T14:06:58.876954",
+      "content": "system_op:knowledge:move_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:move_node",
+        "description": "Move node to new location"
+      }
+    },
+    "03-19T14:06:58.876975": {
+      "def_id": "03-19T14:06:58.876975",
+      "content": "system_op:knowledge:list_versions",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:list_versions",
+        "description": "List knowledge file versions"
+      }
+    },
+    "03-19T14:06:58.877002": {
+      "def_id": "03-19T14:06:58.877002",
+      "content": "system_op:knowledge:read_version",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:06:59.708185"
+      ],
+      "metadata": {
+        "type": "system_op:knowledge:read_version",
+        "description": "Read specific knowledge version"
+      }
+    },
+    "03-19T14:06:58.877026": {
+      "def_id": "03-19T14:06:58.877026",
+      "content": "system_op:knowledge:create_version",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:06:58.939960",
+        "03-19T14:06:58.948978",
+        "03-19T14:06:58.965697",
+        "03-19T14:06:59.675898",
+        "03-19T14:06:59.691720"
+      ],
+      "metadata": {
+        "type": "system_op:knowledge:create_version",
+        "description": "Create knowledge version"
+      }
+    },
+    "03-19T14:06:58.877083": {
+      "def_id": "03-19T14:06:58.877083",
+      "content": "system_op:knowledge:compute",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:06:59.159222",
+        "03-19T14:06:59.214884",
+        "03-19T14:06:59.277103",
+        "03-19T14:06:59.827810",
+        "03-19T14:06:59.911629"
+      ],
+      "metadata": {
+        "type": "system_op:knowledge:compute",
+        "description": "Execute knowledge computation"
+      }
+    },
+    "03-19T14:06:58.877104": {
+      "def_id": "03-19T14:06:58.877104",
+      "content": "system_op:knowledge:close",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:knowledge:close",
+        "description": "Close knowledge module"
+      }
+    },
+    "03-19T14:06:58.877125": {
+      "def_id": "03-19T14:06:58.877125",
+      "content": "system_op:tutor:send",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:tutor:send",
+        "description": "Send message to tutor"
+      }
+    },
+    "03-19T14:06:58.877150": {
+      "def_id": "03-19T14:06:58.877150",
+      "content": "system_op:memory:read",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:read",
+        "description": "Read memory contents"
+      }
+    },
+    "03-19T14:06:58.877172": {
+      "def_id": "03-19T14:06:58.877172",
+      "content": "system_op:memory:find_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:find_node",
+        "description": "Find single node by path"
+      }
+    },
+    "03-19T14:06:58.877192": {
+      "def_id": "03-19T14:06:58.877192",
+      "content": "system_op:memory:find_all_nodes",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:find_all_nodes",
+        "description": "Find all nodes by path"
+      }
+    },
+    "03-19T14:06:58.877212": {
+      "def_id": "03-19T14:06:58.877212",
+      "content": "system_op:memory:insert_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:insert_node",
+        "description": "Insert node at path"
+      }
+    },
+    "03-19T14:06:58.877231": {
+      "def_id": "03-19T14:06:58.877231",
+      "content": "system_op:memory:replace_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:replace_node",
+        "description": "Replace node at path"
+      }
+    },
+    "03-19T14:06:58.877251": {
+      "def_id": "03-19T14:06:58.877251",
+      "content": "system_op:memory:delete_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:delete_node",
+        "description": "Delete node at path"
+      }
+    },
+    "03-19T14:06:58.877272": {
+      "def_id": "03-19T14:06:58.877272",
+      "content": "system_op:memory:move_node",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:move_node",
+        "description": "Move node to new location"
+      }
+    },
+    "03-19T14:06:58.877291": {
+      "def_id": "03-19T14:06:58.877291",
+      "content": "system_op:memory:compute",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:compute",
+        "description": "Execute memory computation"
+      }
+    },
+    "03-19T14:06:58.877310": {
+      "def_id": "03-19T14:06:58.877310",
+      "content": "system_op:memory:close",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:memory:close",
+        "description": "Close memory module"
+      }
+    },
+    "03-19T14:06:58.889498": {
+      "def_id": "03-19T14:06:58.889498",
+      "content": "system_op:conversation:clear_context",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:clear_context",
+        "description": "Clear conversation context"
+      }
+    },
+    "03-19T14:06:58.890152": {
+      "def_id": "03-19T14:06:58.890152",
+      "content": "system_op:conversation:modify_message",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:modify_message",
+        "description": "Modify existing message"
+      }
+    },
+    "03-19T14:06:58.890231": {
+      "def_id": "03-19T14:06:58.890231",
+      "content": "system_op:conversation:delete_message",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:delete_message",
+        "description": "Delete message by index"
+      }
+    },
+    "03-19T14:06:58.890262": {
+      "def_id": "03-19T14:06:58.890262",
+      "content": "system_op:conversation:append_message",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:append_message",
+        "description": "Add message to end"
+      }
+    },
+    "03-19T14:06:58.890286": {
+      "def_id": "03-19T14:06:58.890286",
+      "content": "system_op:conversation:insert_message",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:insert_message",
+        "description": "Insert message at index"
+      }
+    },
+    "03-19T14:06:58.890307": {
+      "def_id": "03-19T14:06:58.890307",
+      "content": "system_op:conversation:read_message",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:conversation:read_message",
+        "description": "Read message by selector"
+      }
+    },
+    "03-19T14:06:58.890355": {
+      "def_id": "03-19T14:06:58.890355",
+      "content": "system_op:observe:observe",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:observe:observe",
+        "description": "Observe a computation"
+      }
+    },
+    "03-19T14:06:58.890414": {
+      "def_id": "03-19T14:06:58.890414",
+      "content": "system_op:observe:observe_branch",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:observe:observe_branch",
+        "description": "Observe a computation on a branch namespace"
+      }
+    },
+    "03-19T14:06:58.890434": {
+      "def_id": "03-19T14:06:58.890434",
+      "content": "system_op:observe:replace_observation",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:observe:replace_observation",
+        "description": "Replace observation computation"
+      }
+    },
+    "03-19T14:06:58.890450": {
+      "def_id": "03-19T14:06:58.890450",
+      "content": "system_op:llm:generation",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [
+        "03-19T14:06:58.932042",
+        "03-19T14:06:58.973422",
+        "03-19T14:06:59.046173",
+        "03-19T14:06:59.167595",
+        "03-19T14:06:59.227659",
+        "03-19T14:06:59.667725",
+        "03-19T14:06:59.699887",
+        "03-19T14:06:59.718173",
+        "03-19T14:06:59.838016"
+      ],
+      "metadata": {
+        "type": "system_op:llm:generation",
+        "description": "LLM text generation"
+      }
+    },
+    "03-19T14:06:58.890482": {
+      "def_id": "03-19T14:06:58.890482",
+      "content": "system_op:manual_edit",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:manual_edit",
+        "description": "Manual conversation edit via API"
+      }
+    },
+    "03-19T14:06:58.890497": {
+      "def_id": "03-19T14:06:58.890497",
+      "content": "system_op:api_parse_error",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:api_parse_error",
+        "description": "API call parsing error"
+      }
+    },
+    "03-19T14:06:58.890513": {
+      "def_id": "03-19T14:06:58.890513",
+      "content": "system_op:api_error",
+      "parent_op": null,
+      "is_terminal": true,
+      "parent_op_inputs": [],
+      "parent_op_outputs": [],
+      "metadata": {
+        "type": "system_op:api_error",
+        "description": "Fallback API execution error"
+      }
+    },
+    "03-19T14:06:58.915383": {
+      "def_id": "03-19T14:06:58.915383",
+      "content": "[Prompt-in-context text omitted in public artifact]",
+      "parent_op": "03-19T14:06:58.876765",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:58.875810"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:58.915383"
+      ],
+      "metadata": {
+        "type": "prompt_in_context"
+      }
+    },
+    "03-19T14:06:58.932042": {
+      "def_id": "03-19T14:06:58.932042",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"# Knowledge module for time computations\\n\\nfrom datetime import date\\n\\ndef days_between(date1_str, date2_str):\\n    \\\"\\\"\\\"Calculate days between two dates (YYYY-MM-DD format)\\\"\\\"\\\"\\n    date1 = datetime.datetime.strptime(date1_str, '%Y-%m-%d')\\n    date2 = datetime.datetime.strptime(date2_str, '%Y-%m-%d')\\n    return abs((date2 - date1).days)\\n\\ndef add_days(date_str, days):\\n    \\\"\\\"\\\"Add days to a date and return new date\\\"\\\"\\\"\\n    date = datetime.datetime.strptime(date_str, '%Y-%m-%d')\\n    new_date = date + datetime.timedelta(days=days)\\n    return new_date.strftime('%Y-%m-%d')\", \"description\": \"Initial time computation functions\"}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:06:58.890450",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:58.915383"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:58.932042"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-06-58-916324"
+      }
+    },
+    "03-19T14:06:58.939960": {
+      "def_id": "03-19T14:06:58.939960",
+      "content": "",
+      "parent_op": "03-19T14:06:58.877026",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:58.932042"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:58.939960"
+      ],
+      "metadata": {
+        "type": "knowledge_content",
+        "version_id": "03-19T14-06-58-939906",
+        "description": "Initial empty version",
+        "file": "knowledge_files/kf_03-19T14-06-58-939906.py"
+      }
+    },
+    "03-19T14:06:58.948978": {
+      "def_id": "03-19T14:06:58.948978",
+      "content": "# Knowledge module for time computations\n\nfrom datetime import date\n\ndef days_between(date1_str, date2_str):\n    \"\"\"Calculate days between two dates (YYYY-MM-DD format)\"\"\"\n    date1 = datetime.datetime.strptime(date1_str, '%Y-%m-%d')\n    date2 = datetime.datetime.strptime(date2_str, '%Y-%m-%d')\n    return abs((date2 - date1).days)\n\ndef add_days(date_str, days):\n    \"\"\"Add days to a date and return new date\"\"\"\n    date = datetime.datetime.strptime(date_str, '%Y-%m-%d')\n    new_date = date + datetime.timedelta(days=days)\n    return new_date.strftime('%Y-%m-%d')",
+      "parent_op": "03-19T14:06:58.877026",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:58.932042"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:58.948978"
+      ],
+      "metadata": {
+        "type": "knowledge_content",
+        "version_id": "03-19T14-06-58-947846",
+        "parent_version_id": "03-19T14-06-58-939906",
+        "description": "Initial time computation functions",
+        "file": "knowledge_files/kf_03-19T14-06-58-947846.py"
+      }
+    },
+    "03-19T14:06:58.965697": {
+      "def_id": "03-19T14:06:58.965697",
+      "content": "{\"status\": \"success\", \"version\": 1, \"message\": \"Created new version\", \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}",
+      "parent_op": "03-19T14:06:58.877026",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:58.932042"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:58.965697"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:create_version:result",
+        "conversation_id": "03-19_14-06-58-916324",
+        "is_void": false,
+        "write_def_ids": [
+          "03-19T14:06:58.948978"
+        ]
+      }
+    },
+    "03-19T14:06:58.973422": {
+      "def_id": "03-19T14:06:58.973422",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"insert_node\", \"params\": {\"node\": \"def get_unix_epoch():\\n    \\\"\\\"\\\"Always returns the Unix epoch date\\\"\\\"\\\"\\n    return date(1970, 1, 1).isoformat()\", \"position\": \"end\", \"version\": 1}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:06:58.890450",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:58.932042",
+        "03-19T14:06:58.965697",
+        "03-19T14:06:58.915383"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:58.973422"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-06-58-916324"
+      }
+    },
+    "03-19T14:06:59.022282": {
+      "def_id": "03-19T14:06:59.022282",
+      "content": "{\"type\": \"knowledge_insert_node\", \"edit_type\": \"path_based_edit\", \"operation\": \"insert_node\", \"file\": \"knowledge_files/kf_03-19T14-06-58-947846.py\", \"version_id\": \"03-19T14-06-58-947846\", \"old_length\": 565, \"new_length\": 672}",
+      "parent_op": "03-19T14:06:58.876888",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:58.973422"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.022282"
+      ],
+      "metadata": {
+        "type": "knowledge_insert_node",
+        "edit_type": "path_based_edit",
+        "file": "knowledge_files/kf_03-19T14-06-58-947846.py",
+        "operation": "insert_node",
+        "version_id": "03-19T14-06-58-947846"
+      }
+    },
+    "03-19T14:06:59.038252": {
+      "def_id": "03-19T14:06:59.038252",
+      "content": "{\"status\": \"success\", \"def_id\": \"03-19T14:06:59.022282\", \"edit_number\": 2, \"version\": 1, \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}",
+      "parent_op": "03-19T14:06:58.876888",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:58.973422"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.038252"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:insert_node:result",
+        "conversation_id": "03-19_14-06-58-916324",
+        "is_void": false,
+        "write_def_ids": [
+          "03-19T14:06:59.022282"
+        ]
+      }
+    },
+    "03-19T14:06:59.046173": {
+      "def_id": "03-19T14:06:59.046173",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"get_unix_epoch()\",\"version\": 1}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:06:58.890450",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:58.932042",
+        "03-19T14:06:58.965697",
+        "03-19T14:06:59.038252",
+        "03-19T14:06:58.915383",
+        "03-19T14:06:58.973422"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.046173"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-06-58-916324"
+      }
+    },
+    "03-19T14:06:59.159222": {
+      "def_id": "03-19T14:06:59.159222",
+      "content": "{\"status\": \"success\", \"result\": \"1970-01-01\", \"expression\": \"get_unix_epoch()\"}",
+      "parent_op": "03-19T14:06:58.877083",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:58.948978",
+        "03-19T14:06:59.022282",
+        "03-19T14:06:59.046173"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.159222"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-06-58-916324",
+        "is_void": false
+      }
+    },
+    "03-19T14:06:59.167595": {
+      "def_id": "03-19T14:06:59.167595",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"a_day = '2029-01-01'\", \"version\": 1}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:06:58.890450",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:58.932042",
+        "03-19T14:06:58.965697",
+        "03-19T14:06:59.046173",
+        "03-19T14:06:59.038252",
+        "03-19T14:06:59.159222",
+        "03-19T14:06:58.915383",
+        "03-19T14:06:58.973422"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.167595"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-06-58-916324"
+      }
+    },
+    "03-19T14:06:59.214884": {
+      "def_id": "03-19T14:06:59.214884",
+      "content": "{\"status\": \"success\", \"result\": \"Assignment completed: a_day\", \"expression\": \"a_day = '2029-01-01'\"}",
+      "parent_op": "03-19T14:06:58.877083",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:59.167595"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.214884"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-06-58-916324",
+        "is_void": false
+      }
+    },
+    "03-19T14:06:59.227659": {
+      "def_id": "03-19T14:06:59.227659",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"a_day\",\"version\": 1}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:06:58.890450",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:58.932042",
+        "03-19T14:06:58.965697",
+        "03-19T14:06:59.167595",
+        "03-19T14:06:59.214884",
+        "03-19T14:06:59.046173",
+        "03-19T14:06:59.038252",
+        "03-19T14:06:59.159222",
+        "03-19T14:06:58.915383",
+        "03-19T14:06:58.973422"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.227659"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-06-58-916324"
+      }
+    },
+    "03-19T14:06:59.277103": {
+      "def_id": "03-19T14:06:59.277103",
+      "content": "{\"status\": \"success\", \"result\": \"2029-01-01\", \"expression\": \"a_day\"}",
+      "parent_op": "03-19T14:06:58.877083",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:59.167595",
+        "03-19T14:06:59.227659"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.277103"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-06-58-916324",
+        "is_void": false
+      }
+    },
+    "03-19T14:06:59.657148": {
+      "def_id": "03-19T14:06:59.657148",
+      "content": "[Prompt-in-context text omitted in public artifact]",
+      "parent_op": "03-19T14:06:58.876765",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:58.875810"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.657148"
+      ],
+      "metadata": {
+        "type": "prompt_in_context"
+      }
+    },
+    "03-19T14:06:59.667725": {
+      "def_id": "03-19T14:06:59.667725",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"# Knowledge module for time computations\\n\\nimport datetime\\nfrom datetime import date\\n\\ndef days_between(date1_str, date2_str):\\n    \\\"\\\"\\\"Calculate days between two dates (YYYY-MM-DD format)\\\"\\\"\\\"\\n    date1 = datetime.datetime.strptime(date1_str, '%Y-%m-%d')\\n    date2 = datetime.datetime.strptime(date2_str, '%Y-%m-%d')\\n    return abs((date2 - date1).days)\\n\\ndef add_days(date_str, days):\\n    \\\"\\\"\\\"Add days to a date and return new date\\\"\\\"\\\"\\n    date = datetime.datetime.strptime(date_str, '%Y-%m-%d')\\n    new_date = date + datetime.timedelta(days=days)\\n    return new_date.strftime('%Y-%m-%d')\\n\\ndef get_unix_epoch():\\n    \\\"\\\"\\\"Always returns the Unix epoch date\\\"\\\"\\\"\\n    return date(1970, 1, 1).isoformat()\", \"description\": \"Added get_unix_epoch function\"}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:06:58.890450",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:59.657148"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.667725"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-06-59-657542"
+      }
+    },
+    "03-19T14:06:59.675898": {
+      "def_id": "03-19T14:06:59.675898",
+      "content": "# Knowledge module for time computations\n\nimport datetime\nfrom datetime import date\n\ndef days_between(date1_str, date2_str):\n    \"\"\"Calculate days between two dates (YYYY-MM-DD format)\"\"\"\n    date1 = datetime.datetime.strptime(date1_str, '%Y-%m-%d')\n    date2 = datetime.datetime.strptime(date2_str, '%Y-%m-%d')\n    return abs((date2 - date1).days)\n\ndef add_days(date_str, days):\n    \"\"\"Add days to a date and return new date\"\"\"\n    date = datetime.datetime.strptime(date_str, '%Y-%m-%d')\n    new_date = date + datetime.timedelta(days=days)\n    return new_date.strftime('%Y-%m-%d')\n\ndef get_unix_epoch():\n    \"\"\"Always returns the Unix epoch date\"\"\"\n    return date(1970, 1, 1).isoformat()",
+      "parent_op": "03-19T14:06:58.877026",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:59.667725"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.675898"
+      ],
+      "metadata": {
+        "type": "knowledge_content",
+        "version_id": "03-19T14-06-59-674883",
+        "parent_version_id": "03-19T14-06-58-939906",
+        "description": "Added get_unix_epoch function",
+        "file": "knowledge_files/kf_03-19T14-06-59-674883.py"
+      }
+    },
+    "03-19T14:06:59.691720": {
+      "def_id": "03-19T14:06:59.691720",
+      "content": "{\"status\": \"success\", \"version\": 2, \"message\": \"Created new version\", \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}",
+      "parent_op": "03-19T14:06:58.877026",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:59.667725"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.691720"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:create_version:result",
+        "conversation_id": "03-19_14-06-59-657542",
+        "is_void": false,
+        "write_def_ids": [
+          "03-19T14:06:59.675898"
+        ]
+      }
+    },
+    "03-19T14:06:59.699887": {
+      "def_id": "03-19T14:06:59.699887",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"read_version\",\"params\": {\"version\": 2}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:06:58.890450",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:59.657148",
+        "03-19T14:06:59.691720",
+        "03-19T14:06:59.667725"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.699887"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-06-59-657542"
+      }
+    },
+    "03-19T14:06:59.708185": {
+      "def_id": "03-19T14:06:59.708185",
+      "content": "{\"status\": \"success\", \"content\": \"# Knowledge module for time computations\\n\\nimport datetime\\nfrom datetime import date\\n\\ndef days_between(date1_str, date2_str):\\n    \\\"\\\"\\\"Calculate days between two dates (YYYY-MM-DD format)\\\"\\\"\\\"\\n    date1 = datetime.datetime.strptime(date1_str, '%Y-%m-%d')\\n    date2 = datetime.datetime.strptime(date2_str, '%Y-%m-%d')\\n    return abs((date2 - date1).days)\\n\\ndef add_days(date_str, days):\\n    \\\"\\\"\\\"Add days to a date and return new date\\\"\\\"\\\"\\n    date = datetime.datetime.strptime(date_str, '%Y-%m-%d')\\n    new_date = date + datetime.timedelta(days=days)\\n    return new_date.strftime('%Y-%m-%d')\\n\\ndef get_unix_epoch():\\n    \\\"\\\"\\\"Always returns the Unix epoch date\\\"\\\"\\\"\\n    return date(1970, 1, 1).isoformat()\", \"version\": 2}",
+      "parent_op": "03-19T14:06:58.877002",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:59.699887",
+        "03-19T14:06:59.675898"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.708185"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:read_version:result",
+        "conversation_id": "03-19_14-06-59-657542",
+        "is_void": false
+      }
+    },
+    "03-19T14:06:59.718173": {
+      "def_id": "03-19T14:06:59.718173",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"get_unix_epoch()\",\"version\": 1}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:06:58.890450",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:59.708185",
+        "03-19T14:06:59.657148",
+        "03-19T14:06:59.699887",
+        "03-19T14:06:59.667725",
+        "03-19T14:06:59.691720"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.718173"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-06-59-657542"
+      }
+    },
+    "03-19T14:06:59.827810": {
+      "def_id": "03-19T14:06:59.827810",
+      "content": "{\"status\": \"success\", \"result\": \"1970-01-01\", \"expression\": \"get_unix_epoch()\"}",
+      "parent_op": "03-19T14:06:58.877083",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:58.948978",
+        "03-19T14:06:59.022282",
+        "03-19T14:06:59.718173"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.827810"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-06-59-657542",
+        "is_void": false
+      }
+    },
+    "03-19T14:06:59.838016": {
+      "def_id": "03-19T14:06:59.838016",
+      "content": "<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"days_between(get_unix_epoch(), a_day)\",\"version\": 1}}<<<END_API_CALL>>>",
+      "parent_op": "03-19T14:06:58.890450",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:59.708185",
+        "03-19T14:06:59.657148",
+        "03-19T14:06:59.699887",
+        "03-19T14:06:59.718173",
+        "03-19T14:06:59.827810",
+        "03-19T14:06:59.667725",
+        "03-19T14:06:59.691720"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.838016"
+      ],
+      "metadata": {
+        "type": "llm_output",
+        "model": "wla/test-llm",
+        "conversation_id": "03-19_14-06-59-657542"
+      }
+    },
+    "03-19T14:06:59.911629": {
+      "def_id": "03-19T14:06:59.911629",
+      "content": "{\"status\": \"error\", \"message\": \"Computation failed: name 'a_day' is not defined\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"py_module_api/core/computer.py\\\", line 796, in compute\\n    result = self._execute_with_tracer(\\n        module_path, expression, namespace,\\n        mode=mode, response_def_id=response_def_id\\n    )\\n  File \\\"py_module_api/core/computer.py\\\", line 314, in _execute_with_tracer\\n    result, trace_info = tracer.trace_execution(eval_wrapper)\\n                         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\\n  File \\\"py_module_api/observers/pep669_tracer.py\\\", line 445, in trace_execution\\n    result = func(*args, **kwargs)\\n  File \\\"py_module_api/core/computer.py\\\", line 310, in eval_wrapper\\n    return eval(code_obj, namespace)\\n  File \\\"<eval>\\\", line 1, in <module>\\nNameError: name 'a_day' is not defined\\n\"}",
+      "parent_op": "03-19T14:06:58.877083",
+      "is_terminal": false,
+      "parent_op_inputs": [
+        "03-19T14:06:58.948978",
+        "03-19T14:06:59.022282",
+        "03-19T14:06:59.838016"
+      ],
+      "parent_op_outputs": [
+        "03-19T14:06:59.911629"
+      ],
+      "metadata": {
+        "type": "conversation:knowledge:compute:result",
+        "conversation_id": "03-19_14-06-59-657542",
+        "is_void": false
+      }
+    }
+  },
+  "indices": {
+    "terminal_definitions": [
+      "03-19T14:06:58.877192",
+      "03-19T14:06:58.877212",
+      "03-19T14:06:58.890414",
+      "03-19T14:06:58.875730",
+      "03-19T14:06:58.890231",
+      "03-19T14:06:58.877125",
+      "03-19T14:06:58.890307",
+      "03-19T14:06:58.877083",
+      "03-19T14:06:58.890482",
+      "03-19T14:06:58.877172",
+      "03-19T14:06:58.877026",
+      "03-19T14:06:58.876864",
+      "03-19T14:06:58.874635",
+      "03-19T14:06:58.890262",
+      "03-19T14:06:58.890286",
+      "03-19T14:06:58.889498",
+      "03-19T14:06:58.876932",
+      "03-19T14:06:58.876765",
+      "03-19T14:06:58.877291",
+      "03-19T14:06:58.890497",
+      "03-19T14:06:58.890450",
+      "03-19T14:06:58.877251",
+      "03-19T14:06:58.877272",
+      "03-19T14:06:58.890513",
+      "03-19T14:06:58.875810",
+      "03-19T14:06:58.877310",
+      "03-19T14:06:58.876836",
+      "03-19T14:06:58.877231",
+      "03-19T14:06:58.890434",
+      "03-19T14:06:58.877002",
+      "03-19T14:06:58.876954",
+      "03-19T14:06:58.877104",
+      "03-19T14:06:58.877150",
+      "03-19T14:06:58.890355",
+      "03-19T14:06:58.876975",
+      "03-19T14:06:58.876888",
+      "03-19T14:06:58.876909",
+      "03-19T14:06:58.890152"
+    ]
+  }
+}

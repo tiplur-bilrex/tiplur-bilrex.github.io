@@ -1,0 +1,27 @@
+---
+title: "Design Principles for an Explanatory World Model (and for AGI)"
+toc: false
+body-classes: reading-page
+---
+
+<div class="branch-nav-tree">
+<div class="series-nav branch-child-nav"><div class="branch-child-label">Applied Fallibilism</div><div class="branch-child-links"><a href="part-1.qmd">Part 1</a><a class="current" href="part-2.qmd">Part 2</a><a href="part-3.qmd">Part 3</a><a href="part-4.qmd">Part 4</a><a href="part-5.qmd">Part 5</a></div></div>
+</div>
+
+<figure>
+  <img src="../assets/applied_fallibilism/headers/part-2-alchemist.jpg" alt="The Alchemist (Joseph Wright of Derby)" class="part-header-image">
+  <figcaption><a href="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Joseph_Wright_of_Derby_The_Alchemist.jpg/800px-Joseph_Wright_of_Derby_The_Alchemist.jpg">The Alchemist (Joseph Wright of Derby)</a></figcaption>
+</figure>
+
+Original publication date: [Dec 3, 2023](https://x.com/tiplur_bilrex/status/1731478077291557218?s=20)
+
+<div class="part-section-map">
+<span class="part-section-map-label">In this part</span>
+<div class="part-section-map-links"><a href="#part2-intransitivity">Intransitivity</a><a href="#part2-non-confirmability">Non-Confirmability</a><a href="#part2-data-observation">Data via Explanations</a><a href="#part2-better-explanations">Better Explanations</a><a href="#part2-creativity-strategies">Creativity Strategies</a><a href="#part2-low-vs-high">Low vs High-Dimensional Induction</a></div>
+</div>
+
+<div class="af-part-body">
+{{< include ../includes/applied-fallibilism/part-2-body.qmd >}}
+</div>
+
+<div class="part-pager"><a href="part-1.qmd">Previous: Part 1</a><a href="part-3.qmd">Next: Part 3</a></div>

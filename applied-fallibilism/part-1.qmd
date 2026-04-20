@@ -1,0 +1,27 @@
+---
+title: "Two Categories of Knowledge"
+toc: false
+body-classes: reading-page
+---
+
+<div class="branch-nav-tree">
+<div class="series-nav branch-child-nav"><div class="branch-child-label">Applied Fallibilism</div><div class="branch-child-links"><a class="current" href="part-1.qmd">Part 1</a><a href="part-2.qmd">Part 2</a><a href="part-3.qmd">Part 3</a><a href="part-4.qmd">Part 4</a><a href="part-5.qmd">Part 5</a></div></div>
+</div>
+
+<figure>
+  <img src="../assets/applied_fallibilism/headers/part-1-karl-popper.jpg" alt="Karl Popper portrait" class="part-header-image">
+  <figcaption><a href="https://upload.wikimedia.org/wikipedia/commons/4/43/Karl_Popper.jpg">Karl Popper portrait</a></figcaption>
+</figure>
+
+Original publication date: [Dec 3, 2023](https://x.com/tiplur_bilrex/status/1731478077291557218?s=20)
+
+<div class="part-section-map">
+<span class="part-section-map-label">In this part</span>
+<div class="part-section-map-links"><a href="#part1-introduction">Introduction</a><a href="#part1-two-categories">Two Categories</a><a href="#part1-explanation">Explanation</a><a href="#part1-relationship">Interrogative vs Assertive</a></div>
+</div>
+
+<div class="af-part-body">
+{{< include ../includes/applied-fallibilism/part-1-body.qmd >}}
+</div>
+
+<div class="part-pager"><a href="../motivation.qmd">Back to Motivation</a><a href="part-2.qmd">Next: Part 2</a></div>

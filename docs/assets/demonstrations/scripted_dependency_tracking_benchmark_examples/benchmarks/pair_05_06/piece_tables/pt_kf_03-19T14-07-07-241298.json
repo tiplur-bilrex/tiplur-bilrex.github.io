@@ -1,0 +1,12 @@
+{
+  "original_buffer": "",
+  "add_buffer": "def calculate(x, y):\n    \"\"\"Calculate sum with validation\"\"\"\n    if not isinstance(x, (int, float)) or not isinstance(y, (int, float)):\n        raise ValueError(\"Inputs must be numbers\")\n    return x + y",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 203,
+      "def_id": "03-19T14:07:07.242559"
+    }
+  ]
+}

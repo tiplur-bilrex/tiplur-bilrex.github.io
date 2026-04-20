@@ -1,0 +1,12 @@
+{
+  "original_buffer": "",
+  "add_buffer": "# Test general read/write dependency tracking\n\n# Initial variable assignment\ncount = 0\n\n# Function to read the variable\ndef read_count():\n    return count\n\n# Function to write the variable\ndef write_count(value):\n    global count\n    count = value\n    return value",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 264,
+      "def_id": "03-19T14:08:15.499020"
+    }
+  ]
+}

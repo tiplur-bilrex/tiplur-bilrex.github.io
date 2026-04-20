@@ -1,0 +1,12 @@
+{
+  "original_buffer": "",
+  "add_buffer": "def get_app_config():\n    \"\"\"Get application configuration\"\"\"\n    return {\n        \"mode\": \"production\",\n        \"verbose\": True\n    }\n\ndef get_loop_count():\n    \"\"\"Get number of iterations for loop test\"\"\"\n    return 3",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 219,
+      "def_id": "03-19T14:07:50.418715"
+    }
+  ]
+}

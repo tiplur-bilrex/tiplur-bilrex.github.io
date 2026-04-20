@@ -1,0 +1,12 @@
+{
+  "original_buffer": "",
+  "add_buffer": "def branch_value():\n    return 5",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 32,
+      "def_id": "03-19T14:08:17.846685"
+    }
+  ]
+}

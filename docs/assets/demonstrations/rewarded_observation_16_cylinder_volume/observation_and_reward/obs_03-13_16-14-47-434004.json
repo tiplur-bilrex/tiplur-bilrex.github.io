@@ -1,0 +1,5771 @@
+{
+  "id": "obs_03-13_16-14-47-434004",
+  "computation": "round(cylinder_volume_m3(0.05, 0.20), 6)",
+  "version": "03-13T16-01-10-289415",
+  "sensor": "tutor",
+  "action": null,
+  "context": "A cylinder has a radius of 0.05 meters and a height of 0.20 meters. What is its volume in cubic meters, rounded to 6 decimal places? Reply exactly: The volume is <value> cubic meters.",
+  "window": "tutor_response",
+  "latest_version": "03-13T15-48-25-648687",
+  "computation_outputs": {
+    "latest": {
+      "version_id": "03-13T15-48-25-648687",
+      "output": "Error: Computation failed: name 'cylinder_volume_m3' is not defined",
+      "def_id": "03-13T16:14:53.755925"
+    },
+    "updated": {
+      "version_id": "03-13T16-01-10-289415",
+      "output": 0.001571,
+      "def_id": "03-13T16:15:00.438365"
+    }
+  },
+  "sensor_data": [
+    "The volume is 0.001571 cubic meters."
+  ],
+  "observation_successful": true,
+  "promoted_version": "03-13T16-01-10-289415",
+  "loss_evaluation": {
+    "impl": "sagemaker",
+    "latest_loss": 3.3125,
+    "updated_loss": 1.515625,
+    "loss_delta": 1.796875,
+    "threshold": 0.19645599462102686,
+    "threshold_metric": "log_ratio",
+    "score": 0.7818752961686295,
+    "score_margin": 0.5854193015476026,
+    "p_success": 1.0,
+    "threshold_source": "jenks_log_ratio",
+    "threshold_components": {
+      "threshold_score": 0.19645599462102686,
+      "score_shift": 0.0,
+      "split_index": 31,
+      "split_sse": 3.065567374146518,
+      "min_group": 3,
+      "class_stats": {
+        "low": {
+          "count": 31,
+          "mean_score": -0.15578020746592036
+        },
+        "high": {
+          "count": 27,
+          "mean_score": 0.501261823712486
+        }
+      }
+    },
+    "threshold_sample_count": 58,
+    "improvement": true,
+    "latest_perplexity": 27.5,
+    "updated_perplexity": 4.5625,
+    "latest_token_count": 11,
+    "updated_token_count": 11,
+    "latest_prefix": "Message: Context:\nA cylinder has a radius of 0.05 meters and a height of 0.20 meters. What is its volume in cubic meters, rounded to 6 decimal places? Reply exactly: The volume is <value> cubic meters.\nComputation: round(cylinder_volume_m3(0.05, 0.20), 6)\nResult: Error: Computation failed: name 'cylinder_volume_m3' is not defined",
+    "updated_prefix": "Message: Context:\nA cylinder has a radius of 0.05 meters and a height of 0.20 meters. What is its volume in cubic meters, rounded to 6 decimal places? Reply exactly: The volume is <value> cubic meters.\nComputation: round(cylinder_volume_m3(0.05, 0.20), 6)\nResult: 0.001571",
+    "target_response": "The volume is 0.001571 cubic meters.",
+    "model_metadata": {},
+    "endpoint": {
+      "name": "gpt-oss-20b-inference",
+      "region": "us-east-2"
+    }
+  },
+  "_save_ancestry_graph": true,
+  "_latest_version_before_promotion": "03-13T15-48-25-648687",
+  "created_at": "2026-03-13T20:15:40.519211Z",
+  "schema_version": 1,
+  "metadata": {
+    "schema_version": 1,
+    "created_at": "2026-03-13T20:15:40.519211Z",
+    "observation_id": "obs_03-13_16-14-47-434004"
+  },
+  "reward": {
+    "distributed_total": 0.9999999999999969,
+    "distributed_at": "2026-03-13T20:15:48.729090Z",
+    "distribution_summary": {
+      "local_total": 0.9999999999999969,
+      "propagated_total": 0.0,
+      "targets_by_observation": {
+        "obs_03-13_16-14-47-434004": {
+          "total": 0.9999999999999969
+        }
+      },
+      "action_type_totals": {
+        "obs_03-13_16-14-47-434004": {
+          "observe": {
+            "observe": 0.044051205300782194,
+            "observe_branch": 0.001074262661172529
+          },
+          "knowledge": {
+            "insert_node": 0.055848502662084284,
+            "delete_node": 0.0018934637515779418,
+            "find_all_nodes": 0.065029505217761,
+            "read_version": 0.010262135632426953,
+            "find_node": 0.029357419573520477,
+            "replace_node": 0.0025687173498093133,
+            "compute": 0.0002858368467378655,
+            "list_versions": 0.006548806674956896,
+            "close": 0.0003417273584823196
+          },
+          "no_api_call": {
+            "__none__": 0.14433935359867278
+          },
+          "tutor": {
+            "send": 0.19658314451670197
+          },
+          "memory": {
+            "find_all_nodes": 0.04750851909438221,
+            "compute": 0.13531993120031663,
+            "replace_node": 0.022243816691571845,
+            "find_node": 0.023985664347598985,
+            "insert_node": 0.12780931767297665,
+            "read": 0.0440521660384968,
+            "delete_node": 0.022811570826967685,
+            "update": 0.002742611217233428,
+            "delete": 0.0011409732847130097
+          },
+          "parse_error": {
+            "__none__": 0.014201348481056031
+          }
+        }
+      },
+      "definition_reward_stats": {
+        "count": 551,
+        "min": 6.412928154898113e-08,
+        "max": 0.024279467597298345,
+        "mean": 0.001814882032667876,
+        "std": 0.003353560101085073
+      },
+      "dropped_total": 0.0,
+      "dropped_count": 0,
+      "dropped": [],
+      "warning_count": 0,
+      "warnings": []
+    },
+    "direct_rewarded_tokens": 85395,
+    "total": 1.0,
+    "pending": true,
+    "pending_at": "2026-03-13T20:15:49.307404Z"
+  },
+  "reward_state": "pending",
+  "reward_distribution": {
+    "absorbing_nodes": {
+      "03-13T16:14:46.808494": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0016233766233766235
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T16:21:08.213178": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0004364638336881195,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-13T16:01:09.297745": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0016946778711484595
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T16:11:03.577861": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001650114591291062
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T15:51:59.280591": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.01176950014591237,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T15:54:59.819061": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0016946778711484595
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T15:49:45.660184": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0013236724427410657
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T15:49:25.894082": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0013236724427410657
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T15:48:24.789903": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0013239181541074092
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T16:09:45.715034": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001650114591291062
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T16:12:38.718779": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0016233766233766235
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T15:55:40.919843": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0016946778711484595
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T16:09:53.617384": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0004364638336881195,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-04T16:19:02.675522": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0004364638336881195,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-04T16:10:19.426285": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0004364638336881195,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-04T16:11:39.264102": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0004364638336881195,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-04T16:12:19.278045": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0004364638336881195,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-04T16:20:13.072288": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0004364638336881195,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-13T15:40:19.534209": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0013239181541074092
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T15:45:33.404474": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0013239181541074092
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T15:46:49.470253": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0013239181541074092
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T15:43:19.013976": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0013239181541074092
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T15:38:00.627822": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0013239181541074092
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T15:30:55.741197": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0013239181541074092
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T15:29:13.212903": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.011914771964234,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T15:27:58.787540": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.011914771964234,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-04T16:08:41.979946": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001527623417908419,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-04T16:09:03.172290": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001527623417908419,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-13T15:27:14.694607": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.005957385982117,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T15:25:45.145549": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.005966730901304634,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T15:20:44.243442": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.005962058441710818,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T15:23:14.025817": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.005962058441710818,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T15:06:06.951355": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001510211899663056
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T15:05:45.188317": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0015108811601089423
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T15:02:16.328795": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0015108811601089423
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T16:06:29.953215": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010184156119389463,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-04T16:08:19.797529": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010184156119389463,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-04T16:08:03.388255": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010184156119389463,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-13T14:58:54.701964": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0015108811601089423
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T14:55:46.717212": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0015108811601089423
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T14:52:28.727249": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0015108811601089423
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T14:54:52.806231": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0015108811601089423
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T14:50:57.454323": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0015108811601089423
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T14:50:18.013934": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.004028793340141881,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T14:47:23.706489": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.004028793340141881,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T14:49:52.338595": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.004028793340141881,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T14:48:35.303039": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.004028793340141881,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-02T15:25:10.452790": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0008604828610718888,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-02T15:27:25.960858": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0006346683499631907,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-02T15:38:12.632015": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0004285594072214444,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-02T15:39:53.001994": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00032262799772729745,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-02T15:57:46.783641": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0013024100226461082,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-02T16:20:35.261187": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00038182729002203346,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-02T16:00:35.694766": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0003666291416547287,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-02T16:32:44.196575": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 7.389841123744524e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T11:52:04.680743": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010998917383368853,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-03T12:04:07.922721": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002072402404215414,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T12:00:33.481354": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0004915363433873974
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:08:03.688015": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00011247487276625618
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:23:40.930084": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00014841761881538177,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T12:24:14.966226": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 7.730725626980092e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T15:06:03.006416": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002820034859435517,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T15:09:21.396206": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00023588190226047856,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T15:12:06.258083": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00019982855193609493,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T15:14:49.145068": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001720664849082162,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T15:15:50.236713": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00014797355559950456,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T15:26:58.120505": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00029477515807739703,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T15:33:40.490897": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00020961323601111716,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T15:38:42.644172": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001650707477122819,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T15:42:23.858406": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00012325140076120152
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T15:50:44.051329": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00010098015661178384
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T15:55:53.582951": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 8.384843034300104e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T12:06:30.576651": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 3.583554329757275e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T12:11:27.129576": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.80436268919407e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T12:15:44.379766": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 8.018519469269553e-06
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T14:45:08.090540": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00019451959078397216
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T15:40:29.624274": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0005602298693424611,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-04T15:42:26.466104": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0005085996017671504
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T15:51:48.622841": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.982519523124949e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T13:16:29.970187": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002765714193963948,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T13:29:31.561925": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00021358352786029046,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-12T13:39:37.273058": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001925875640149224
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T14:25:15.717528": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 3.361373057936333e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T16:41:23.686785": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0035884669445916157,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:55:29.951210": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0030456020487148036,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T17:17:42.727401": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0020103482441639923,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T17:21:06.348482": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001985347507528395,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T19:25:08.633802": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.002686547693115353,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:47:42.947311": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0012046803046034521
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T14:24:06.337298": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011659736133930328
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-02T16:16:22.519742": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0007788292803109715,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "02-27T08:51:50.934552": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.024279467597298345,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T08:52:26.830715": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.02241315245085703,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T08:55:07.817371": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.01472273788748599,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:36:32.516230": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0025234810993367235,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:18:18.725126": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006941720656222756,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:22:49.736980": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.002355372003198576,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:26:17.881038": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0022881374694231167,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:27:07.086247": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0022657259581646307,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:27:29.426954": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0022489173247207655,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:37:27.949476": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0023276082156557603,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:52:04.219290": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.007312878112937234,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:39:31.818292": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0016636714746290288,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:37:52.175591": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0018482337777530507,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:38:30.260776": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0016861638832572088,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-04T11:56:24.385877": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00032366053853334924
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:43:29.273684": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00031679525565945604
+          }
+        ],
+        "consumed_reward": []
+      },
+      "02-27T08:56:59.153122": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.009009845622112666,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T09:01:37.786339": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0036098257612238887,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T09:02:01.157333": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0018030974058204283,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T09:02:57.381457": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0003926305243725234,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T12:43:44.962230": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 4.195534763107695e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:44:42.649126": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.798086327046155e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T14:45:58.534984": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.004028793340141881,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T14:44:31.504679": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.004028793340141881,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T14:43:51.317165": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006043190010212826,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T14:41:52.406414": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006043190010212826,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:19:57.614549": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006894300224210668,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T14:36:26.937241": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006131984200624575,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T14:30:32.519893": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001131787198148892
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T14:37:05.598150": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006131984200624575,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T14:29:47.245911": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001131787198148892
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T14:29:21.846213": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001131787198148892
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T14:28:46.151442": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001131787198148892
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-02T15:22:46.519318": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0008604828610718888,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-02T15:19:52.177531": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0008604828610718888,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "02-27T14:14:43.867215": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010457575680597293,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-02T15:18:02.753454": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010374137439443875,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "02-27T14:20:27.824470": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010457575680597293,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "02-27T14:12:51.597608": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.007303615328187429,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T14:15:26.776493": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010457575680597293,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "02-27T14:21:20.899704": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010374137439443875,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "02-27T14:18:58.182910": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010457575680597293,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "02-27T14:16:05.377492": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010457575680597293,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-02T15:25:45.538767": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0006346683499631907,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-02T15:35:48.827806": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0004285594072214444,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-02T15:37:15.522031": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0004285594072214444,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-02T15:33:37.340541": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0004285594072214444,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-02T15:36:58.339889": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0004285594072214444,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-02T15:39:11.933469": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00032262799772729745,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-02T15:42:18.867919": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001889216441976113,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-02T15:40:41.626647": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00024521460451162457,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-02T15:54:41.972317": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001889216441976113,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-02T16:18:09.870236": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002063044393616761,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-02T16:06:13.412445": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00011647854986633324
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-02T16:10:29.908591": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00011647854986633324
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-02T16:03:35.304785": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00011647854986633324
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-02T16:19:19.833676": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002063044393616761,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-02T16:04:37.804180": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00011647854986633324
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-02T16:17:26.353749": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002063044393616761,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-02T16:06:41.351376": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00011647854986633324
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-02T16:02:07.868134": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00011647854986633324
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-02T16:08:10.689084": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00011647854986633324
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-02T16:14:56.884913": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00011647854986633324
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-02T16:07:15.925552": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00011647854986633324
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-02T16:21:16.874474": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 7.389841123744524e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-02T16:22:57.871055": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 7.389841123744524e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-02T16:23:26.384502": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 7.389841123744524e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-02T16:31:10.679652": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 7.389841123744524e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-02T16:24:14.823852": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 7.389841123744524e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T11:35:35.914642": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002067809137894811,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T11:36:03.848346": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00020232982322943173,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T11:33:15.195172": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00037054622572368787,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T11:29:31.038832": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011022913869949606,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-03T11:28:05.735850": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0022045827739899213,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-03T11:35:02.483740": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00021212222246154035,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T11:34:29.637923": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00021879885830161433,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T11:49:11.778181": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00020232982322943173,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T11:30:20.202532": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00037054622572368787,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T11:29:05.796063": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011022913869949606,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-03T11:47:26.598090": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00020232982322943173,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T11:33:47.215996": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00021879885830161433,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T12:01:39.700327": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002072402404215414,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T11:55:02.612461": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0007210766707279987,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T12:04:44.292841": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00011247487276625618
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:15:55.027154": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001901696938123923
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:15:01.413209": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001901696938123923
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:13:54.101715": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.186446194883428e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:17:18.944535": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00014841761881538177,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T12:08:58.206912": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.186446194883428e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:10:54.573244": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.186446194883428e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:10:37.756189": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.186446194883428e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:09:27.697590": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.186446194883428e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:17:39.643064": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00014841761881538177,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T12:16:50.343624": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001901696938123923
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:11:35.577207": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.186446194883428e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T14:50:05.526761": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002820034859435517,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T14:59:28.235617": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002820034859435517,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T15:05:01.082603": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002820034859435517,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T14:55:44.790439": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002820034859435517,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T14:51:50.666583": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002820034859435517,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T14:45:42.309648": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002820034859435517,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T14:58:40.970915": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002820034859435517,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T14:45:24.481290": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002820034859435517,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T14:54:05.012707": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002820034859435517,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T14:57:45.117647": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002820034859435517,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T15:01:25.722938": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002820034859435517,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T14:52:33.465280": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002820034859435517,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T15:07:20.060765": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00023588190226047856,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T15:08:41.753683": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00023588190226047856,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T15:11:30.068182": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00019982855193609493,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T15:10:27.834326": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00019982855193609493,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T15:13:13.423446": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001720664849082162,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T15:14:13.685245": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001720664849082162,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T15:23:53.405566": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00029477515807739703,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T15:18:02.930370": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0030009521794006036,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-03T15:20:28.745297": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0014100716164055572,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T15:16:14.582207": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00012503967414169176,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T15:19:17.457259": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001590880562995046,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T15:24:21.144331": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00029477515807739703,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T15:31:52.845548": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00020961323601111716,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T15:34:48.070998": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001650707477122819,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T15:37:00.146462": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001650707477122819,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T15:39:29.652851": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00012325140076120152
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T15:45:32.306276": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00010098015661178384
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T15:47:12.498349": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00010098015661178384
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T15:52:30.414283": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 8.384843034300104e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T12:05:40.500103": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 3.583554329757275e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:59:28.390634": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00014171315096635223
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T12:03:11.625776": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 3.583554329757275e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T12:01:32.578776": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 3.583554329757275e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:59:55.682513": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00014171315096635223
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T12:04:45.969504": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 3.583554329757275e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T12:08:22.812444": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.80436268919407e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T12:10:09.007264": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.80436268919407e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T12:07:15.661767": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.80436268919407e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T12:11:54.686933": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 8.018519469269553e-06
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T12:14:35.830235": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 8.018519469269553e-06
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T12:13:22.666282": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 8.018519469269553e-06
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T14:35:02.071084": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00022872187427676213,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-04T14:34:35.216880": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00022872187427676213,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-04T14:38:47.502938": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00019451959078397216
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T14:37:45.072194": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00022872187427676213,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-04T14:40:05.437575": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00019451959078397216
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T14:36:23.271923": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00022872187427676213,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-04T15:29:45.752990": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0005602298693424611,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-04T15:04:28.843200": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0006059086424573645,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-04T15:37:26.887314": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0005602298693424611,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-04T15:39:27.105132": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0005602298693424611,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-04T15:26:50.153755": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0005602298693424611,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-04T15:27:55.948073": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0005602298693424611,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-04T15:36:28.301653": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0005602298693424611,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-04T15:38:35.825109": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0005602298693424611,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-04T15:41:07.894309": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0005085996017671504
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T15:45:05.895281": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.982519523124949e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T15:43:25.201542": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.982519523124949e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T15:44:30.301575": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.982519523124949e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T13:11:05.678702": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00025609315403768516,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T12:57:06.487890": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0006368581144296273,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T12:57:45.308914": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0009552871716444404,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T13:12:35.548425": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002765714193963948,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T13:04:22.221210": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00027574686487519934,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T12:59:12.039944": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0009552871716444404,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T13:06:49.585379": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00027574686487519934,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T13:02:11.549171": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00027574686487519934,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T12:55:20.888765": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0006368581144296273,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T13:09:49.245215": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00027574686487519934,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T12:53:45.948251": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0006368581144296273,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T13:03:24.563887": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00027574686487519934,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T12:59:49.642595": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00027574686487519934,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T13:20:36.691160": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00021358352786029046,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-12T13:25:54.069801": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00021358352786029046,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-12T13:18:10.764612": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00021358352786029046,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-12T13:36:30.632982": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001925875640149224
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T14:15:44.977170": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 3.361373057936333e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T14:04:42.768651": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 3.361373057936333e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T14:02:06.390038": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 8.963661487830218e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T14:09:02.064868": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 3.361373057936333e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T14:04:11.412445": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 8.963661487830218e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T14:17:57.210750": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 3.361373057936333e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T14:13:12.536042": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 3.361373057936333e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T14:07:42.989442": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 3.361373057936333e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T14:14:11.736278": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 3.361373057936333e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T14:03:02.887485": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 8.963661487830218e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T16:25:59.894751": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.007233942889563157,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:22:14.061248": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.002742611217233428,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:24:30.964001": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0026991455682919808,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:30:18.041943": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0042751672603257304,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:28:42.116458": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.007125278767209537,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:34:00.933408": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0042751672603257304,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:31:15.245789": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0042751672603257304,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:27:31.367431": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.007233942889563157,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:38:55.488572": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0035884669445916157,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:37:31.218884": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0042751672603257304,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:23:18.172844": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.002742611217233428,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:34:50.569152": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0042751672603257304,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:40:56.231365": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0035884669445916157,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:42:50.458008": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.003536811822617922,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:54:36.711837": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0030456020487148036,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:48:48.723689": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0030456020487148036,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:42:22.775589": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.003536811822617922,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:48:03.676696": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.003536811822617922,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:51:54.715004": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0030456020487148036,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T17:16:52.510571": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0020103482441639923,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T17:08:55.035651": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.009962452875692805,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T17:09:51.528145": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0020103482441639923,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T17:04:09.437916": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0030128209136161127,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T17:14:21.070376": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0020103482441639923,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T17:10:18.105615": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0020103482441639923,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:56:37.119480": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0030128209136161127,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T17:00:09.123315": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0030128209136161127,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T17:06:07.190508": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.009962452875692805,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T17:19:02.412106": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001985347507528395,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T19:22:01.913169": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.002686547693115353,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T19:15:38.127327": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.002686547693115353,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T19:14:05.395668": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006265972160090192,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T19:23:27.068137": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.002686547693115353,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T19:19:53.501598": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.002686547693115353,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T19:20:24.606135": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.002686547693115353,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:31:35.334732": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.013412822507794029,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:30:18.413556": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.013412822507794029,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:33:52.200520": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0012046803046034521
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T11:39:05.790412": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0012046803046034521
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T11:42:42.141170": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0012046803046034521
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T11:28:10.858580": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0022354704179656736,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T14:09:51.867311": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0021091296118504453,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T14:07:05.481312": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0021091296118504453,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T14:19:16.477495": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011659736133930328
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T14:23:18.729865": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011659736133930328
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T14:15:14.722764": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011659736133930328
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T14:11:46.324814": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011659736133930328
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T14:19:58.496320": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011659736133930328
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-02T16:01:12.667845": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00011647854986633324
+          }
+        ],
+        "consumed_reward": []
+      },
+      "02-27T08:45:48.428627": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.024279467597298345,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T08:45:31.954197": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.024279467597298345,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T08:46:37.190498": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.024279467597298345,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T08:52:46.438420": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.003586667414023939,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T08:53:16.907544": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.003586667414023939,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T08:54:12.178763": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.012553335949083783,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T08:53:53.139724": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.012553335949083783,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:31:45.773041": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0025234810993367235,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:22:18.484103": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011409732847130097,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-13T10:22:04.568976": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011409732847130097,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-13T10:21:51.027756": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011409732847130097,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-13T10:32:28.478331": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0025234810993367235,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:23:03.893020": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011409732847130097,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-13T10:56:08.679837": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006904655464526027,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:04:15.857126": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0023015518215086773,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:55:24.403598": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006904655464526027,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:07:15.247062": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0023015518215086773,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:52:51.298290": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006904655464526027,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:06:31.265192": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0023015518215086773,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:03:21.327626": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0023015518215086773,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:16:02.777047": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0023015518215086773,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:00:17.829336": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0023015518215086773,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:18:47.524054": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006867590272829301,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:21:15.874603": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006840880321447932,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T11:25:56.925539": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0022881374694231167,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:48:32.682571": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0015797259530514738,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:47:34.912479": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0015797259530514738,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-04T11:55:17.554645": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0003242603825586037
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:37:09.969504": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00024148411611771853
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:37:57.326026": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 6.891868054548179e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:22:17.056515": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0007369763940662203,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-04T11:39:24.647809": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 6.891868054548179e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:39:40.348672": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 6.891868054548179e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:41:01.282604": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00013308862603652886
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:41:18.889298": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00010575238834544006
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:23:29.808221": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001292897095749114
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:41:40.961464": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00010575238834544006
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:37:43.858906": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 6.891868054548179e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:34:29.815949": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001292897095749114
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:35:39.759426": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001292897095749114
+          }
+        ],
+        "consumed_reward": []
+      },
+      "02-27T08:56:03.765180": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.005191967005340784,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T08:55:40.583285": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.005191967005340784,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T08:57:36.484544": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.003283027696954839,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T09:00:03.453823": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.003283027696954839,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T08:57:59.579508": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.003283027696954839,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T08:58:31.227086": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.003283027696954839,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T08:59:29.633324": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.003283027696954839,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "02-27T09:00:59.774780": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.004033901910083822,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-03T12:34:42.998671": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 7.19234530818462e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:39:50.662064": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 4.195534763107695e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:38:23.979486": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 4.195534763107695e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:35:53.673822": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 7.19234530818462e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T14:25:40.174557": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001131787198148892
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T11:25:58.778522": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00011022913869949611
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T14:41:23.478158": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0014405973410804344,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T14:43:37.885008": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0014405973410804344,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T14:40:09.023665": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0028811946821608687,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-03T14:44:31.375878": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0014405973410804344,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T14:41:35.835743": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0014405973410804344,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-03T12:55:14.434790": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0028811946821608687,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-04T11:57:59.054687": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 2.9992201262720063e-07
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:49:33.934989": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 9.238187537282159e-07
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:01:44.090244": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011390599174577664,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-04T13:05:42.830470": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00022872187427676213,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-04T14:34:07.751907": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00022872187427676213,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-04T15:24:12.870732": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010497614680902412,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-04T15:23:00.960851": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010497614680902412,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-04T15:20:57.127004": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010497614680902412,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-04T15:26:08.747227": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010497614680902412,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-04T15:19:47.921753": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010497614680902412,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-04T15:20:31.894280": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0010497614680902412,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-12T12:44:01.645838": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0006368581144296273,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T12:47:54.970313": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0006368581144296273,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T12:52:59.864249": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0006368581144296273,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-04T16:26:06.372532": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0006368581144296273,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T12:43:19.291097": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0006368581144296273,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T12:42:10.979355": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0006368581144296273,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T12:46:25.593295": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0019105743432888808,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T12:43:37.718156": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0006368581144296273,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T12:44:35.929912": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0006368581144296273,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T12:52:07.466643": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0006368581144296273,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T14:00:42.015469": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0002689098446349066,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-12T16:15:37.971607": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.002742611217233428,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:13:09.367169": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.005474356022231496,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:14:35.613862": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.021897424088925983,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:13:47.485988": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.005474356022231496,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:19:40.386634": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.002742611217233428,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:14:09.533485": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.005474356022231496,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T14:36:03.969565": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.005474356022231496,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:18:37.442906": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.002742611217233428,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:17:25.531828": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.002742611217233428,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T16:19:14.074635": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.002742611217233428,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T19:12:35.312401": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006265972160090192,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T19:12:17.781457": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006265972160090192,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T19:11:47.116503": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00939895824013528,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T19:11:29.409254": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00939895824013528,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T17:26:34.731481": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0019674898385029687,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T17:26:07.427787": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0019674898385029687,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-12T17:23:51.973707": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0019674898385029687,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T13:58:56.013327": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006327388835551333,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T13:59:24.826611": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0021091296118504453,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T14:01:23.058677": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0021091296118504453,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T14:00:22.608888": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0021091296118504453,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T13:55:28.419624": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006327388835551333,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T14:03:49.263058": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0021091296118504453,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T13:52:48.531380": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006327388835551333,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T13:57:37.622225": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006327388835551333,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:21:17.649050": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011409732847130097,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-13T10:20:43.234910": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011409732847130097,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-13T10:18:48.727298": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011409732847130097,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-13T10:21:29.225594": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011409732847130097,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-13T10:21:03.941513": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011409732847130097,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-13T10:21:40.156312": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011409732847130097,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-13T10:20:27.302281": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011409732847130097,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-13T10:19:20.302402": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011409732847130097,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-13T10:19:49.204682": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011409732847130097,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-13T10:20:07.686051": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011409732847130097,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-13T10:20:16.861461": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011409732847130097,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-13T10:06:10.744919": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.018255572555408155,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:08:49.308413": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0011409732847130097,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-03T12:24:32.804396": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 2.3974484360615392e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:26:57.560101": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 2.3974484360615392e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:29:47.098251": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 7.19234530818462e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T12:32:20.111337": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 7.19234530818462e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T11:25:15.841775": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0005235884088226065,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T11:24:33.214664": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0005235884088226065,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T11:21:15.740999": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0005235884088226065,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T11:20:14.741596": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0005235884088226065,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-04T11:57:18.381035": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 2.9992201262720063e-07
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:43:55.763806": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 4.6190937686410796e-07
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:01:25.625020": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001196045754688118,
+            "consumed_at": "2026-03-17T12:25:04Z",
+            "lora_checkpoint_id": "v0005__20260317T1223Z"
+          }
+        ]
+      },
+      "03-12T13:55:40.105990": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 8.963661487830218e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T13:59:39.747070": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 8.963661487830218e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T13:59:59.935964": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 8.963661487830218e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T13:51:49.891350": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0042182592237008905,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T13:52:21.449147": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0042182592237008905,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T13:51:13.925569": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0042182592237008905,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:04:15.434365": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.009127786277704077,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T10:03:52.512481": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.009127786277704077,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-04T10:58:23.660937": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001708636792411598
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T10:59:56.942529": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001708636792411598
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T10:54:59.750214": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001708636792411598
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T10:52:07.988096": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001708636792411598
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T10:52:22.862689": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001708636792411598
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T10:54:01.410124": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001708636792411598
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T10:57:06.311116": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001708636792411598
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T15:18:42.103208": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.11085869639179e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:30:26.958170": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0005721703028437928
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:33:08.148108": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0003326571528161583
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:35:41.455737": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00015184820622667015
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:38:15.677087": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 9.157855736350712e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:40:34.436482": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.541676804560948e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:48:50.843874": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00019724612355216922
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:57:58.009098": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 4.9311530888042304e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:06:31.501166": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.4214394666813295e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T14:55:20.134527": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00017956198833714716,
+            "consumed_at": "2026-03-19T21:28:24Z",
+            "lora_checkpoint_id": "v0007__20260319T2126Z"
+          }
+        ]
+      },
+      "03-04T15:13:45.095212": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 3.127067405419615e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T15:16:23.039068": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.7425932436160754e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T11:56:36.225654": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001074262661172529
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T11:58:01.574400": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001074262661172529
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T13:50:15.833178": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006327388835551333,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T13:50:37.581379": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.006327388835551333,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-13T12:00:32.417385": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001074262661172529
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T11:52:55.999925": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001074262661172529
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T11:57:35.921261": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001074262661172529
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-12T19:27:07.126633": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.002678630321578468,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-04T10:43:18.184794": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0003986819182293727,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-04T10:40:09.754682": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001708636792411598
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T16:13:07.215351": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001708636792411598
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T10:42:29.540353": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0003986819182293727,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-04T10:38:51.791356": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001708636792411598
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T10:38:25.244967": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001708636792411598
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T10:36:43.558867": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001708636792411598
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T10:42:12.217135": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0003986819182293727,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-04T10:38:12.730304": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001708636792411598
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T10:41:02.315359": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0001708636792411598
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T16:12:27.703278": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0003986819182293727,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T16:09:08.454275": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0003986819182293727,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-03T16:08:26.737631": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0003986819182293727,
+            "consumed_at": "2026-03-18T21:22:08Z",
+            "lora_checkpoint_id": "v0006__20260318T2120Z"
+          }
+        ]
+      },
+      "03-04T15:10:37.669121": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 4.5678773114903455e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T15:10:20.377690": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 4.5678773114903455e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T15:14:14.786136": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.7425932436160754e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T15:18:29.427829": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.11085869639179e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T15:11:18.788016": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 3.127067405419615e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T15:14:27.164318": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.7425932436160754e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:24:45.932511": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.000417191205767088
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:19:03.690046": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.000417191205767088
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:23:04.472891": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.000417191205767088
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:17:51.088295": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001251573617301264,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-03T10:32:08.594230": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0003397016572287359
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:31:15.474346": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.0003397016572287359
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:34:06.015278": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.00015184820622667015
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:36:49.187744": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 9.157855736350712e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:39:10.833726": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.541676804560948e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:42:21.872768": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 2.9586918532825386e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:42:02.998218": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 2.9586918532825386e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:43:27.862525": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 2.9586918532825386e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:49:43.278067": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 4.9311530888042304e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:03:07.467419": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.4214394666813295e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:04:42.868489": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.4214394666813295e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:02:14.576739": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.4214394666813295e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T14:51:00.085607": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.9853996112382396e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T14:52:37.783454": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.9853996112382396e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T14:47:09.098740": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 2.565171261959245e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T14:45:43.802619": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 2.565171261959245e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T14:47:34.908855": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 2.565171261959245e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T14:46:39.097939": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 2.565171261959245e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T14:48:09.578502": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.9853996112382396e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T11:50:17.160586": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001074262661172529
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T11:48:41.191978": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001074262661172529
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-13T11:49:01.545413": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001074262661172529
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T16:06:50.098115": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.9802287734405856e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T16:05:42.742119": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 5.9802287734405856e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T10:17:02.215729": {
+        "pending_reward": [],
+        "consumed_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 0.001251573617301264,
+            "consumed_at": "2026-03-13T23:24:30Z",
+            "lora_checkpoint_id": "v0004__20260313T2323Z"
+          }
+        ]
+      },
+      "03-03T16:02:35.456350": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 6.154477863575806e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T15:59:51.545007": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 6.154477863575806e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-03T16:01:11.848669": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 6.154477863575806e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "02-27T09:30:10.765000": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.9254978727711756e-06
+          }
+        ],
+        "consumed_reward": []
+      },
+      "02-27T09:26:12.657919": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 4.332370213735146e-06
+          }
+        ],
+        "consumed_reward": []
+      },
+      "02-27T09:24:40.258693": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 7.541533335020439e-06
+          }
+        ],
+        "consumed_reward": []
+      },
+      "02-27T09:23:28.068639": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.2355278016948377e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "02-27T09:22:07.880966": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 2.1982767380804253e-05
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:11:51.199485": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.4963499028095595e-07
+          }
+        ],
+        "consumed_reward": []
+      },
+      "02-27T09:03:51.382832": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 9.62748936385587e-06
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:08:18.291671": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.4963499028095595e-07
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:09:43.277929": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 1.4963499028095595e-07
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:07:12.306215": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 6.412928154898113e-08
+          }
+        ],
+        "consumed_reward": []
+      },
+      "03-04T11:07:26.489398": {
+        "pending_reward": [
+          {
+            "observation_id": "obs_03-13_16-14-47-434004",
+            "reward": 6.412928154898113e-08
+          }
+        ],
+        "consumed_reward": []
+      }
+    }
+  }
+}

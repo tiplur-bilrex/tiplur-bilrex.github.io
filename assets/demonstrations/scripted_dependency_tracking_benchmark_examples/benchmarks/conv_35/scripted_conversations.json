@@ -1,0 +1,143 @@
+{
+  "benchmark_name": "conv_35",
+  "conversation_numbers": [
+    35
+  ],
+  "script_source": "ALL_CONVERSATIONS benchmark fixture",
+  "conversations": [
+    {
+      "conversation_number": 35,
+      "source_reference": "ALL_CONVERSATIONS[34]",
+      "llm_api_response_count": 7,
+      "canned_tutor_response_count": 2,
+      "turn_count": 9,
+      "turns": [
+        {
+          "turn_index": 1,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 1,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"def calc(x):\\n    return x + 1\", \"description\": \"Base calc for replace_observation flow\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "create_version",
+            "params": {
+              "target": "latest",
+              "content": "def calc(x):\n    return x + 1",
+              "description": "Base calc for replace_observation flow"
+            }
+          }
+        },
+        {
+          "turn_index": 2,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 2,
+          "raw": "<<<API_CALL>>>{\"api\": \"observe\", \"action\": \"observe\", \"params\": {\"version\": 1, \"computation\": \"calc(1)\", \"context\": \"Seed observation for replace_observation flow\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "observe",
+            "action": "observe",
+            "params": {
+              "version": 1,
+              "computation": "calc(1)",
+              "context": "Seed observation for replace_observation flow"
+            }
+          }
+        },
+        {
+          "turn_index": 3,
+          "actor": "tutor",
+          "kind": "canned_response",
+          "script_index": 1,
+          "trigger": {
+            "api": "observe",
+            "action": "observe"
+          },
+          "text": "Tutor response for initial observation."
+        },
+        {
+          "turn_index": 4,
+          "actor": "script",
+          "kind": "control",
+          "script_index": 3,
+          "control": {
+            "sleep": 1.1
+          }
+        },
+        {
+          "turn_index": 5,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 4,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"def calc(x):\\n    return x + 2\", \"description\": \"Updated calc to break obs_1 replication\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "create_version",
+            "params": {
+              "target": "latest",
+              "content": "def calc(x):\n    return x + 2",
+              "description": "Updated calc to break obs_1 replication"
+            }
+          }
+        },
+        {
+          "turn_index": 6,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 5,
+          "raw": "<<<API_CALL>>>{\"api\": \"observe\", \"action\": \"replace_observation\", \"params\": {\"version\": 1, \"replacements\": [{\"observation_index\": 1, \"replacement_computation\": \"calc(1)\"}]}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "observe",
+            "action": "replace_observation",
+            "params": {
+              "version": 1,
+              "replacements": [
+                {
+                  "observation_index": 1,
+                  "replacement_computation": "calc(1)"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "turn_index": 7,
+          "actor": "script",
+          "kind": "control",
+          "script_index": 6,
+          "control": {
+            "sleep": 1.1
+          }
+        },
+        {
+          "turn_index": 8,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 7,
+          "raw": "<<<API_CALL>>>{\"api\": \"observe\", \"action\": \"observe\", \"params\": {\"version\": 1, \"computation\": \"calc(1)\", \"context\": \"Observe after replacement to promote updated\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "observe",
+            "action": "observe",
+            "params": {
+              "version": 1,
+              "computation": "calc(1)",
+              "context": "Observe after replacement to promote updated"
+            }
+          }
+        },
+        {
+          "turn_index": 9,
+          "actor": "tutor",
+          "kind": "canned_response",
+          "script_index": 2,
+          "trigger": {
+            "api": "observe",
+            "action": "observe"
+          },
+          "text": "Tutor response for post-replacement observation."
+        }
+      ],
+      "unmatched_tutor_responses": []
+    }
+  ]
+}

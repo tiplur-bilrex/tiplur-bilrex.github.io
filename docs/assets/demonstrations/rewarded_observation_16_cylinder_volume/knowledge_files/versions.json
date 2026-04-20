@@ -1,0 +1,848 @@
+{
+  "02-27T08-43-03-067303": {
+    "version_id": "02-27T08-43-03-067303",
+    "parent_version_id": null,
+    "description": "Seeded knowledge file",
+    "created_at": "02-27T08-43-03-067303",
+    "last_modified": null,
+    "edit_count": 0,
+    "status": "historical",
+    "index": null,
+    "promotion_info": null,
+    "historical_context": {
+      "made_historical_at": "03-02T16-43-50-988695",
+      "made_historical_by": "obs_03-02_16-41-35-001008",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "02-27T08-43-03-067303",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-02T15-25-10-840374": {
+    "version_id": "03-02T15-25-10-840374",
+    "parent_version_id": "02-27T08-43-03-067303",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-02T15-25-10-840374",
+    "last_modified": null,
+    "edit_count": 22,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-02_16-41-35-001008",
+      "promoted_at": "03-02T16-43-50-988695"
+    },
+    "historical_context": {
+      "made_historical_at": "03-03T12-54-44-319171",
+      "made_historical_by": "obs_03-03_12-53-42-123302",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-02T15-25-10-840374",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-03T11-33-15-309669": {
+    "version_id": "03-03T11-33-15-309669",
+    "parent_version_id": "03-02T15-25-10-840374",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-03T11-33-15-309669",
+    "last_modified": null,
+    "edit_count": 32,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-03_12-53-42-123302",
+      "promoted_at": "03-03T12-54-44-319171"
+    },
+    "historical_context": {
+      "made_historical_at": "03-04T13-05-01-739376",
+      "made_historical_by": "obs_03-04_13-04-40-811985",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-03T11-33-15-309669",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-03T15-06-03-143711": {
+    "version_id": "03-03T15-06-03-143711",
+    "parent_version_id": "03-03T11-33-15-309669",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-03T15-06-03-143711",
+    "last_modified": "03-03T16-09-08-852629",
+    "edit_count": 34,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-04_13-04-40-811985",
+      "promoted_at": "03-04T13-05-01-739376"
+    },
+    "historical_context": {
+      "made_historical_at": "03-04T15-03-47-222952",
+      "made_historical_by": "obs_03-04_15-03-07-234604",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-03T15-06-03-143711",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-04T14-45-08-461315": {
+    "version_id": "03-04T14-45-08-461315",
+    "parent_version_id": "03-03T15-06-03-143711",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-04T14-45-08-461315",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-04_15-03-07-234604",
+      "promoted_at": "03-04T15-03-47-222952"
+    },
+    "historical_context": {
+      "made_historical_at": "03-04T16-05-49-448250",
+      "made_historical_by": "obs_03-04_16-05-27-370406",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-04T14-45-08-461315",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-04T15-40-29-794252": {
+    "version_id": "03-04T15-40-29-794252",
+    "parent_version_id": "03-04T14-45-08-461315",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-04T15-40-29-794252",
+    "last_modified": null,
+    "edit_count": 6,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-04_16-05-27-370406",
+      "promoted_at": "03-04T16-05-49-448250"
+    },
+    "historical_context": {
+      "made_historical_at": "03-04T16-25-25-442952",
+      "made_historical_by": "obs_03-04_16-24-50-024661",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-04T15-40-29-794252",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-04T16-21-08-367913": {
+    "version_id": "03-04T16-21-08-367913",
+    "parent_version_id": "03-04T15-40-29-794252",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-04T16-21-08-367913",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-04_16-24-50-024661",
+      "promoted_at": "03-04T16-25-25-442952"
+    },
+    "historical_context": {
+      "made_historical_at": "03-12T13-55-20-884986",
+      "made_historical_by": "obs_03-12_13-54-37-827502",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-04T16-21-08-367913",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-12T13-16-30-195303": {
+    "version_id": "03-12T13-16-30-195303",
+    "parent_version_id": "03-04T16-21-08-367913",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-12T13-16-30-195303",
+    "last_modified": null,
+    "edit_count": 6,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-12_13-54-37-827502",
+      "promoted_at": "03-12T13-55-20-884986"
+    },
+    "historical_context": {
+      "made_historical_at": "03-12T14-35-42-739988",
+      "made_historical_by": "obs_03-12_14-35-02-846418",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-12T13-16-30-195303",
+      "sibling_versions": [
+        "03-12T14-17-57-567253"
+      ]
+    },
+    "dropped_obs": []
+  },
+  "03-12T14-17-57-567253": {
+    "version_id": "03-12T14-17-57-567253",
+    "parent_version_id": "03-12T13-16-30-195303",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-12T14-17-57-567253",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": null,
+    "historical_context": {
+      "made_historical_at": "03-12T14-35-42-739988",
+      "made_historical_by": "obs_03-12_14-35-02-846418",
+      "former_status": "updated",
+      "former_index": 1,
+      "parent_latest_version": "03-12T13-16-30-195303",
+      "sibling_versions": [
+        "03-12T14-17-57-567253"
+      ]
+    },
+    "dropped_obs": []
+  },
+  "03-12T14-25-16-084014": {
+    "version_id": "03-12T14-25-16-084014",
+    "parent_version_id": "03-12T13-16-30-195303",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-12T14-25-16-084014",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-12_14-35-02-846418",
+      "promoted_at": "03-12T14-35-42-739988"
+    },
+    "historical_context": {
+      "made_historical_at": "03-12T17-04-48-361308",
+      "made_historical_by": "obs_03-12_17-04-09-865222",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-12T14-25-16-084014",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-12T16-41-24-393202": {
+    "version_id": "03-12T16-41-24-393202",
+    "parent_version_id": "03-12T14-25-16-084014",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-12T16-41-24-393202",
+    "last_modified": null,
+    "edit_count": 4,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-12_17-04-09-865222",
+      "promoted_at": "03-12T17-04-48-361308"
+    },
+    "historical_context": {
+      "made_historical_at": "03-12T17-27-07-013956",
+      "made_historical_by": "obs_03-12_17-26-35-131121",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-12T16-41-24-393202",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-12T17-17-43-557562": {
+    "version_id": "03-12T17-17-43-557562",
+    "parent_version_id": "03-12T16-41-24-393202",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-12T17-17-43-557562",
+    "last_modified": null,
+    "edit_count": 4,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-12_17-26-35-131121",
+      "promoted_at": "03-12T17-27-07-013956"
+    },
+    "historical_context": {
+      "made_historical_at": "03-12T19-28-14-997808",
+      "made_historical_by": "obs_03-12_19-27-07-764174",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-12T17-17-43-557562",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-12T19-25-09-311583": {
+    "version_id": "03-12T19-25-09-311583",
+    "parent_version_id": "03-12T17-17-43-557562",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-12T19-25-09-311583",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-12_19-27-07-764174",
+      "promoted_at": "03-12T19-28-14-997808"
+    },
+    "historical_context": {
+      "made_historical_at": "03-13T12-03-03-514441",
+      "made_historical_by": "obs_03-13_12-00-32-708366",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-12T19-25-09-311583",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-13T11-47-43-740198": {
+    "version_id": "03-13T11-47-43-740198",
+    "parent_version_id": "03-12T19-25-09-311583",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-13T11-47-43-740198",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-13_12-00-32-708366",
+      "promoted_at": "03-13T12-03-03-514441"
+    },
+    "historical_context": {
+      "made_historical_at": "03-13T14-38-10-213829",
+      "made_historical_by": "obs_03-13_14-37-05-902256",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-13T11-47-43-740198",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-13T14-24-07-009601": {
+    "version_id": "03-13T14-24-07-009601",
+    "parent_version_id": "03-13T11-47-43-740198",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-13T14-24-07-009601",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-13_14-37-05-902256",
+      "promoted_at": "03-13T14-38-10-213829"
+    },
+    "historical_context": {
+      "made_historical_at": "03-13T15-08-47-888355",
+      "made_historical_by": "obs_03-13_15-06-07-492232",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-13T14-24-07-009601",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-13T15-05-45-692438": {
+    "version_id": "03-13T15-05-45-692438",
+    "parent_version_id": "03-13T14-24-07-009601",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-13T15-05-45-692438",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-13_15-06-07-492232",
+      "promoted_at": "03-13T15-08-47-888355"
+    },
+    "historical_context": {
+      "made_historical_at": "03-13T15-53-24-650744",
+      "made_historical_by": "obs_03-13_15-51-59-572413",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-13T15-05-45-692438",
+      "sibling_versions": [
+        "03-13T15-38-01-323521"
+      ]
+    },
+    "dropped_obs": []
+  },
+  "03-13T15-38-01-323521": {
+    "version_id": "03-13T15-38-01-323521",
+    "parent_version_id": "03-13T15-05-45-692438",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-13T15-38-01-323521",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": null,
+    "historical_context": {
+      "made_historical_at": "03-13T15-53-24-650744",
+      "made_historical_by": "obs_03-13_15-51-59-572413",
+      "former_status": "updated",
+      "former_index": 1,
+      "parent_latest_version": "03-13T15-05-45-692438",
+      "sibling_versions": [
+        "03-13T15-38-01-323521"
+      ]
+    },
+    "dropped_obs": []
+  },
+  "03-13T15-48-25-648687": {
+    "version_id": "03-13T15-48-25-648687",
+    "parent_version_id": "03-13T15-05-45-692438",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-13T15-48-25-648687",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-13_15-51-59-572413",
+      "promoted_at": "03-13T15-53-24-650744"
+    },
+    "historical_context": {
+      "made_historical_at": "03-13T16-15-40-476933",
+      "made_historical_by": "obs_03-13_16-14-47-434004",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-13T15-48-25-648687",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-13T16-01-10-289415": {
+    "version_id": "03-13T16-01-10-289415",
+    "parent_version_id": "03-13T15-48-25-648687",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-13T16-01-10-289415",
+    "last_modified": null,
+    "edit_count": 4,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-13_16-14-47-434004",
+      "promoted_at": "03-13T16-15-40-476933"
+    },
+    "historical_context": {
+      "made_historical_at": "03-13T16-24-58-064112",
+      "made_historical_by": "obs_03-13_16-23-15-419583",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-13T16-01-10-289415",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-13T16-21-18-106286": {
+    "version_id": "03-13T16-21-18-106286",
+    "parent_version_id": "03-13T16-01-10-289415",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-13T16-21-18-106286",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-13_16-23-15-419583",
+      "promoted_at": "03-13T16-24-58-064112"
+    },
+    "historical_context": {
+      "made_historical_at": "03-13T16-35-16-461403",
+      "made_historical_by": "obs_03-13_16-34-00-360684",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-13T16-21-18-106286",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-13T16-33-32-815967": {
+    "version_id": "03-13T16-33-32-815967",
+    "parent_version_id": "03-13T16-21-18-106286",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-13T16-33-32-815967",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-13_16-34-00-360684",
+      "promoted_at": "03-13T16-35-16-461403"
+    },
+    "historical_context": {
+      "made_historical_at": "03-16T10-45-14-453379",
+      "made_historical_by": "obs_03-16_10-43-46-930851",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-13T16-33-32-815967",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-16T10-30-19-318242": {
+    "version_id": "03-16T10-30-19-318242",
+    "parent_version_id": "03-13T16-33-32-815967",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-16T10-30-19-318242",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-16_10-43-46-930851",
+      "promoted_at": "03-16T10-45-14-453379"
+    },
+    "historical_context": {
+      "made_historical_at": "03-16T11-09-38-321377",
+      "made_historical_by": "obs_03-16_11-08-37-653131",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-16T10-30-19-318242",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-16T10-57-25-185307": {
+    "version_id": "03-16T10-57-25-185307",
+    "parent_version_id": "03-16T10-30-19-318242",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-16T10-57-25-185307",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-16_11-08-37-653131",
+      "promoted_at": "03-16T11-09-38-321377"
+    },
+    "historical_context": {
+      "made_historical_at": "03-16T11-27-58-260858",
+      "made_historical_by": "obs_03-16_11-26-48-115363",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-16T10-57-25-185307",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-16T11-21-29-216588": {
+    "version_id": "03-16T11-21-29-216588",
+    "parent_version_id": "03-16T10-57-25-185307",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-16T11-21-29-216588",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-16_11-26-48-115363",
+      "promoted_at": "03-16T11-27-58-260858"
+    },
+    "historical_context": {
+      "made_historical_at": "03-16T15-57-19-407625",
+      "made_historical_by": "obs_03-16_15-55-56-590569",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-16T11-21-29-216588",
+      "sibling_versions": [
+        "03-16T13-51-38-204707",
+        "03-16T14-47-24-943395"
+      ]
+    },
+    "dropped_obs": []
+  },
+  "03-16T13-51-38-204707": {
+    "version_id": "03-16T13-51-38-204707",
+    "parent_version_id": "03-16T11-21-29-216588",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-16T13-51-38-204707",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": null,
+    "historical_context": {
+      "made_historical_at": "03-16T15-57-19-407625",
+      "made_historical_by": "obs_03-16_15-55-56-590569",
+      "former_status": "updated",
+      "former_index": 1,
+      "parent_latest_version": "03-16T11-21-29-216588",
+      "sibling_versions": [
+        "03-16T13-51-38-204707",
+        "03-16T14-47-24-943395"
+      ]
+    },
+    "dropped_obs": []
+  },
+  "03-16T14-02-04-395539": {
+    "version_id": "03-16T14-02-04-395539",
+    "parent_version_id": "03-16T11-21-29-216588",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-16T14-02-04-395539",
+    "last_modified": null,
+    "edit_count": 6,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-16_15-55-56-590569",
+      "promoted_at": "03-16T15-57-19-407625"
+    },
+    "historical_context": {
+      "made_historical_at": "03-16T16-22-36-299752",
+      "made_historical_by": "obs_03-16_16-21-47-106083",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-16T14-02-04-395539",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-16T14-47-24-943395": {
+    "version_id": "03-16T14-47-24-943395",
+    "parent_version_id": "03-16T11-21-29-216588",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-16T14-47-24-943395",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": null,
+    "historical_context": {
+      "made_historical_at": "03-16T15-57-19-407625",
+      "made_historical_by": "obs_03-16_15-55-56-590569",
+      "former_status": "updated",
+      "former_index": 3,
+      "parent_latest_version": "03-16T11-21-29-216588",
+      "sibling_versions": [
+        "03-16T13-51-38-204707",
+        "03-16T14-47-24-943395"
+      ]
+    },
+    "dropped_obs": []
+  },
+  "03-16T16-10-00-347213": {
+    "version_id": "03-16T16-10-00-347213",
+    "parent_version_id": "03-16T14-02-04-395539",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-16T16-10-00-347213",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-16_16-21-47-106083",
+      "promoted_at": "03-16T16-22-36-299752"
+    },
+    "historical_context": {
+      "made_historical_at": "03-16T16-41-31-277094",
+      "made_historical_by": "obs_03-16_16-40-04-859957",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-16T16-10-00-347213",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-16T16-30-02-207374": {
+    "version_id": "03-16T16-30-02-207374",
+    "parent_version_id": "03-16T16-10-00-347213",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-16T16-30-02-207374",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-16_16-40-04-859957",
+      "promoted_at": "03-16T16-41-31-277094"
+    },
+    "historical_context": {
+      "made_historical_at": "03-18T13-51-54-563745",
+      "made_historical_by": "obs_03-18_13-50-12-092386",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-16T16-30-02-207374",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-18T13-21-05-477879": {
+    "version_id": "03-18T13-21-05-477879",
+    "parent_version_id": "03-16T16-30-02-207374",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-18T13-21-05-477879",
+    "last_modified": null,
+    "edit_count": 6,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-18_13-50-12-092386",
+      "promoted_at": "03-18T13-51-54-563745"
+    },
+    "historical_context": {
+      "made_historical_at": "03-18T14-29-34-702970",
+      "made_historical_by": "obs_03-18_14-28-45-721704",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-18T13-21-05-477879",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-18T14-22-23-188983": {
+    "version_id": "03-18T14-22-23-188983",
+    "parent_version_id": "03-18T13-21-05-477879",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-18T14-22-23-188983",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-18_14-28-45-721704",
+      "promoted_at": "03-18T14-29-34-702970"
+    },
+    "historical_context": {
+      "made_historical_at": "03-18T14-41-31-383931",
+      "made_historical_by": "obs_03-18_14-39-45-509232",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-18T14-22-23-188983",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-18T14-37-03-201443": {
+    "version_id": "03-18T14-37-03-201443",
+    "parent_version_id": "03-18T14-22-23-188983",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-18T14-37-03-201443",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-18_14-39-45-509232",
+      "promoted_at": "03-18T14-41-31-383931"
+    },
+    "historical_context": {
+      "made_historical_at": "03-18T15-53-03-888765",
+      "made_historical_by": "obs_03-18_15-51-42-512055",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-18T14-37-03-201443",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-18T15-30-59-971824": {
+    "version_id": "03-18T15-30-59-971824",
+    "parent_version_id": "03-18T14-37-03-201443",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-18T15-30-59-971824",
+    "last_modified": null,
+    "edit_count": 10,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-18_15-51-42-512055",
+      "promoted_at": "03-18T15-53-03-888765"
+    },
+    "historical_context": {
+      "made_historical_at": "03-19T10-28-37-446635",
+      "made_historical_by": "obs_03-19_10-27-20-095412",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-18T15-30-59-971824",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-19T10-21-22-506755": {
+    "version_id": "03-19T10-21-22-506755",
+    "parent_version_id": "03-18T15-30-59-971824",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-19T10-21-22-506755",
+    "last_modified": null,
+    "edit_count": 2,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-19_10-27-20-095412",
+      "promoted_at": "03-19T10-28-37-446635"
+    },
+    "historical_context": {
+      "made_historical_at": "03-19T14-33-14-441466",
+      "made_historical_by": "obs_03-19_14-30-49-110201",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-19T10-21-22-506755",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-19T10-45-32-713268": {
+    "version_id": "03-19T10-45-32-713268",
+    "parent_version_id": "03-19T10-21-22-506755",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-19T10-45-32-713268",
+    "last_modified": "03-19T11-24-58-911663",
+    "edit_count": 14,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-19_14-30-49-110201",
+      "promoted_at": "03-19T14-33-14-441466"
+    },
+    "historical_context": {
+      "made_historical_at": "03-19T15-35-17-907651",
+      "made_historical_by": "obs_03-19_15-32-44-582608",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-19T10-45-32-713268",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-19T15-06-15-227478": {
+    "version_id": "03-19T15-06-15-227478",
+    "parent_version_id": "03-19T10-45-32-713268",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-19T15-06-15-227478",
+    "last_modified": null,
+    "edit_count": 4,
+    "status": "historical",
+    "index": null,
+    "promotion_info": {
+      "observation_def_id": "obs_03-19_15-32-44-582608",
+      "promoted_at": "03-19T15-35-17-907651"
+    },
+    "historical_context": {
+      "made_historical_at": "03-19T16-23-58-806737",
+      "made_historical_by": "obs_03-19_16-21-03-807063",
+      "former_status": "latest",
+      "former_index": 0,
+      "parent_latest_version": "03-19T15-06-15-227478",
+      "sibling_versions": []
+    },
+    "dropped_obs": []
+  },
+  "03-19T15-50-07-090361": {
+    "version_id": "03-19T15-50-07-090361",
+    "parent_version_id": "03-19T15-06-15-227478",
+    "description": "Auto-branched for insert_node operation",
+    "created_at": "03-19T15-50-07-090361",
+    "last_modified": null,
+    "edit_count": 4,
+    "status": "latest",
+    "index": 0,
+    "promotion_info": {
+      "observation_def_id": "obs_03-19_16-21-03-807063",
+      "promoted_at": "03-19T16-23-58-806737"
+    },
+    "historical_context": null,
+    "dropped_obs": []
+  }
+}

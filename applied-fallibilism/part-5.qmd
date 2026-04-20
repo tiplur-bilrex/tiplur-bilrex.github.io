@@ -1,0 +1,27 @@
+---
+title: "A Toy Example: Automating Construction of an Explanatory Knowledge Structure Using an LLM"
+toc: false
+body-classes: reading-page
+---
+
+<div class="branch-nav-tree">
+<div class="series-nav branch-child-nav"><div class="branch-child-label">Applied Fallibilism</div><div class="branch-child-links"><a href="part-1.qmd">Part 1</a><a href="part-2.qmd">Part 2</a><a href="part-3.qmd">Part 3</a><a href="part-4.qmd">Part 4</a><a class="current" href="part-5.qmd">Part 5</a></div></div>
+</div>
+
+<figure>
+  <img src="../assets/applied_fallibilism/headers/part-5-kristalizacija.jpg" alt="Crystallization photograph" class="part-header-image">
+  <figcaption><a href="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Kristalizacija.jpg/1280px-Kristalizacija.jpg">Crystallization photograph</a></figcaption>
+</figure>
+
+Original publication date: [Dec 3, 2023](https://x.com/tiplur_bilrex/status/1731478077291557218?s=20)
+
+<div class="part-section-map">
+<span class="part-section-map-label">In this part</span>
+<div class="part-section-map-links"><a href="#part5-step-1">Step 1</a><a href="#part5-step-2">Step 2</a><a href="#part5-step-3">Step 3</a><a href="#part5-step-4">Step 4</a><a href="#part5-step-5">Step 5</a><a href="#part5-step-6">Step 6</a></div>
+</div>
+
+<div class="af-part-body">
+{{< include ../includes/applied-fallibilism/part-5-body.qmd >}}
+</div>
+
+<div class="part-pager"><a href="part-4.qmd">Previous: Part 4</a><a href="../motivation.qmd">Back to Motivation</a></div>

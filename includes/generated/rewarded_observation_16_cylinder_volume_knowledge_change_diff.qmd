@@ -1,0 +1,27 @@
+## Knowledge Change Diff
+
+This update adds `import math` and defines `cylinder_volume_m3` with non-negative radius and height checks.
+
+<details class="knowledge-diff-details" open>
+<summary>Show unified diff</summary>
+
+<pre class="knowledge-diff"><code><span class="knowledge-diff-line file">--- kf_03-13T15-48-25-648687.py</span>
+<span class="knowledge-diff-line file">+++ kf_03-13T16-01-10-289415.py</span>
+<span class="knowledge-diff-line hunk">@@ -1,4 +1,5 @@</span>
+<span class="knowledge-diff-line"> </span>
+<span class="knowledge-diff-line add">+import math</span>
+<span class="knowledge-diff-line"> class Name:</span>
+<span class="knowledge-diff-line">     def __init__(self, name: str):</span>
+<span class="knowledge-diff-line">         self.name = str(name)</span>
+<span class="knowledge-diff-line hunk">@@ -281,3 +282,9 @@</span>
+<span class="knowledge-diff-line">     if radius &lt; 0.0:</span>
+<span class="knowledge-diff-line">         raise ValueError(&quot;radius must be non‑negative&quot;)</span>
+<span class="knowledge-diff-line">     return (4.0 / 3.0) * math.pi * radius ** 3</span>
+<span class="knowledge-diff-line add">+def cylinder_volume_m3(radius_m: float, height_m: float) -&gt; float:</span>
+<span class="knowledge-diff-line add">+    radius = float(radius_m)</span>
+<span class="knowledge-diff-line add">+    height = float(height_m)</span>
+<span class="knowledge-diff-line add">+    if radius &lt; 0.0 or height &lt; 0.0:</span>
+<span class="knowledge-diff-line add">+        raise ValueError(&quot;radius and height must be non‑negative&quot;)</span>
+<span class="knowledge-diff-line add">+    return (math.pi * radius ** 2) * height</span></code></pre>
+
+</details>

@@ -1,0 +1,159 @@
+{
+  "benchmark_name": "conv_08",
+  "conversation_numbers": [
+    8
+  ],
+  "script_source": "ALL_CONVERSATIONS benchmark fixture",
+  "conversations": [
+    {
+      "conversation_number": 8,
+      "source_reference": "ALL_CONVERSATIONS[7]",
+      "llm_api_response_count": 9,
+      "canned_tutor_response_count": 0,
+      "turn_count": 9,
+      "turns": [
+        {
+          "turn_index": 1,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 1,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"# Test precise dependency tracking\\n\\nimport datetime\\n\\ndef days_between(date1_str, date2_str):\\n    \\\"\\\"\\\"Calculate days between two dates\\\"\\\"\\\"\\n    date1 = datetime.datetime.strptime(date1_str, '%Y-%m-%d')\\n    date2 = datetime.datetime.strptime(date2_str, '%Y-%m-%d')\\n    return abs((date2 - date1).days)\", \"description\": \"Initial with days_between\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "create_version",
+            "params": {
+              "target": "latest",
+              "content": "# Test precise dependency tracking\n\nimport datetime\n\ndef days_between(date1_str, date2_str):\n    \"\"\"Calculate days between two dates\"\"\"\n    date1 = datetime.datetime.strptime(date1_str, '%Y-%m-%d')\n    date2 = datetime.datetime.strptime(date2_str, '%Y-%m-%d')\n    return abs((date2 - date1).days)",
+              "description": "Initial with days_between"
+            }
+          }
+        },
+        {
+          "turn_index": 2,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 2,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"insert_node\",\"params\": {\"node\": \"from datetime import date\",\"position\": \"after\",\"version\": 1,\"parent_path\": \"[0]\"}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "insert_node",
+            "params": {
+              "node": "from datetime import date",
+              "position": "after",
+              "version": 1,
+              "parent_path": "[0]"
+            }
+          }
+        },
+        {
+          "turn_index": 3,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 3,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"insert_node\", \"params\": {\"node\": \"def get_unix_epoch():\\n    \\\"\\\"\\\"Always returns the Unix epoch date\\\"\\\"\\\"\\n    return date(1970, 1, 1).isoformat()\", \"position\": \"end\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "insert_node",
+            "params": {
+              "node": "def get_unix_epoch():\n    \"\"\"Always returns the Unix epoch date\"\"\"\n    return date(1970, 1, 1).isoformat()",
+              "position": "end",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 4,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 4,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"insert_node\", \"params\": {\"node\": \"def days_until(future_date_str):\\n    \\\"\\\"\\\"Days from unix epoch until future date\\\"\\\"\\\"\\n    return days_between(get_unix_epoch(), future_date_str)\", \"position\": \"end\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "insert_node",
+            "params": {
+              "node": "def days_until(future_date_str):\n    \"\"\"Days from unix epoch until future date\"\"\"\n    return days_between(get_unix_epoch(), future_date_str)",
+              "position": "end",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 5,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 5,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"get_unix_epoch()\",\"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "compute",
+            "params": {
+              "expression": "get_unix_epoch()",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 6,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 6,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"a_day = '2025-12-25'\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "compute",
+            "params": {
+              "expression": "a_day = '2025-12-25'",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 7,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 7,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"days_until(a_day)\",\"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "compute",
+            "params": {
+              "expression": "days_until(a_day)",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 8,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 8,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"a_day = '2026-01-01'\", \"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "compute",
+            "params": {
+              "expression": "a_day = '2026-01-01'",
+              "version": 1
+            }
+          }
+        },
+        {
+          "turn_index": 9,
+          "actor": "assistant",
+          "kind": "api_call",
+          "script_index": 9,
+          "raw": "<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"days_between(a_day, get_unix_epoch())\",\"version\": 1}}<<<END_API_CALL>>>",
+          "api_call": {
+            "api": "knowledge",
+            "action": "compute",
+            "params": {
+              "expression": "days_between(a_day, get_unix_epoch())",
+              "version": 1
+            }
+          }
+        }
+      ],
+      "unmatched_tutor_responses": []
+    }
+  ]
+}

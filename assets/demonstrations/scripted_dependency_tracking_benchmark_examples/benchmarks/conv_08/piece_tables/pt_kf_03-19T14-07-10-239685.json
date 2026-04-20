@@ -1,0 +1,36 @@
+{
+  "original_buffer": "",
+  "add_buffer": "# Test precise dependency tracking\n\nimport datetime\n\ndef days_between(date1_str, date2_str):\n    \"\"\"Calculate days between two dates\"\"\"\n    date1 = datetime.datetime.strptime(date1_str, '%Y-%m-%d')\n    date2 = datetime.datetime.strptime(date2_str, '%Y-%m-%d')\n    return abs((date2 - date1).days)from datetime import date\n\ndef get_unix_epoch():\n    \"\"\"Always returns the Unix epoch date\"\"\"\n    return date(1970, 1, 1).isoformat()\ndef days_until(future_date_str):\n    \"\"\"Days from unix epoch until future date\"\"\"\n    return days_between(get_unix_epoch(), future_date_str)",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 52,
+      "def_id": "03-19T14:07:10.240573"
+    },
+    {
+      "buffer_type": "add",
+      "start": 296,
+      "length": 26,
+      "def_id": "03-19T14:07:10.296863"
+    },
+    {
+      "buffer_type": "add",
+      "start": 52,
+      "length": 244,
+      "def_id": "03-19T14:07:10.240573"
+    },
+    {
+      "buffer_type": "add",
+      "start": 322,
+      "length": 107,
+      "def_id": "03-19T14:07:10.374944"
+    },
+    {
+      "buffer_type": "add",
+      "start": 429,
+      "length": 141,
+      "def_id": "03-19T14:07:10.453856"
+    }
+  ]
+}

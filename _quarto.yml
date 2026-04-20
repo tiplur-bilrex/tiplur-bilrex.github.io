@@ -1,0 +1,59 @@
+project:
+  type: website
+  output-dir: docs
+  pre-render:
+    - python3 scripts/prepare_site_videos.py
+    - python3 scripts/annotate_artifact_page_file_sizes.py
+  resources:
+    - assets/prior_work/*
+    - assets/videos/*
+    - assets/applied_fallibilism/*
+    - assets/applied_fallibilism/headers/*
+    - assets/demonstrations/**/*
+    - video/contact-dot-arrow-frames-half/*
+    - video/*
+  render:
+    - index.qmd
+    - artifacts.qmd
+    - artifacts-rewarded-observation-01.qmd
+    - artifacts-rewarded-observation-16.qmd
+    - artifacts-rewarded-observation-32.qmd
+    - artifacts-scripted-dependency-tracking-benchmark-examples.qmd
+    - artifacts-jenks-observation-loss-evaluation.qmd
+    - artifacts-lora-training-history.qmd
+    - motivation.qmd
+    - contact.qmd
+    - applied-fallibilism/part-1.qmd
+    - applied-fallibilism/part-2.qmd
+    - applied-fallibilism/part-3.qmd
+    - applied-fallibilism/part-4.qmd
+    - applied-fallibilism/part-5.qmd
+
+website:
+  search: false
+  favicon: favicon.svg
+  navbar:
+    left:
+      - text: "Main Essay"
+        href: index.qmd
+      - text: "Artifacts"
+        href: artifacts.qmd
+      - text: "Motivation"
+        href: motivation.qmd
+      - text: "Contact"
+        href: contact.qmd
+  page-footer:
+    left: ""
+    center: "[\\@tiplur_bilrex](https://x.com/tiplur_bilrex) • Updated April 2026"
+    right: ""
+
+format:
+  html:
+    theme: journal
+    css: styles.css
+    include-after-body: site-video.html
+    toc: true
+    smooth-scroll: false
+
+execute:
+  freeze: auto

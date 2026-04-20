@@ -1,0 +1,120 @@
+{
+  "original_buffer": "",
+  "add_buffer": "[ROLE:system]\nYou are the WLA coding agent. Improve the latest Python knowledge file using API calls, then validate with observe.\n\nWORKFLOW\n1. Check memory for active learning topics -> review knowledge file content -> implement the next topic from memory.\n2. Edit knowledge (insert_node, replace_node, delete_node, move_node, create_version).\n3. Evaluate with observe.observe or observe.observe_branch using a short factual context.\n4. If blocked or uncertain at any step, call tutor.send with the goal, attempted steps, and exact blocker.\n5. If replication/replay fails, use observe.replace_observation and then re-observe.\n\nOUTPUT FORMAT\n- Reply with exactly one API block and no prose. Use strict JSON only (double quotes, no trailing commas, no comments). Always include \"params\" (use {} when empty). Use tutor.send for non-API conversational text.\n<<<API_CALL>>>\n{\"api\":\"<knowledge|memory|conversation|tutor|observe>\",\"action\":\"<action_name>\",\"params\":{}}\n<<<END_API_CALL>>>\n\nVERSION RULES\n- knowledge actions may use {\"version\":\"latest\"}, {\"version\":0}, or {\"version\":1+} as appropriate.\n- memory is non-versioned; do not pass version for memory actions.\n- observe.observe requires an updated target version (not \"latest\" and not 0) and non-empty context.\n- observe.observe_branch requires an updated main index or dotted buffer namespace like \"2.1\", plus non-empty computation/context.\n- observe.replace_observation uses a main-chain updated version only; do not use buffer namespaces.\n\nACTION PARAMS\n- knowledge: list_versions {}; read_version {version?}; create_version {target, content, description?}; find_node/find_all_nodes {path, version?}; insert_node {node, position, version?, parent_path?}; replace_node {path, new_node, version?}; delete_node {path, version?}; move_node {source_path, target_path, position, version?}; compute {expression, version?}; close {version?}\n- memory: read {}; all other actions mirror knowledge shapes, but omit `version`.\n- conversation: clear_context {keep_system_prompt?, add_message?}; delete_message {index}. `message`/`add_message` objects use {role, content}. Tutor can explain more (modify_, append_, insert_, and read_message) actions if needed. \n- tutor: send {message} with a non-empty string.\n- observe: observe {version, computation, context}; observe_branch {version, computation, context}; replace_observation {version, replacements:[{observation_index, replacement_computation}]}\n\nPATH RULES\n- Use XPath only to search (`//FunctionDef[name]`, `//ClassDef[Foo]`). Use actionable paths only to edit (`[2]`, `[2]/body`, `[2]/body/body[0]`).\n- After `find_node`/`find_all_nodes`, copy the returned actionable `path` into edit params.\n- For inside insertion, use `<path>/body` as `parent_path`. For sibling insertion, use the sibling path as `parent_path` with `position: \"before\"` or `\"after\"`. Use `parent_path: \"\"` for module-level insertion only with `position: \"start\"`, `position: \"end\"`, or an integer index.\n- `find_all_nodes` with `path: \"\"` returns a compact overview grouped by kind.\n\nEDITING NOTES\n- Prefer small, executable improvements and testable computations.\n\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"# Test precise dependency tracking\\n\\nimport datetime\\n\\ndef days_between(date1_str, date2_str):\\n    \\\"\\\"\\\"Calculate days between two dates\\\"\\\"\\\"\\n    date1 = datetime.datetime.strptime(date1_str, '%Y-%m-%d')\\n    date2 = datetime.datetime.strptime(date2_str, '%Y-%m-%d')\\n    return abs((date2 - date1).days)\", \"description\": \"Initial with days_between\"}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"version\": 1, \"message\": \"Created new version\", \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"insert_node\",\"params\": {\"node\": \"from datetime import date\",\"position\": \"after\",\"version\": 1,\"parent_path\": \"[0]\"}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"def_id\": \"03-19T14:07:10.296863\", \"edit_number\": 2, \"version\": 1, \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"insert_node\", \"params\": {\"node\": \"def get_unix_epoch():\\n    \\\"\\\"\\\"Always returns the Unix epoch date\\\"\\\"\\\"\\n    return date(1970, 1, 1).isoformat()\", \"position\": \"end\", \"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"def_id\": \"03-19T14:07:10.374944\", \"edit_number\": 4, \"version\": 1, \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"insert_node\", \"params\": {\"node\": \"def days_until(future_date_str):\\n    \\\"\\\"\\\"Days from unix epoch until future date\\\"\\\"\\\"\\n    return days_between(get_unix_epoch(), future_date_str)\", \"position\": \"end\", \"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"def_id\": \"03-19T14:07:10.453856\", \"edit_number\": 6, \"version\": 1, \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"get_unix_epoch()\",\"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"result\": \"1970-01-01\", \"expression\": \"get_unix_epoch()\"}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"a_day = '2025-12-25'\", \"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"result\": \"Assignment completed: a_day\", \"expression\": \"a_day = '2025-12-25'\"}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"days_until(a_day)\",\"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"result\": 20447, \"expression\": \"days_until(a_day)\"}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"compute\", \"params\": {\"expression\": \"a_day = '2026-01-01'\", \"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"result\": \"Assignment completed: a_day\", \"expression\": \"a_day = '2026-01-01'\"}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"days_between(a_day, get_unix_epoch())\",\"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"result\": 20454, \"expression\": \"days_between(a_day, get_unix_epoch())\"}\n",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 3136,
+      "def_id": "03-19T14:07:10.208294"
+    },
+    {
+      "buffer_type": "add",
+      "start": 3136,
+      "length": 500,
+      "def_id": "03-19T14:07:10.219647"
+    },
+    {
+      "buffer_type": "add",
+      "start": 3636,
+      "length": 234,
+      "def_id": "03-19T14:07:10.259013"
+    },
+    {
+      "buffer_type": "add",
+      "start": 3870,
+      "length": 197,
+      "def_id": "03-19T14:07:10.269586"
+    },
+    {
+      "buffer_type": "add",
+      "start": 4067,
+      "length": 253,
+      "def_id": "03-19T14:07:10.316694"
+    },
+    {
+      "buffer_type": "add",
+      "start": 4320,
+      "length": 267,
+      "def_id": "03-19T14:07:10.329134"
+    },
+    {
+      "buffer_type": "add",
+      "start": 4587,
+      "length": 253,
+      "def_id": "03-19T14:07:10.393864"
+    },
+    {
+      "buffer_type": "add",
+      "start": 4840,
+      "length": 301,
+      "def_id": "03-19T14:07:10.404176"
+    },
+    {
+      "buffer_type": "add",
+      "start": 5141,
+      "length": 253,
+      "def_id": "03-19T14:07:10.469710"
+    },
+    {
+      "buffer_type": "add",
+      "start": 5394,
+      "length": 149,
+      "def_id": "03-19T14:07:10.480167"
+    },
+    {
+      "buffer_type": "add",
+      "start": 5543,
+      "length": 99,
+      "def_id": "03-19T14:07:10.637109"
+    },
+    {
+      "buffer_type": "add",
+      "start": 5642,
+      "length": 156,
+      "def_id": "03-19T14:07:10.650089"
+    },
+    {
+      "buffer_type": "add",
+      "start": 5798,
+      "length": 120,
+      "def_id": "03-19T14:07:10.709489"
+    },
+    {
+      "buffer_type": "add",
+      "start": 5918,
+      "length": 150,
+      "def_id": "03-19T14:07:10.721239"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6068,
+      "length": 93,
+      "def_id": "03-19T14:07:10.870707"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6161,
+      "length": 156,
+      "def_id": "03-19T14:07:10.883276"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6317,
+      "length": 120,
+      "def_id": "03-19T14:07:10.961950"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6437,
+      "length": 170,
+      "def_id": "03-19T14:07:10.973154"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6607,
+      "length": 113,
+      "def_id": "03-19T14:07:11.086441"
+    }
+  ]
+}

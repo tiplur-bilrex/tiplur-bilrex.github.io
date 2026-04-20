@@ -1,0 +1,229 @@
+---
+title: "The Aim of Science"
+subtitle: "A Critical-Rationalist World Learner Prototype"
+date: 2026-04-20
+bibliography: assets/prior_work/WLA_architecture_essay.bib
+csl: assets/csl/chicago-author-date.csl
+toc: false
+body-classes: essay-page
+---
+
+<div class="essay-toc" id="essay-toc">
+<div class="essay-toc-header">
+<p class="essay-toc-kicker">Outline</p>
+</div>
+
+<div class="essay-toc-columns">
+<ul class="essay-toc-top-level">
+<li><a href="#abstract" data-number="1">Abstract</a></li>
+<li><a href="#brief-introduction" data-number="2">Brief Introduction</a></li>
+<li><a href="#theory" data-number="3">Theory</a></li>
+<li><a href="#sec-implementation" data-number="4">Implementation</a></li>
+<li><a href="#conclusion" data-number="5">Conclusion</a></li>
+</ul>
+
+<ul class="essay-toc-top-level">
+<li><a href="#app-a" data-number="A">Appendix A: Conceptual Background</a></li>
+<li><a href="#app-b" data-number="B">Appendix B: Related Work</a></li>
+<li><a href="#app-c" data-number="C">Appendix C: Notation and Equations</a></li>
+<li><a href="#app-d" data-number="D">Appendix D: Credit Assignment in TLv1</a></li>
+<li><a href="#references" data-number="†">References</a></li>
+</ul>
+</div>
+
+<details class="essay-outline-details">
+<summary>Show full outline</summary>
+<ul class="essay-outline-list" id="essay-outline-list"></ul>
+<noscript><p>Use the top-level outline above if JavaScript is disabled.</p></noscript>
+</details>
+</div>
+
+<div class="toc-jump-widget" id="toc-jump-widget" aria-live="polite">
+<button type="button" class="toc-jump-toggle" id="toc-jump-toggle" aria-expanded="false" aria-controls="toc-jump-panel">Navigate</button>
+<div class="toc-jump-panel" id="toc-jump-panel" hidden>
+<ul id="toc-jump-list"></ul>
+<a class="toc-jump-back-link" href="#essay-toc">Back to outline</a>
+</div>
+</div>
+
+{{< include includes/WLA_architecture_essay_body.qmd >}}
+
+<script>
+(function () {
+  const toc = document.getElementById("essay-toc");
+  const widget = document.getElementById("toc-jump-widget");
+  const toggle = document.getElementById("toc-jump-toggle");
+  const panel = document.getElementById("toc-jump-panel");
+  const list = document.getElementById("toc-jump-list");
+  const fullOutlineDetails = document.querySelector(".essay-outline-details");
+  const fullOutlineList = document.getElementById("essay-outline-list");
+  let fullOutlineBuilt = false;
+  let widgetVisibilityFrame = null;
+
+  const ensureFullOutline = () => {
+    if (!fullOutlineList || fullOutlineBuilt) {
+      return;
+    }
+
+    const sections = document.querySelectorAll(
+      "main.content section.level1[id], main.content section.level2[id], main.content section.level3[id]",
+    );
+    if (!sections.length) {
+      const details = fullOutlineList.closest(".essay-outline-details");
+      if (details) {
+        details.remove();
+      }
+      return;
+    }
+
+    fullOutlineBuilt = true;
+    fullOutlineList.replaceChildren();
+
+    const listStack = [fullOutlineList];
+    let currentLevel = 1;
+
+    for (const section of sections) {
+      const levelClass = Array.from(section.classList).find((className) => /^level[1-3]$/.test(className));
+      if (!levelClass) {
+        continue;
+      }
+
+      const level = Number.parseInt(levelClass.replace("level", ""), 10);
+      const heading = Array.from(section.children).find((child) => /^H[1-3]$/.test(child.tagName));
+      if (!heading || !section.id) {
+        continue;
+      }
+
+      while (level > currentLevel) {
+        const parentList = listStack[listStack.length - 1];
+        const parentItem = parentList.lastElementChild;
+        if (!parentItem) {
+          break;
+        }
+
+        const nestedList = document.createElement("ul");
+        parentItem.appendChild(nestedList);
+        listStack.push(nestedList);
+        currentLevel += 1;
+      }
+
+      while (level < currentLevel && listStack.length > 1) {
+        listStack.pop();
+        currentLevel -= 1;
+      }
+
+      const headingClone = heading.cloneNode(true);
+      headingClone.querySelectorAll(".anchorjs-link").forEach((anchorLink) => anchorLink.remove());
+
+      const link = document.createElement("a");
+      link.href = `#${section.id}`;
+      link.innerHTML = headingClone.innerHTML;
+
+      const item = document.createElement("li");
+      item.appendChild(link);
+      listStack[listStack.length - 1].appendChild(item);
+      currentLevel = level;
+    }
+  };
+
+  if (fullOutlineDetails && fullOutlineDetails.open) {
+    ensureFullOutline();
+  }
+
+  fullOutlineDetails?.addEventListener("toggle", () => {
+    if (fullOutlineDetails.open) {
+      ensureFullOutline();
+    }
+  });
+
+  if (!toc || !widget || !toggle || !panel || !list) {
+    return;
+  }
+
+  const topLevelLinks = toc.querySelectorAll(".essay-toc-top-level a[href]");
+  if (!topLevelLinks.length) {
+    widget.remove();
+    return;
+  }
+
+  for (const link of topLevelLinks) {
+    const jumpItem = document.createElement("li");
+    const jumpLink = document.createElement("a");
+    jumpLink.href = link.getAttribute("href");
+    jumpLink.textContent = link.textContent.trim();
+    jumpItem.appendChild(jumpLink);
+    list.appendChild(jumpItem);
+  }
+
+  if (!list.children.length) {
+    widget.remove();
+    return;
+  }
+
+  const closePanel = () => {
+    panel.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+  };
+
+  const openPanel = () => {
+    panel.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+  };
+
+  const updateWidgetVisibility = () => {
+    const tocRect = toc.getBoundingClientRect();
+    const showWidget = tocRect.bottom < 112;
+    widget.classList.toggle("is-visible", showWidget);
+    if (!showWidget) {
+      closePanel();
+    }
+  };
+
+  const scheduleWidgetVisibilityUpdate = () => {
+    if (widgetVisibilityFrame !== null) {
+      return;
+    }
+
+    widgetVisibilityFrame = window.requestAnimationFrame(() => {
+      widgetVisibilityFrame = null;
+      updateWidgetVisibility();
+    });
+  };
+
+  toggle.addEventListener("click", () => {
+    if (panel.hidden) {
+      openPanel();
+      return;
+    }
+    closePanel();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!widget.contains(event.target)) {
+      closePanel();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closePanel();
+    }
+  });
+
+  list.addEventListener("click", (event) => {
+    if (event.target.closest("a")) {
+      closePanel();
+    }
+  });
+
+  panel.addEventListener("click", (event) => {
+    if (event.target.closest(".toc-jump-back-link")) {
+      closePanel();
+    }
+  });
+
+  window.addEventListener("scroll", scheduleWidgetVisibilityUpdate, { passive: true });
+  window.addEventListener("resize", scheduleWidgetVisibilityUpdate);
+  updateWidgetVisibility();
+})();
+</script>

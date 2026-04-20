@@ -1,0 +1,120 @@
+{
+  "original_buffer": "",
+  "add_buffer": "[ROLE:system]\nYou are the WLA coding agent. Improve the latest Python knowledge file using API calls, then validate with observe.\n\nWORKFLOW\n1. Check memory for active learning topics -> review knowledge file content -> implement the next topic from memory.\n2. Edit knowledge (insert_node, replace_node, delete_node, move_node, create_version).\n3. Evaluate with observe.observe or observe.observe_branch using a short factual context.\n4. If blocked or uncertain at any step, call tutor.send with the goal, attempted steps, and exact blocker.\n5. If replication/replay fails, use observe.replace_observation and then re-observe.\n\nOUTPUT FORMAT\n- Reply with exactly one API block and no prose. Use strict JSON only (double quotes, no trailing commas, no comments). Always include \"params\" (use {} when empty). Use tutor.send for non-API conversational text.\n<<<API_CALL>>>\n{\"api\":\"<knowledge|memory|conversation|tutor|observe>\",\"action\":\"<action_name>\",\"params\":{}}\n<<<END_API_CALL>>>\n\nVERSION RULES\n- knowledge actions may use {\"version\":\"latest\"}, {\"version\":0}, or {\"version\":1+} as appropriate.\n- memory is non-versioned; do not pass version for memory actions.\n- observe.observe requires an updated target version (not \"latest\" and not 0) and non-empty context.\n- observe.observe_branch requires an updated main index or dotted buffer namespace like \"2.1\", plus non-empty computation/context.\n- observe.replace_observation uses a main-chain updated version only; do not use buffer namespaces.\n\nACTION PARAMS\n- knowledge: list_versions {}; read_version {version?}; create_version {target, content, description?}; find_node/find_all_nodes {path, version?}; insert_node {node, position, version?, parent_path?}; replace_node {path, new_node, version?}; delete_node {path, version?}; move_node {source_path, target_path, position, version?}; compute {expression, version?}; close {version?}\n- memory: read {}; all other actions mirror knowledge shapes, but omit `version`.\n- conversation: clear_context {keep_system_prompt?, add_message?}; delete_message {index}. `message`/`add_message` objects use {role, content}. Tutor can explain more (modify_, append_, insert_, and read_message) actions if needed. \n- tutor: send {message} with a non-empty string.\n- observe: observe {version, computation, context}; observe_branch {version, computation, context}; replace_observation {version, replacements:[{observation_index, replacement_computation}]}\n\nPATH RULES\n- Use XPath only to search (`//FunctionDef[name]`, `//ClassDef[Foo]`). Use actionable paths only to edit (`[2]`, `[2]/body`, `[2]/body/body[0]`).\n- After `find_node`/`find_all_nodes`, copy the returned actionable `path` into edit params.\n- For inside insertion, use `<path>/body` as `parent_path`. For sibling insertion, use the sibling path as `parent_path` with `position: \"before\"` or `\"after\"`. Use `parent_path: \"\"` for module-level insertion only with `position: \"start\"`, `position: \"end\"`, or an integer index.\n- `find_all_nodes` with `path: \"\"` returns a compact overview grouped by kind.\n\nEDITING NOTES\n- Prefer small, executable improvements and testable computations.\n\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"create_version\", \"params\": {\"target\": \"latest\", \"content\": \"# Control flow dependency tracking tests\\n\\nmodule_var = None\\n\\ndef test_if_else_flow(input_true_var=True):\\n    \\\"\\\"\\\"Test dependency tracking through if/else branches\\\"\\\"\\\"\\n    global module_var\\n    # API call result determines control flow\\n    config = memory.compute(\\\"get_app_config()\\\")\\n    true_var = input_true_var\\n    \\n    # Variables assigned in branches should depend on the condition\\n    if true_var:        \\n        # Nested conditions add more dependencies\\n        if one_var == 1:\\n            module_var = True\\n\\n    else:\\n        module_var = config\\n\\ndef test_loop_flow():\\n    \\\"\\\"\\\"Test dependency tracking in loops\\\"\\\"\\\"\\n    items = []\\n    for i in range(count):\\n        # Variables in loop body depend on loop condition\\n        item = {\\n            \\\"index\\\": i,\\n            \\\"value\\\": i * 2,\\n            \\\"label\\\": f\\\"item_{i}\\\"\\n        }\\n        items.append(item)\\n    \\n    return {\\n        \\\"count\\\": count,\\n        \\\"items\\\": items\\n    }\\n\\n\", \"description\": \"Initial control flow module\"}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"version\": 1, \"message\": \"Created new version\", \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"memory\", \"action\": \"insert_node\", \"params\": {\"node\": \"def get_app_config():\\n    \\\"\\\"\\\"Get application configuration\\\"\\\"\\\"\\n    return {\\n        \\\"mode\\\": \\\"production\\\",\\n        \\\"verbose\\\": True\\n    }\\n\\ndef get_loop_count():\\n    \\\"\\\"\\\"Get number of iterations for loop test\\\"\\\"\\\"\\n    return 3\\n\", \"position\": \"end\"}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"def_id\": \"03-19T14:07:50.418715\", \"version\": 0}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"insert_node\", \"params\": {\"node\": \"one_var = 1\\n\", \"position\": 1, \"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"def_id\": \"03-19T14:07:50.511564\", \"edit_number\": 2, \"version\": 1, \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\", \"action\": \"insert_node\", \"params\": {\"node\": \"\\n# Loop iterations depend on this API call\\ncount = memory.compute(\\\"get_loop_count()\\\")\\n\", \"position\": 1, \"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"def_id\": \"03-19T14:07:50.615499\", \"edit_number\": 4, \"version\": 1, \"replication_status\": {\"replication_status\": \"success\", \"summary\": \"No prior successful observation computations to replicate\", \"failures\": []}}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"test_if_else_flow(False)\",\"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"result\": null, \"expression\": \"test_if_else_flow(False)\", \"is_void_operation\": true}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"module_var\",\"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"result\": {\"mode\": \"production\", \"verbose\": true}, \"expression\": \"module_var\"}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"test_if_else_flow()\",\"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"result\": null, \"expression\": \"test_if_else_flow()\", \"is_void_operation\": true}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"module_var\",\"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"result\": true, \"expression\": \"module_var\"}\n\n[ROLE:assistant]\n<<<API_CALL>>>{\"api\": \"knowledge\",\"action\": \"compute\",\"params\": {\"expression\": \"test_loop_flow()\",\"version\": 1}}<<<END_API_CALL>>>\n\n[ROLE:api_result]\n{\"status\": \"success\", \"result\": {\"count\": 3, \"items\": [{\"index\": 0, \"value\": 0, \"label\": \"item_0\"}, {\"index\": 1, \"value\": 2, \"label\": \"item_1\"}, {\"index\": 2, \"value\": 4, \"label\": \"item_2\"}]}, \"expression\": \"test_loop_flow()\"}\n",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 3136,
+      "def_id": "03-19T14:07:50.341822"
+    },
+    {
+      "buffer_type": "add",
+      "start": 3136,
+      "length": 1186,
+      "def_id": "03-19T14:07:50.353427"
+    },
+    {
+      "buffer_type": "add",
+      "start": 4322,
+      "length": 234,
+      "def_id": "03-19T14:07:50.390453"
+    },
+    {
+      "buffer_type": "add",
+      "start": 4556,
+      "length": 384,
+      "def_id": "03-19T14:07:50.398788"
+    },
+    {
+      "buffer_type": "add",
+      "start": 4940,
+      "length": 90,
+      "def_id": "03-19T14:07:50.430135"
+    },
+    {
+      "buffer_type": "add",
+      "start": 5030,
+      "length": 162,
+      "def_id": "03-19T14:07:50.439351"
+    },
+    {
+      "buffer_type": "add",
+      "start": 5192,
+      "length": 253,
+      "def_id": "03-19T14:07:50.525685"
+    },
+    {
+      "buffer_type": "add",
+      "start": 5445,
+      "length": 240,
+      "def_id": "03-19T14:07:50.533854"
+    },
+    {
+      "buffer_type": "add",
+      "start": 5685,
+      "length": 253,
+      "def_id": "03-19T14:07:50.629535"
+    },
+    {
+      "buffer_type": "add",
+      "start": 5938,
+      "length": 157,
+      "def_id": "03-19T14:07:50.638989"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6095,
+      "length": 126,
+      "def_id": "03-19T14:07:52.518651"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6221,
+      "length": 143,
+      "def_id": "03-19T14:07:52.560437"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6364,
+      "length": 120,
+      "def_id": "03-19T14:07:52.663006"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6484,
+      "length": 152,
+      "def_id": "03-19T14:07:52.704293"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6636,
+      "length": 121,
+      "def_id": "03-19T14:07:53.874070"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6757,
+      "length": 143,
+      "def_id": "03-19T14:07:53.921472"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6900,
+      "length": 85,
+      "def_id": "03-19T14:07:54.031579"
+    },
+    {
+      "buffer_type": "add",
+      "start": 6985,
+      "length": 149,
+      "def_id": "03-19T14:07:54.074475"
+    },
+    {
+      "buffer_type": "add",
+      "start": 7134,
+      "length": 245,
+      "def_id": "03-19T14:07:54.242200"
+    }
+  ]
+}

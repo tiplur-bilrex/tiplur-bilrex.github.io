@@ -1,0 +1,10 @@
+.quarto/
+.quarto.bak-*
+.DS_Store
+.tmp-*
+__pycache__/
+*.pyc
+*.bak
+
+/.quarto/
+**/*.quarto_ipynb

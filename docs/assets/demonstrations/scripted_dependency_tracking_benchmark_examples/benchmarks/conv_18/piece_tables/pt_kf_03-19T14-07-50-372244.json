@@ -1,0 +1,30 @@
+{
+  "original_buffer": "",
+  "add_buffer": "# Control flow dependency tracking tests\n\nmodule_var = None\n\ndef test_if_else_flow(input_true_var=True):\n    \"\"\"Test dependency tracking through if/else branches\"\"\"\n    global module_var\n    # API call result determines control flow\n    config = memory.compute(\"get_app_config()\")\n    true_var = input_true_var\n    \n    # Variables assigned in branches should depend on the condition\n    if true_var:        \n        # Nested conditions add more dependencies\n        if one_var == 1:\n            module_var = True\n\n    else:\n        module_var = config\n\ndef test_loop_flow():\n    \"\"\"Test dependency tracking in loops\"\"\"\n    items = []\n    for i in range(count):\n        # Variables in loop body depend on loop condition\n        item = {\n            \"index\": i,\n            \"value\": i * 2,\n            \"label\": f\"item_{i}\"\n        }\n        items.append(item)\n    \n    return {\n        \"count\": count,\n        \"items\": items\n    }\n\none_var = 1\n\n# Loop iterations depend on this API call\ncount = memory.compute(\"get_loop_count()\")\n",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 60,
+      "def_id": "03-19T14:07:50.373066"
+    },
+    {
+      "buffer_type": "add",
+      "start": 943,
+      "length": 86,
+      "def_id": "03-19T14:07:50.615499"
+    },
+    {
+      "buffer_type": "add",
+      "start": 931,
+      "length": 12,
+      "def_id": "03-19T14:07:50.511564"
+    },
+    {
+      "buffer_type": "add",
+      "start": 60,
+      "length": 871,
+      "def_id": "03-19T14:07:50.373066"
+    }
+  ]
+}

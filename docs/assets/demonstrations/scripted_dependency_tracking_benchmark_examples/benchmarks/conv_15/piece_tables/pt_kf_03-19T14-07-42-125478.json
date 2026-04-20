@@ -1,0 +1,18 @@
+{
+  "original_buffer": "",
+  "add_buffer": "# Knowledge module for list manipulation test\n\n# Initial module with no list defined yet\n# Define an empty list\nmy_list = []",
+  "pieces": [
+    {
+      "buffer_type": "add",
+      "start": 0,
+      "length": 88,
+      "def_id": "03-19T14:07:42.127132"
+    },
+    {
+      "buffer_type": "add",
+      "start": 88,
+      "length": 36,
+      "def_id": "03-19T14:07:42.167348"
+    }
+  ]
+}
